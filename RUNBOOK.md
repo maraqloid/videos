@@ -17,15 +17,17 @@ Bu depo @maraqloid (YouTube Shorts + Instagram Reels) için günlük videoları 
              "palette": [[r,g,b],[r,g,b]]}]}
 ```
 
-## Gerçek görüntüler (Pexels / Pixabay)
+## Gerçek görüntüler (Pixabay / NASA / Wikimedia Commons)
 Her sahneye `"query"` alanı ekle: o sahnede anlatılanı birebir gösteren, İngilizce, somut ve görsel bir arama ifadesi (2–4 kelime).
 - Sorgunun **ilk kelimesi ana konu** olmalı (motor, etiketlerinde bu kelime geçmeyen görüntüleri eler). Yeşil perde, animasyon ve yapay zekâ ile üretilmiş klipler otomatik elenir.
 - İyi: `"mud volcano eruption"`, `"octopus swimming"`, `"venus planet"`, `"baku old city"`. Kötü: `"interesting fact"`, `"history"`, `"amazing"`.
 - Belirli, önizlenip seçilmiş bir Pixabay klibi için sahneye `"pixabay_id": <id>` ve isteğe bağlı `"offset": <sn>` ekle (ör. şimşek gibi anlık olaylarda parlak anı yakalamak için). `query` yedek olarak kalır.
-- Varsayılan dikey **video klip** aranır; bulunamazsa fotoğraf (yavaş yakınlaşma efektiyle) kullanılır. Sadece fotoğraf istersen `"media": "photo"` ekle (ör. tarihi kişi, harita, belirli bir yapı).
+- **Önce video:** Motor önce tüm kaynaklarda etiketi tam eşleşen videoyu, sonra daha gevşek eşleşen videoyu arar; fotoğrafa (yavaş yakınlaşma efektiyle) ancak hiç uygun video yoksa düşer. Hedef: sahnelerin en az 4/5'i video. Sadece fotoğraf istersen `"media": "photo"` ekle (ör. tarihi kişi, harita, belirli bir yapı).
+- **Kaynaklar:** Pixabay (genel stok), NASA Görüntü ve Video Kütüphanesi (uzay, Dünya'nın uzaydan görüntüsü, roketler; kamu malı) ve Wikimedia Commons (belirli yerler, olaylar, tarihi kayıtlar; yalnızca kamu malı / CC0 / CC BY, "SA" lisanslar elenir). Bir sahnede belirli bir kaynağı öne almak için `"source": "nasa"` ya da `"source": "wikimedia"` ekle (ör. Mars sahnesi → nasa; Bakü Alov Qüllələri → wikimedia).
+- **Kaynak gösterme:** Render çıktısındaki `"credits"` listesi boş değilse (CC BY klipler), bu satırları YouTube ve Instagram açıklamasının sonuna "Görüntü: ..." diye ekle. Lisans gereği zorunlu.
 - `query` verilmeyen ya da hiçbir görüntü bulunamayan sahne eski emoji tarzına döner. Yorum sorusu sahnesi için de bir `query` ver (ör. konuyla ilgili genel bir çekim).
 - `emoji` alanını yine de doldur (yedek olarak kullanılır).
-- Render çıktısındaki `"real_media_scenes"` değeri en az sahnelerin çoğunluğu olmalı. Log'da `WARNING: pexels lookup failed` görürsen sorgu kelimelerini değiştirip yeniden dene.
+- Render çıktısındaki `"real_media_scenes"` değeri en az sahnelerin çoğunluğu, `"video_scenes"` ideal olarak sahnelerin 4/5'i olmalı. Fotoğrafa düşen sahnenin sorgusunu daha genel/hareketli bir çekime çevirip (ör. "polar bear walking snow") ya da `source` ekleyip yeniden dene. Log'da `lookup failed` görürsen sorgu kelimelerini değiştir.
 - **Görüntü doğruluğu:** Render sonrası her sahneden bir kare çıkarıp bak. Görüntü anlatılanla örtüşmüyorsa (ör. palçıq vulkanı yerine lav püskürten volkan, Venera yerine Ay) sorguyu değiştir ve yeniden render et. Yanlış ya da yanıltıcı görüntü kullanma; tanınabilir kişileri, anlatılan olayla ilgisiz bir bağlamda gösterme.
 
 ## Kısaltmalar ve yabancı adlar (seslendirme / altyazı)
@@ -78,3 +80,6 @@ Emojiler vektör Noto setinden (npm @svgmoji/noto, ilk çalıştırmada indirili
 - **YouTube açıklaması:** 1. cümle anahtar kelimeleri içeren özet; 2. cümle yorum sorusu ("Sən bunu bilirdin? Şərhdə yaz 👇"); sonra "Daha çox maraqlı fakt üçün abunə olun! 🔔"; sonra 3–4 hashtag (#maraqlıfaktlar #bilirdinizmi + konu + #shorts).
 - **Instagram açıklaması:** 1. satır kanca (videodaki iddia, anahtar kelimeli); 1–2 cümle ek bilgi; yorum sorusu; paylaşım çağrısı "Bunu bilməyən dostuna göndər 📩"; "Daha çox maraqlı fakt üçün izlə: @maraqloid"; 3–5 hashtag (#maraqlıfaktlar #bilirdinizmi #azərbaycan + konu).
 - Haftalık öğrenimler varsa (`insights.md`), konu ve kanca seçiminde onları uygula.
+
+## Trendler (`trends.md`)
+"Maraqloid trend taraması" görevi her sabah `trends.md` dosyasını günceller: Azerbaycan, Türkiye ve dünyada o gün konuşulan konular ve her biri için doğrulanabilir bir "maraqlı fakt" açısı. Konu seçerken önce buraya bak: kullanılmamış, uygun bir trend adayı varsa onu seç (trend + şaşırtıcı fakt), yoksa kalıcı (evergreen) bir konuya dön. Siyaset, savaş, felaket/ölüm haberleri, dedikodu ve tek başına maç sonucu ASLA konu olmaz; spor/sinema/oyun trendinden ancak kalıcı ve doğrulanabilir bir bilgi çıkarılıyorsa yararlan (ör. maç trendindeyse oyuncu değil stadyum/kural/tarihî rekor gerçeği). Kullandığın adayın satırına `KULLANILDI <tarih>` yaz.

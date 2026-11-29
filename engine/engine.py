@@ -4,7 +4,7 @@ spec = {"title": "...", "palette": [[r,g,b],[r,g,b]],
         "scenes": [{"text": "Sentence spoken + captioned", "emoji": ["🐙","❤️"], "big": "3 ÜRƏK",
                     "palette": optional override}], "outro": "Abunə ol!"}
 """
-import json, sys, os, math, random, subprocess, wave, re
+import json, sys, os, math, random, subprocess, wave, re, hashlib
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -433,16 +433,126 @@ def pixabay_video_by_id(vid, work, offset=0.0):
         print(f"WARNING: pixabay id lookup failed for {vid}: {e}", file=sys.stderr)
     return None
 
-def stock_media(query, dur, work, used, kind="video"):
-    """Best-matching real footage: exact-tag video, exact-tag photo, then looser matches."""
-    order = [("video", True), ("photo", True), ("video", False), ("photo", False)]
-    if kind == "photo":
-        order = [("photo", True), ("photo", False)]
-    for k, strict in order:
-        r = pexels_media(query, dur, work, used, k) if strict else None
+def _video_ok(path):
+    """Duration (s) of a downloaded clip, or 0 if ffprobe can't read it."""
+    try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                             capture_output=True, text=True, timeout=60).stdout.strip()
+        return float(out or 0)
+    except Exception:
+        return 0.0
+
+def _strip_html(s):
+    return re.sub(r"<[^>]+>", "", s or "").strip()
+
+MEDIA_CREDITS = []  # attribution lines for CC BY footage; printed in the build JSON for the post description
+
+def nasa_media(query, dur, work, used, strict=True):
+    """NASA Image and Video Library (public domain, no key). Best for space/Earth-from-orbit topics."""
+    from urllib.parse import quote
+    hdr = {"User-Agent": "maraqloid"}
+    try:
+        r = _http_json(f"https://images-api.nasa.gov/search?q={quote(query)}&media_type=video", hdr)
+        cands = []
+        for rank, it in enumerate(r.get("collection", {}).get("items", [])[:40]):
+            dd = (it.get("data") or [{}])[0]
+            nid = dd.get("nasa_id")
+            if not nid or ("nasa", nid) in used:
+                continue
+            text = ", ".join([dd.get("title", "")] + list(dd.get("keywords") or []))
+            sc_, need = _tag_score(query, text)
+            if sc_ == 0 or (strict and sc_ < need):
+                continue
+            cands.append((-sc_, rank, nid, it.get("href")))
+        for _, _, nid, href in sorted(cands)[:4]:
+            files = _http_json(href, hdr) if href else []
+            mp4 = [u for u in files if u.lower().endswith(".mp4")]
+            pick = next((u for tag in ("~medium.mp4", "~mobile.mp4", "~orig.mp4") for u in mp4 if u.endswith(tag)), None)
+            if not pick:
+                continue
+            path = os.path.join(work, f"nasa_{re.sub(r'[^A-Za-z0-9_-]', '_', nid)}.mp4")
+            if not os.path.exists(path):
+                _download(pick.replace("http://", "https://").replace(" ", "%20"), path)
+            if _video_ok(path) >= min(dur, 3):
+                used[("nasa", nid)] = 1
+                return "video", path, 0.0
+    except Exception as e:
+        print(f"WARNING: nasa lookup failed for {query!r}: {e}", file=sys.stderr)
+    return None
+
+WIKI_OK = ("public domain", "pd", "cc0", "cc-zero", "cc by 4.0", "cc by 3.0", "cc by 2.5", "cc by 2.0", "cc-by-4.0", "cc-by-3.0")
+
+def wikimedia_media(query, dur, work, used, strict=True):
+    """Wikimedia Commons videos. Only public domain / CC0 / CC BY (no share-alike); CC BY clips add a credit line."""
+    from urllib.parse import quote
+    hdr = {"User-Agent": "maraqloid/1.0 (https://github.com/maraqloid/videos)"}
+    try:
+        url = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6"
+               f"&gsrlimit=30&gsrsearch={quote(query + ' filetype:video')}&prop=imageinfo&iiprop=url|size|mediatype|extmetadata")
+        pages = sorted((_http_json(url, hdr).get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 99))
+        for p in pages:
+            ii = (p.get("imageinfo") or [{}])[0]
+            title = p.get("title", "")
+            if ("wiki", title) in used or ii.get("mediatype") != "VIDEO":
+                continue
+            md = ii.get("extmetadata") or {}
+            lic = _strip_html((md.get("LicenseShortName") or {}).get("value", "")).lower()
+            if not any(lic == ok or lic.startswith(ok) for ok in WIKI_OK) or "sa" in re.split(r"[\s\-]+", lic):
+                continue
+            text = ", ".join([title.replace("File:", "").replace("_", " "),
+                              _strip_html((md.get("ImageDescription") or {}).get("value", ""))[:300],
+                              _strip_html((md.get("Categories") or {}).get("value", "")).replace("|", ", ")])
+            sc_, need = _tag_score(query, text)
+            if sc_ == 0 or (strict and sc_ < need):
+                continue
+            if float(ii.get("duration") or 99) < min(dur, 3) or (ii.get("height") or 0) < 480:
+                continue
+            orig = ii["url"]  # .../commons/a/ab/Name.webm -> .../commons/transcoded/a/ab/Name.webm/Name.webm.720p.vp9.webm
+            name = orig.rsplit("/", 1)[1]
+            tbase = orig.replace("/wikipedia/commons/", "/wikipedia/commons/transcoded/", 1) + "/" + name
+            path = os.path.join(work, "wiki_" + hashlib.sha1(title.encode()).hexdigest()[:12] + ".webm")
+            ok = os.path.exists(path)
+            for u in ([] if ok else [f"{tbase}.720p.vp9.webm", f"{tbase}.720p.webm", f"{tbase}.480p.vp9.webm"]
+                      + ([orig] if (ii.get("size") or 0) < 150e6 else [])):
+                try:
+                    _download(u, path)
+                    if _video_ok(path) > 0:
+                        ok = True
+                        break
+                except Exception:
+                    continue
+            if not ok:
+                continue
+            used[("wiki", title)] = 1
+            if not lic.startswith(("public", "pd", "cc0", "cc-zero")):
+                artist = _strip_html((md.get("Artist") or {}).get("value", "")) or "Wikimedia Commons"
+                MEDIA_CREDITS.append(f"{title.replace('File:', '')} — {artist} ({lic.upper()}, Wikimedia Commons)")
+            return "video", path, 0.0
+    except Exception as e:
+        print(f"WARNING: wikimedia lookup failed for {query!r}: {e}", file=sys.stderr)
+    return None
+
+def stock_media(query, dur, work, used, kind="video", source=None):
+    """Best-matching real footage, video first. Order: exact-tag videos from every source, then looser
+    videos, and only then photos. `source` ("nasa" | "wikimedia" | "pixabay") puts that source first."""
+    vids = {"pixabay": lambda s: pixabay_media(query, dur, work, used, "video", s),
+            "pexels": lambda s: pexels_media(query, dur, work, used, "video") if s else None,
+            "nasa": lambda s: nasa_media(query, dur, work, used, s),
+            "wikimedia": lambda s: wikimedia_media(query, dur, work, used, s)}
+    names = ["pixabay", "pexels", "nasa", "wikimedia"]
+    if source in vids:
+        names.remove(source); names.insert(0, source)
+    if kind != "photo":
+        for strict in (True, False):
+            for nme in names:
+                r = vids[nme](strict)
+                if r:
+                    return r
+    for strict in (True, False):
+        r = pexels_media(query, dur, work, used, "photo") if strict else None
         if r:
             return r
-        r = pixabay_media(query, dur, work, used, k, strict)
+        r = pixabay_media(query, dur, work, used, "photo", strict)
         if r:
             return r
     return None
@@ -620,20 +730,22 @@ def render_scene(sc, idx, total_scenes, t0_global, dur_total, out_path, pal, par
             if ch["s"] <= t < ch["e"] + 0.05: cur = ch
         if cur is None and sc["chunks"] and t >= sc["chunks"][-1]["s"]: cur = sc["chunks"][-1]
         if cur:
-            fc = font(F_BOLD, 88)
+            # compact captions: smaller type, narrower column, slim pill (keeps the footage visible)
+            CAP, LH = 62, 74
+            fc = font(F_BOLD, CAP)
             ctext = cur["text"]
             for k_, v_ in dmap.items():
                 ctext = ctext.replace(k_, v_)
-            lines = wrap(az_upper(ctext), fc, W - 140, d)
+            lines = wrap(az_upper(ctext), fc, W - 260, d)
             pop = ease_out_back(clamp((t - cur["s"]) / 0.18))
-            y0 = 1330 - (len(lines) - 1) * 52
+            y0 = sc.get("cap_y", 1350) - (len(lines) - 1) * LH // 2
             # backing pill
             maxw = max(d.textlength(l, font=fc) for l in lines)
-            pad = 36
-            d.rounded_rectangle([W / 2 - maxw / 2 - pad, y0 - 70, W / 2 + maxw / 2 + pad, y0 + (len(lines) - 1) * 104 + 70], radius=36,
-                                fill=(10, 8, 30, 150))
+            pad, vpad = 26, 50
+            d.rounded_rectangle([W / 2 - maxw / 2 - pad, y0 - vpad, W / 2 + maxw / 2 + pad, y0 + (len(lines) - 1) * LH + vpad], radius=26,
+                                fill=(10, 8, 30, 140))
             for li, ln in enumerate(lines):
-                draw_text_outlined(d, (W // 2, y0 + li * 104 + (1 - pop) * 30), ln, fc, (255, 255, 255, 255), stroke=8)
+                draw_text_outlined(d, (W // 2, y0 + li * LH + (1 - pop) * 20), ln, fc, (255, 255, 255, 255), stroke=6)
         # brand (no progress bar: showing remaining length invites swipes)
         fbr = font(F_SEMI, 44)
         d.text((W // 2, 130), "MARAQLOID", font=fbr, fill=(255, 255, 255, 220), anchor="mm")
@@ -731,7 +843,7 @@ def build(spec_path, out):
                 real += 1
                 continue
             print(f"WARNING: pixabay id {sc['pixabay_id']} failed; falling back to query", file=sys.stderr)
-        sc["_media"] = stock_media(q, sc["dur"], work, used, sc.get("media", "video")) if q else None
+        sc["_media"] = stock_media(q, sc["dur"], work, used, sc.get("media", "video"), sc.get("source")) if q else None
         if q and sc["_media"] is None:
             print(f"WARNING: no real footage for query {q!r}; scene falls back to emoji", file=sys.stderr)
         real += sc["_media"] is not None
@@ -756,7 +868,9 @@ def build(spec_path, out):
                     "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart",
                     "-shortest", tmp], check=True)
     os.replace(tmp, out)
-    print(json.dumps({"out": out, "duration": round(total, 2), "tts": sorted(engine_used), "real_media_scenes": f"{real}/{len(scenes)}"}))
+    print(json.dumps({"out": out, "duration": round(total, 2), "tts": sorted(engine_used), "real_media_scenes": f"{real}/{len(scenes)}",
+                      "video_scenes": f"{sum(1 for sc in scenes if (sc.get('_media') or ('',))[0] == 'video')}/{len(scenes)}",
+                      "credits": MEDIA_CREDITS}, ensure_ascii=False))
 
 def still(spec_path, scene_idx, t, png):
     """Render a single frame for checking layout."""
