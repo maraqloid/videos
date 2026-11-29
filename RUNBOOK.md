@@ -4,7 +4,8 @@ Bu depo @maraqloid (YouTube Shorts + Instagram Reels) için günlük videoları 
 
 ## Klasörler
 - `engine/engine.py` — JSON senaryo → 1080x1920, 30 fps MP4 (Azerbaycanca seslendirme + altyazı + müzik).
-- `engine/tts_espeak.py` — yedek (robotik) ses; ElevenLabs çalışmazsa kullanılır.
+- `engine/tts_gemini.py` — ana seslendirme: Google AI Studio / Gemini TTS.
+- `engine/tts_espeak.py` — yedek (robotik) ses; Gemini ve ElevenLabs çalışmazsa kullanılır.
 - `specs/YYYY-MM-DD-konu.json` — her videonun senaryosu.
 - `videos/YYYY-MM-DD-konu.mp4` — yayınlanan videolar (Buffer buradan indirir).
 - `topics.md` — işlenmiş konular. Aynı konuyu tekrar kullanma.
@@ -55,10 +56,12 @@ Shorts/Reels algoritması önce "izlendi mi, geçildi mi"ye, sonra izlenme oran�
 ## Üretim
 ```bash
 pip install --break-system-packages -q espeakng-loader numpy pillow cairosvg
-MQ_ELEVEN_KEY=<anahtar> MQ_ELEVEN_VOICE=BQgh92MxG7QAtCA8wY7O MQ_PIXABAY_KEY=<anahtar> \
+MQ_GEMINI_KEY=<gemini-anahtar> MQ_PIXABAY_KEY=<anahtar> \
   python3 engine/engine.py specs/<dosya>.json /tmp/render/<dosya>.mp4
 ```
-Çıktı JSON'unda `"tts": ["elevenlabs"]` olmalı. `espeak` çıktıysa (robotik ses) YAYINLAMA; kullanıcıya bildir.
+Ses: Google AI Studio / Gemini TTS (`engine/tts_gemini.py`, ücretsiz katman). Ücretsiz katmanda günlük istek sınırı çok düşük (~10/gün): motor tüm metni TEK istekte seslendirir, sahnelere duraklamalardan böler ve sesi `<çıktı>_work/tts_cache/` içinde saklar. Kota harcamamak için aynı videoyu yeniden render ederken aynı çıktı yolunu kullan; metni değiştirmeden gereksiz yeniden render yapma. İsteğe bağlı: `MQ_GEMINI_VOICE` (varsayılan Charon), `MQ_GEMINI_SPEED` (varsayılan 1.1), `MQ_GEMINI_STYLE`, `MQ_GEMINI_MODEL` (varsayılan gemini-3.1-flash-tts-preview).
+Gemini hata verirse (kota/ağ) motor kendiliğinden ElevenLabs'e (MQ_ELEVEN_KEY verildiyse) ya da edge-tts/espeak'e düşer; log'da `gemini failed` yazar. `MQ_TTS=elevenlabs` ile ElevenLabs zorlanabilir.
+Çıktı JSON'unda `"tts": ["gemini"]` (ya da yedek olarak `["elevenlabs"]`) olmalı. `espeak` çıktıysa (robotik ses) YAYINLAMA; kullanıcıya bildir.
 Render ~4 dk sürer; arka planda çalıştırıp bitmesini bekle.
 Emojiler vektör Noto setinden (npm @svgmoji/noto, ilk çalıştırmada indirilir) keskin çizilir. Log'da `WARNING: no vector emoji` görürsen o emojiyi başka bir emojiyle değiştirip yeniden render et (düşük çözünürlüklü görünür).
 
