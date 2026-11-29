@@ -12,7 +12,7 @@ Env:
   MQ_GEMINI_VOICE   default Charon   (any of the 30 prebuilt voices, e.g. Kore, Puck, Fenrir)
   MQ_GEMINI_STYLE   optional delivery instruction, e.g. "enerjili, maraqlı, sürətli"
   MQ_GEMINI_API     "generate" (generateContent) | "interactions" | auto (default)
-  MQ_GEMINI_SPEED   playback tempo multiplier applied with ffmpeg atempo, default 1.1
+  MQ_GEMINI_SPEED   playback tempo multiplier applied with ffmpeg atempo, default 1.25
 """
 import base64, hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 import numpy as np
@@ -41,7 +41,7 @@ def _decode(raw, mime):
         args = ["-f", "s16le", "-ar", rate.group(1) if rate else "24000", "-ac", "1"]
     else:
         args = []  # wav/mp3: let ffmpeg probe
-    speed = float(os.environ.get("MQ_GEMINI_SPEED", "1.1"))
+    speed = float(os.environ.get("MQ_GEMINI_SPEED", "1.25"))
     af = ["-af", f"atempo={speed}"] if abs(speed - 1.0) > 1e-3 else []
     p = subprocess.run(["ffmpeg", "-loglevel", "error", *args, "-i", "pipe:0", *af,
                         "-f", "f32le", "-ac", "1", "-ar", str(SR), "pipe:1"],
