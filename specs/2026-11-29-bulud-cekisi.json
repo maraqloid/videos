@@ -1,0 +1,72 @@
+{
+  "title": "Bir bulud 500 ton ağırlığındadır",
+  "palette": [
+    [
+      40,
+      90,
+      150
+    ],
+    [
+      200,
+      225,
+      250
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "Bu buludun çəkisi təxminən beş yüz tondur!",
+      "emoji": [
+        "☁️",
+        "⚖️"
+      ],
+      "big": "500 TON!",
+      "query": "cloud cumulus sky timelapse"
+    },
+    {
+      "text": "Bu, yüzə yaxın filin çəkisi qədərdir. Bəs onda niyə başımıza düşmür?",
+      "emoji": [
+        "🐘",
+        "🤔"
+      ],
+      "big": "100 FİL?!",
+      "query": "elephant herd walking"
+    },
+    {
+      "text": "Çünki bu su milyardlarla xırda damcıya bölünüb və hər damcı gözlə görünməyəcək qədər kiçikdir.",
+      "emoji": [
+        "💧",
+        "☁️"
+      ],
+      "big": "XIRDA DAMCI",
+      "query": "fog mountain clouds"
+    },
+    {
+      "text": "Buludun altındakı hava isə ondan qat-qat ağırdır, ona görə bulud havada üzür.",
+      "emoji": [
+        "🌬️",
+        "☁️"
+      ],
+      "big": "HAVADA ÜZÜR",
+      "query": "clouds flying above"
+    },
+    {
+      "text": "Damcılar birləşib böyüyəndə isə ağırlaşır və yağış olub yerə tökülür.",
+      "emoji": [
+        "🌧️",
+        "💧"
+      ],
+      "big": "YAĞIŞ",
+      "query": "rain storm street"
+    },
+    {
+      "text": "Sən bunu bilirdin, yoxsa buludları pambıq kimi yüngül sanırdın? Şərhdə yaz!",
+      "emoji": [
+        "💬",
+        "🤔",
+        "☁️"
+      ],
+      "big": "SƏN BİLİRDİN?",
+      "query": "cloud sky blue"
+    }
+  ]
+}
