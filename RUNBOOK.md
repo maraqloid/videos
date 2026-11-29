@@ -12,7 +12,7 @@ Bu depo @maraqloid (YouTube Shorts + Instagram Reels) için günlük videoları 
 
 ## Senaryo formatı
 ```json
-{"title": "...", "palette": [[r,g,b],[r,g,b]],
+{"title": "...", "series": "Əslində?", "palette": [[r,g,b],[r,g,b]],
  "scenes": [{"text": "Seslendirilen ve altyazı olan cümle.", "emoji": ["🐙","❤️"], "big": "3 ÜRƏK",
              "palette": [[r,g,b],[r,g,b]]}]}
 ```
@@ -43,10 +43,11 @@ Bir sahneye kullanıcının yüklediği bir görseli koymak için `"image": "/ye
 ## Erişim ve etkileşim kuralları (her videoda uygula)
 Shorts/Reels algoritması önce "izlendi mi, geçildi mi"ye, sonra izlenme oranına bakar. Her şey buna göre:
 
-1. **İlk saniye kanca:** 1. sahnenin cümlesi doğrudan en şaşırtıcı bilgiyle başlar (en fazla ~8 kelime). "Bilirdinizmi?", "Salam", "Bu gün" gibi dolgu girişler YASAK. 1. sahnenin `big` metni kancayı 2–3 kelimeyle özetler (ilk karede ekranda olur, sessiz izleyen de anlar).
-2. **Kısa ve tek fikir:** 4–6 sahne, toplam 15–30 sn. Tek bir konu; her sahne bir öncekinden daha şaşırtıcı ya da somut olsun. Gereksiz tekrar cümlesi yok.
+1. **İlk saniye kanca:** İlk sahnenin `query`'si videonun EN HAREKETLİ, en çarpıcı çekimi olsun (motor ilk 0,5 sn'de hızlı yakınlaşma ve vuruş sesi ekler, ses 0. saniyede başlar). 1. sahnenin cümlesi doğrudan en şaşırtıcı bilgiyle başlar (en fazla ~8 kelime). "Bilirdinizmi?", "Salam", "Bu gün" gibi dolgu girişler YASAK. 1. sahnenin `big` metni kancayı 2–3 kelimeyle özetler (ilk karede ekranda olur, sessiz izleyen de anlar).
+2. **Kısa ve tek fikir:** 4 sahne (en fazla 5), toplam 15–20 sn (ses 1.25x). İzleyicilerimiz ortalama 5–8 sn'de çıkıyor; kısa video daha yüksek izlenme oranı = daha çok dağıtım. Sahne metinleri kısa (sahne başına ~8–14 kelime). Tek bir konu; her sahne bir öncekinden daha şaşırtıcı ya da somut olsun. Gereksiz tekrar cümlesi yok.
 3. **Merak boşluğu:** Mümkünse 1. ya da 2. sahnede açık bir soru bırak, cevabı sonda ver ("Ama asıl ilginci başka..." gibi). Vaat ettiğini mutlaka ver, yanıltıcı kanca yok.
-4. **Ayrı "abunə ol" sahnesi YOK:** İnsanlar orada geçiyor. Son sahne = son şaşırtıcı bilgi + yorumu tetikleyen kısa soru, ör. "Sən bunu bilirdin? Şərhdə yaz!" / "Sənin fikrin nədir: ... yoxsa ...?". `big`: kısa soru (ör. "SƏN BİLİRDİN?"), emoji: 💬/🤔 benzeri.
+4. **Seri:** Her videonun spec'ine bir `"series"` yaz; üstte sarı rozet olarak görünür ve kanalı tanınır kılar. Sabit seriler: `"Əslində?"` (inkâr + gerçek kancası: "X əslində Y deyil!"), `"Gündəm"` (trends.md'den gelen güncel konu), `"Azərbaycan"` (yerel konu), `"Bunu bilirdin?"` (diğer şaşırtıcı faktlar). Seri adını YouTube başlığının sonuna değil, açıklamaya hashtag olarak ekle: #ƏslindəSeriyası, #Gündəm, #AzərbaycanFaktları, #BunuBilirdin.
+5. **Ayrı "abunə ol" sahnesi YOK:** İnsanlar orada geçiyor. Son sahne = son şaşırtıcı bilgi + yorumu tetikleyen kısa soru, ör. "Sən bunu bilirdin? Şərhdə yaz!" / "Sənin fikrin nədir: ... yoxsa ...?". `big`: kısa soru (ör. "SƏN BİLİRDİN?"), emoji: 💬/🤔 benzeri.
 5. **Senkron:** Senaryoda üç nokta (...) ve uzun dramatik duraklamalar kullanma; motor uzun sessizlikleri zaten kısaltır.
 6. **Döngü (loop):** Son cümle doğal olarak ilk cümleye bağlanacak şekilde yaz, böylece video başa döndüğünde akış kopmaz (tekrar izlenme sayısını artırır). AMA son cümle kendi başına **tam ve anlamlı** olmalı: "Amma unutma:", "Axı...", "Çünki" gibi yarım kalan, devamı gelmeyen bir ifadeyle BİTİRME (izleyici videoyu eksik sanıyor). Son seslendirilen kelime soru ya da çağrı olsun (ör. "Şərhdə yaz!"). Render sonrası timing.json'daki son chunk'ı okuyup cümlenin tamamlandığını kontrol et.
 7. **Konu seçimi:** Geniş kitlenin "vay!" diyeceği, gündelik hayata dokunan konular. Haftada 1–2 kez Azerbaycan'a özgü bir konu (tarih, coğrafya, doğa, bilim insanları, rekorlar). Yerel açı hem yeni bilgi sunar hem de yerel kitlenin paylaşımını artırır.
@@ -61,7 +62,7 @@ pip install --break-system-packages -q espeakng-loader numpy pillow cairosvg
 MQ_GEMINI_KEY=<gemini-anahtar> MQ_PIXABAY_KEY=<anahtar> \
   python3 engine/engine.py specs/<dosya>.json /tmp/render/<dosya>.mp4
 ```
-Ses: Google AI Studio / Gemini TTS (`engine/tts_gemini.py`, ücretsiz katman). Ücretsiz katmanda günlük istek sınırı çok düşük (~10/gün): motor tüm metni TEK istekte seslendirir, sahnelere duraklamalardan böler ve sesi `<çıktı>_work/tts_cache/` içinde saklar. Kota harcamamak için aynı videoyu yeniden render ederken aynı çıktı yolunu kullan; metni değiştirmeden gereksiz yeniden render yapma. İsteğe bağlı: `MQ_GEMINI_VOICE` (varsayılan Charon), `MQ_GEMINI_SPEED` (varsayılan 1.1), `MQ_GEMINI_STYLE`, `MQ_GEMINI_MODEL` (varsayılan gemini-3.1-flash-tts-preview).
+Ses: Google AI Studio / Gemini TTS (`engine/tts_gemini.py`, ücretsiz katman). Ücretsiz katmanda günlük istek sınırı çok düşük (~10/gün): motor tüm metni TEK istekte seslendirir, sahnelere duraklamalardan böler ve sesi `<çıktı>_work/tts_cache/` içinde saklar. Kota harcamamak için aynı videoyu yeniden render ederken aynı çıktı yolunu kullan; metni değiştirmeden gereksiz yeniden render yapma. İsteğe bağlı: `MQ_GEMINI_VOICE` (varsayılan Charon), `MQ_GEMINI_SPEED` (varsayılan 1.25), `MQ_GEMINI_STYLE`, `MQ_GEMINI_MODEL` (varsayılan gemini-3.1-flash-tts-preview).
 Gemini hata verirse (kota/ağ) motor kendiliğinden ElevenLabs'e (MQ_ELEVEN_KEY verildiyse) ya da edge-tts/espeak'e düşer; log'da `gemini failed` yazar. `MQ_TTS=elevenlabs` ile ElevenLabs zorlanabilir.
 Çıktı JSON'unda `"tts": ["gemini"]` (ya da yedek olarak `["elevenlabs"]`) olmalı. `espeak` çıktıysa (robotik ses) YAYINLAMA; kullanıcıya bildir.
 Render ~4 dk sürer; arka planda çalıştırıp bitmesini bekle.
@@ -78,6 +79,7 @@ Emojiler vektör Noto setinden (npm @svgmoji/noto, ilk çalıştırmada indirili
 ## Başlık ve açıklama (arama + etkileşim)
 - **YouTube başlığı:** ≤60 karakter, insanların arayacağı anahtar kelime başta (konu adı), merak uyandıran iddia ya da soru, sonda 1 emoji + `#shorts`. Örn: "Venerada gün ildən uzundur?! 🪐 #shorts"
 - **YouTube açıklaması:** 1. cümle anahtar kelimeleri içeren özet; 2. cümle yorum sorusu ("Sən bunu bilirdin? Şərhdə yaz 👇"); sonra "Daha çox maraqlı fakt üçün abunə olun! 🔔"; sonra 3–4 hashtag (#maraqlıfaktlar #bilirdinizmi + konu + #shorts).
+- **Instagram ilk yorum:** Buffer'da Instagram gönderisine `metadata.instagram.firstComment` ile tek cümlelik, cevabı kolay bir soru ekle (videodaki soruyla aynı, ör. "Sənə görə neçə tondur? Rəqəmi yaz 👇"). Boş yorum alanı ilk yorumu caydırır.
 - **Instagram açıklaması:** 1. satır kanca (videodaki iddia, anahtar kelimeli); 1–2 cümle ek bilgi; yorum sorusu; paylaşım çağrısı "Bunu bilməyən dostuna göndər 📩"; "Daha çox maraqlı fakt üçün izlə: @maraqloid"; 3–5 hashtag (#maraqlıfaktlar #bilirdinizmi #azərbaycan + konu).
 - Haftalık öğrenimler varsa (`insights.md`), konu ve kanca seçiminde onları uygula.
 

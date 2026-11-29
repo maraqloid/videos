@@ -249,6 +249,25 @@ def clean_tts_text(t):
     return re.sub(r"\.{2,}", ".", t)
 
 # ---------------- music ----------------
+def sfx(scene_starts, total):
+    """Procedural sound effects (no licensing issues): a low impact hit at 0 s (hook) and a soft whoosh at every cut."""
+    n = int(total * SR) + SR
+    out = np.zeros(n, np.float32)
+    rng = np.random.default_rng(7)
+    t = np.arange(int(0.6 * SR)) / SR
+    hit = (np.sin(2 * np.pi * (70 - 30 * t) * t) * np.exp(-t * 7) * 0.9
+           + rng.normal(0, 1, len(t)) * np.exp(-t * 40) * 0.25)
+    out[: len(hit)] += hit.astype(np.float32)
+    w_len = int(0.32 * SR)
+    noise = rng.normal(0, 1, w_len)
+    k = np.ones(24) / 24
+    whoosh = np.convolve(noise, k, mode="same") * np.sin(np.linspace(0, np.pi, w_len)) ** 2 * 0.35
+    for st in scene_starts[1:]:
+        i0 = max(0, int((st - 0.18) * SR))
+        seg = whoosh[: max(0, min(w_len, n - i0))]
+        out[i0: i0 + len(seg)] += seg.astype(np.float32)
+    return out[: int(total * SR) + 1]
+
 def music(dur):
     t = np.arange(int(dur * SR)) / SR
     chords = [[220, 277.18, 329.63], [196, 246.94, 293.66], [174.61, 220, 261.63], [196, 246.94, 329.63]]
@@ -667,8 +686,8 @@ def render_scene(sc, idx, total_scenes, t0_global, dur_total, out_path, pal, par
         tg = t0_global + t
         if src:
             frame = src.frame(i)
-            if idx > 0 and t < 0.3:  # quick punch-in at each cut
-                z = 1.0 + 0.07 * (1 - clamp(t / 0.3)) ** 3  # ease-out, never below 1
+            if t < (0.5 if idx == 0 else 0.3):  # opening zoom (hook) and quick punch-in at each cut
+                z = 1.0 + (0.18 if idx == 0 else 0.07) * (1 - clamp(t / (0.5 if idx == 0 else 0.3))) ** 3  # ease-out, never below 1
                 cw, chh = W / z, H / z
                 frame = frame.resize((W, H), Image.BICUBIC, box=((W - cw) / 2, (H - chh) / 2, (W + cw) / 2, (H + chh) / 2))
             bg = frame.convert("RGBA")
@@ -749,6 +768,13 @@ def render_scene(sc, idx, total_scenes, t0_global, dur_total, out_path, pal, par
         # brand (no progress bar: showing remaining length invites swipes)
         fbr = font(F_SEMI, 44)
         d.text((W // 2, 130), "MARAQLOID", font=fbr, fill=(255, 255, 255, 220), anchor="mm")
+        series = sc.get("_series")
+        if series:  # recurring series badge, e.g. "ƏSLİNDƏ?" -> builds a recognisable format
+            fs = font(F_BOLD, 38)
+            stxt = az_upper(series)
+            sw = d.textlength(stxt, font=fs)
+            d.rounded_rectangle([W / 2 - sw / 2 - 22, 166, W / 2 + sw / 2 + 22, 218], radius=26, fill=(255, 222, 60, 235))
+            d.text((W // 2, 192), stxt, font=fs, fill=(20, 10, 40, 255), anchor="mm")
         # fade in/out at scene edges (soft flash)
         img = bg.convert("RGB")
         if t < 0.12 and idx > 0 and not src:
@@ -783,6 +809,7 @@ def build(spec_path, out):
     for si, sc in enumerate(scenes):
         sc["_first"] = si == 0
         sc["_display_map"] = spec.get("display_map", {})
+        sc["_series"] = spec.get("series")
         lead = 0.0 if si == 0 else 0.1
         if gem is not None:
             a, gchunks = gem[si]; engine_used.add("gemini")
@@ -859,7 +886,11 @@ def build(spec_path, out):
     mus = music(total)[: len(mix)]
     if len(mus) < len(mix):
         mus = np.pad(mus, (0, len(mix) - len(mus)))
-    mix = np.clip(mix + mus * 0.35, -1, 1)
+    starts = list(np.cumsum([0] + [sc["dur"] for sc in scenes[:-1]]))
+    fx = sfx(starts, total)[: len(mix)]
+    if len(fx) < len(mix):
+        fx = np.pad(fx, (0, len(mix) - len(fx)))
+    mix = np.clip(mix + mus * 0.35 + fx * float(os.environ.get("MQ_SFX", "0.5")), -1, 1)
     wavp = os.path.join(work, "mix.wav")
     with wave.open(wavp, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())
