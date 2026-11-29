@@ -139,6 +139,15 @@ def tts(text):
                         "-f", "f32le", "-ar", str(SR), "pipe:1"], input=a.tobytes(), capture_output=True, check=True)
     return np.frombuffer(p.stdout, np.float32).copy(), "espeak"
 
+def tts_mode():
+    """MQ_TTS = auto | gemini | elevenlabs | edge. auto: Gemini if its key is set, else ElevenLabs, else edge/espeak."""
+    m = os.environ.get("MQ_TTS", "auto").lower()
+    if m != "auto":
+        return m
+    if os.environ.get("MQ_GEMINI_KEY") or os.environ.get("GEMINI_API_KEY"):
+        return "gemini"
+    return "elevenlabs" if os.environ.get("MQ_ELEVEN_KEY") else "edge"
+
 def trim(a, thr=0.01):
     idx = np.where(np.abs(a) > thr)[0]
     return a[max(0, idx[0] - 600): idx[-1] + 1200] if len(idx) else a
@@ -648,11 +657,33 @@ def build(spec_path, out):
     scenes = spec["scenes"]
     voice_parts, engine_used = [], set()
     gap = np.zeros(int(0.12 * SR), np.float32)
+    gem = None
+    if tts_mode() == "gemini":
+        try:
+            sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+            import tts_gemini
+            for sc in scenes:
+                sc["text"] = clean_tts_text(sc["text"])
+            gem = tts_gemini.scenes_audio([sc["text"] for sc in scenes], chunks_of,
+                                          cache_dir=os.path.join(work, "tts_cache"))
+        except Exception as e:
+            print("gemini failed, falling back:", e, file=sys.stderr)
     for si, sc in enumerate(scenes):
         sc["_first"] = si == 0
         sc["_display_map"] = spec.get("display_map", {})
         lead = 0.0 if si == 0 else 0.1
-        if os.environ.get("MQ_ELEVEN_KEY"):
+        if gem is not None:
+            a, gchunks = gem[si]; engine_used.add("gemini")
+            # spread each caption chunk's time evenly over its letters -> char timings, so tighten() can reuse them
+            chars = []
+            for k, c in enumerate(gchunks):
+                txt = c["text"] + (" " if k < len(gchunks) - 1 else "")
+                step = (c["e"] - c["s"]) / max(1, len(txt))
+                chars += [(ch, c["s"] + i * step, c["s"] + (i + 1) * step) for i, ch in enumerate(txt)]
+            a, chars = tighten(a, chars)
+            sc["chunks"] = [{"text": c["text"], "s": c["s"] + lead, "e": c["e"] + lead} for c in chunk_times(sc["text"], chars)]
+            audio = [np.zeros(int(lead * SR), np.float32), a]
+        elif os.environ.get("MQ_ELEVEN_KEY"):
             sc["text"] = clean_tts_text(sc["text"])
             a, chars = tts_aligned(sc["text"]); engine_used.add("elevenlabs")
             sp = float(os.environ.get("MQ_SPEED", "1.3"))
