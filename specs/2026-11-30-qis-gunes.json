@@ -1,0 +1,11 @@
+{
+  "title": "Qışda Günəş bizə ən yaxın olur",
+  "series": "Əslində?",
+  "palette": [[20, 40, 90], [255, 170, 60]],
+  "scenes": [
+    {"text": "Qışda Günəş bizə ən yaxın olur!", "emoji": ["☀️", "🌍"], "big": "ƏN YAXIN!", "query": "sun solar flare", "source": "nasa"},
+    {"text": "Yanvarın əvvəlində Yer Günəşə ən yaxın nöqtəyə çatır. Bəs onda niyə soyuqdur?", "emoji": ["❄️", "🤔"], "big": "BƏS NİYƏ?", "query": "snowfall forest trees"},
+    {"text": "Çünki fəsilləri məsafə yox, Yer oxunun əyilməsi yaradır.", "emoji": ["🌍", "🔄"], "big": "ƏYRİ OX", "query": "earth rotating space", "source": "nasa"},
+    {"text": "Elə bu vaxt Avstraliyada isə yaydır! Sən bunu bilirdin? Şərhdə yaz!", "emoji": ["🏖️", "💬"], "big": "SƏN BİLİRDİN?", "query": "beach summer waves"}
+  ]
+}

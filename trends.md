@@ -11,7 +11,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Qış Günəşdən uzaq olduğumuz üçün gəlmir — 9/10
+### 1. Qış Günəşdən uzaq olduğumuz üçün gəlmir — 9/10 — KULLANILDI 2026-11-30
 - **Trend:** AZ Google'da hava/погода aramaları 5000+ (Google Trends AZ, 29 Kas); 1 Aralık meteorolojik kışın başlangıcı. Önümüzdeki günberi: 3 Ocak 2027.
 - **Seri:** Əslində?
 - **Fakt:** Yer Günəşə ən yaxın nöqtəyə (perihel) yanvarın əvvəlində, yəni qışın ortasında çatır (~147,1 mln km); fəsilləri məsafə yox, Yer oxunun mailliyi yaradır.
