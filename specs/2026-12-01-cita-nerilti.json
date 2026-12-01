@@ -1,0 +1,11 @@
+{
+  "title": "Çita əslində nərildəyə bilmir",
+  "series": "Əslində?",
+  "palette": [[70, 45, 15], [240, 180, 70]],
+  "scenes": [
+    {"text": "Çita əslində nərildəyə bilmir!", "emoji": ["🐆", "❌"], "big": "NƏRİLTİ YOX!", "query": "cheetah running"},
+    {"text": "Bu qədər sürətli yırtıcı bəs hansı səsi çıxarır? Cavab gülməlidir.", "emoji": ["🤔", "🐆"], "big": "BƏS NƏ SƏS?", "query": "cheetah hunting savanna"},
+    {"text": "Çita ev pişiyi kimi mırıldayır və quş kimi cik-cik edir!", "emoji": ["🐈", "🐦"], "big": "MIR-MIR!", "query": "cheetah cub playing"},
+    {"text": "Saatda yüz on kilometrdən sürətli qaçır, amma nərildəyə bilmir. Sən bilirdin? Şərhdə yaz!", "emoji": ["💬", "🐆"], "big": "SƏN BİLİRDİN?", "query": "cheetah walking grass"}
+  ]
+}

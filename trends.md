@@ -9,7 +9,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Çita nərildəyə bilmir, pişik kimi mırıldayır — 9/10
+### 1. Çita nərildəyə bilmir, pişik kimi mırıldayır — 9/10 — KULLANILDI 2026-12-01
 - **Trend:** 4 Aralık Uluslararası Çita Günü; hayvan + inkâr kalıbı insights'ta en iyi elde tutma.
 - **Seri:** Əslində?
 - **Fakt:** Ən sürətli quru heyvanı olan çita aslan kimi nərildəyə bilmir; yalnız cikkildəyir, mırıldayır və miyovlayır. Üzündəki qara "göz yaşı" xətləri və içəri çəkilməyən caynaqları da var.
