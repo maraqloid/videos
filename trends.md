@@ -11,7 +11,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Dünyanın ilk SMS-i telefondan göndərilməyib — 9/10
+### 1. Dünyanın ilk SMS-i telefondan göndərilməyib — 9/10 — KULLANILDI 2026-12-02
 - **Trend:** 3 Aralık 1992'de ilk SMS — yarın yıl dönümü; teknoloji/gündelik nesne açısı (Lütfi Zadə tipi "hər gün istifadə etdiyin şey").
 - **Seri:** Əslində?
 - **Fakt:** İlk SMS 3 dekabr 1992-də 22 yaşlı mühəndis Nil Papvort tərəfindən kompüterdən göndərilib; mətn "Merry Christmas" idi, Vodafone direktoru Riçard Cərvis telefonunda alıb.

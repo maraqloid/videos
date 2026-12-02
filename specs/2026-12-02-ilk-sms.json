@@ -1,0 +1,12 @@
+{
+  "title": "İlk SMS telefondan göndərilməyib",
+  "series": "Əslində?",
+  "display_map": {"Es-Em-Es": "SMS", "Meri-Krismas": "MERRY CHRISTMAS"},
+  "palette": [[20, 40, 80], [90, 170, 240]],
+  "scenes": [
+    {"text": "Dünyanın ilk Es-Em-Es-i telefondan göndərilməyib!", "emoji": ["📱", "❌"], "big": "TELEFONDAN YOX!", "query": "phone typing message"},
+    {"text": "Bəs onda nədən göndərilib? Cavab gözlənilməzdir.", "emoji": ["🤔", "📱"], "big": "BƏS NƏDƏN?", "query": "phone message notification"},
+    {"text": "Min doqquz yüz doxsan ikidə bir mühəndis onu kompüterdən yazıb: Meri-Krismas!", "emoji": ["💻", "🎄"], "big": "KOMPÜTERDƏN!", "query": "computer keyboard typing"},
+    {"text": "Alan cavab verə bilmədi: telefonlar hələ Es-Em-Es göndərə bilmirdi! Sən bilirdin? Şərhdə yaz!", "emoji": ["💬", "📱"], "big": "SƏN BİLİRDİN?", "query": "phone vintage cellphone"}
+  ]
+}
