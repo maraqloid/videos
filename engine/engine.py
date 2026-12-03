@@ -334,8 +334,14 @@ def wrap(text, f, maxw, d):
 
 # ---------------- real footage (Pexels) ----------------
 def _http_json(url, headers):
-    import urllib.request
-    return json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30).read())
+    import urllib.request, urllib.error, time
+    for attempt in range(4):
+        try:
+            return json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30).read())
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == 3:
+                raise
+            time.sleep(5 * (attempt + 1))  # rate limit: back off and retry
 
 def _download(url, path):
     import urllib.request

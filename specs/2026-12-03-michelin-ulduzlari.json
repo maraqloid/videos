@@ -1,0 +1,60 @@
+{
+  "title": "Mişlen ulduzlarını təkər şirkəti verir",
+  "series": "Əslində?",
+  "display_map": {
+    "Mişlen": "MICHELIN"
+  },
+  "palette": [
+    [
+      120,
+      20,
+      30
+    ],
+    [
+      240,
+      180,
+      60
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "Mişlen ulduzlarını əslində təkər şirkəti verir!",
+      "emoji": [
+        "⭐",
+        "🛞"
+      ],
+      "big": "TƏKƏR ŞİRKƏTİ!",
+      "query": "car drift tires road",
+      "pixabay_id": 94110,
+      "offset": 3.0
+    },
+    {
+      "text": "Min doqquz yüzüncü ildə iki qardaş sürücülərə pulsuz kitab payladı. Niyə?",
+      "emoji": [
+        "📕",
+        "🚗"
+      ],
+      "big": "PULSUZ KİTAB",
+      "query": "vintage car driving road"
+    },
+    {
+      "text": "Sürücülər uzaq restoranlara getsin, təkərlər yeyilsin və yenisini alsınlar!",
+      "emoji": [
+        "🛞",
+        "🍽️"
+      ],
+      "big": "YENİ TƏKƏR",
+      "query": "car driving countryside road"
+    },
+    {
+      "text": "Ulduzlar min doqquz yüz iyirmi altıda gəldi. Sən ulduzlu restoranda olmusan? Şərhdə yaz!",
+      "emoji": [
+        "💬",
+        "⭐"
+      ],
+      "big": "SƏN OLMUSAN?",
+      "query": "chef cooking kitchen",
+      "pixabay_id": 197205
+    }
+  ]
+}

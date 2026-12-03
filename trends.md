@@ -9,7 +9,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Michelin ulduzlarını əslində təkər şirkəti verir — 9/10
+### 1. Michelin ulduzlarını əslində təkər şirkəti verir — 9/10 — KULLANILDI 2026-12-03
 - **Trend:** Bu akşam İstanbul'da Michelin Rehberi Türkiye 2027 seçkisi açıklanıyor (TR gündem + yemek sayfaları). https://tr.euronews.com/2026/10/09/2027-michelin-rehberi-turkiye-seckisi-3-aralikta-aciklanacak
 - **Seri:** Əslində?
 - **Fakt:** Bələdçini 1900-də təkər istehsalçısı Mişlen qardaşları yaradıb: məqsəd sürücüləri daha çox yol getməyə həvəsləndirib daha çox təkər satmaq idi; ilk ~20 il pulsuz paylanıb, ilk ulduz 1926-da verilib.
