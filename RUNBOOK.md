@@ -79,7 +79,7 @@ Emojiler vektör Noto setinden (npm @svgmoji/noto, ilk çalıştırmada indirili
 ## Başlık ve açıklama (arama + etkileşim)
 - **YouTube başlığı:** ≤60 karakter, insanların arayacağı anahtar kelime başta (konu adı), merak uyandıran iddia ya da soru, sonda 1 emoji + `#shorts`. Örn: "Venerada gün ildən uzundur?! 🪐 #shorts"
 - **YouTube açıklaması:** 1. cümle anahtar kelimeleri içeren özet; 2. cümle yorum sorusu ("Sən bunu bilirdin? Şərhdə yaz 👇"); sonra "Daha çox maraqlı fakt üçün abunə olun! 🔔"; sonra 3–4 hashtag (#maraqlıfaktlar #bilirdinizmi + konu + #shorts).
-- **Instagram ilk yorum:** Buffer'da Instagram gönderisine `metadata.instagram.firstComment` ile tek cümlelik, cevabı kolay bir soru ekle (videodaki soruyla aynı, ör. "Sənə görə neçə tondur? Rəqəmi yaz 👇"). Boş yorum alanı ilk yorumu caydırır.
+- **Instagram ilk yorum:** Buffer'da Instagram gönderisine `metadata.instagram.firstComment` ile tek cümlelik, cevabı kolay bir soru ekle (videodaki soruyla aynı, ör. "Sənə görə neçə tondur? Rəqəmi yaz 👇"). Boş yorum alanı ilk yorumu caydırır. **Not (3 Ara 2026):** Buffer ücretsiz planında `firstComment` 400 hatası veriyor ("First comment requires a paid plan") → firstComment GÖNDERME; aynı soruyu açıklamaya "Hə ya yox, şərhdə yaz 👇" gibi koy.
 - **Instagram açıklaması:** 1. satır kanca (videodaki iddia, anahtar kelimeli); 1–2 cümle ek bilgi; yorum sorusu; paylaşım çağrısı "Bunu bilməyən dostuna göndər 📩"; "Daha çox maraqlı fakt üçün izlə: @maraqloid"; 3–5 hashtag (#maraqlıfaktlar #bilirdinizmi #azərbaycan + konu).
 - Haftalık öğrenimler varsa (`insights.md`), konu ve kanca seçiminde onları uygula.
 
