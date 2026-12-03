@@ -1,71 +1,79 @@
-# Trend adayları — 2 Aralık 2026 (Çarşamba, Bakü)
+# Trend adayları — 3 Aralık 2026 (Perşembe, Bakü)
 
 ## Kaynaklar
-- ❌ trends24.in (AZ/TR), getdaytrends.com, Google Trends RSS (AZ/TR/US): sayfa okuma izni yine alınamadı → okunamadı
-- ⚠️ WebSearch X/Twitter gündem (TR), "trending on X today", TikTok trend, azca "viral" sorguları: güncel somut liste çıkmadı (yalnızca eski/2025 rehberleri)
-- ✅ earlygame.com + nofilmschool: 18 Ara "Dunesday" — Dune: Part Three ile Avengers: Doomsday aynı gün; ön satış/IMAX tartışması aylardır gündemde
-- ✅ history.com: 3 Ara = ilk SMS'in 34. yıl dönümü (1992)
-- ✅ Söz/kültür: Cambridge yılın sözü "human" (17 Kas), Collins "mogging" (3 Kas); Spotify Wrapped 2026 bugün bekleniyor (resmî tarih yok, officialcharts tahmini)
-- ✅ brightsurf (bilim arşivi): en son haberler 23 Kas, güncel büyük keşif yok
-- Önceki günden geçerli: 5 Ara Dünya Torpaq Günü, 13–14 Ara Geminid zirvesi
+- ❌ trends24.in (AZ/TR), getdaytrends.com, Google Trends RSS (AZ/TR/US): sayfa okuma izni alınamadı → okunamadı
+- ⚠️ WebSearch X/TikTok/YouTube trend + azca "viral" sorguları: güncel somut liste yok (yalnızca 2025 rehberleri)
+- ✅ ensondakika.com.tr gündem özeti (TR): bu akşam Michelin Rehberi Türkiye 2027 töreni, MGM 11 ilde kar uyarısı, Hentbol EURO 2026 Antalya'da başlıyor
+- ✅ space.com + earthsky: 2 Ara Gaia DR4 yayınlandı; Pattinson'un yeni James Bond olması hâlâ konuşuluyor (16 Kas duyuru, 1 Ara space.com yazısı)
+- ⚠️ brightsurf (2 Ara): sıradan makaleler, kanal için uygun keşif yok
 
 ## Adaylar (puana göre)
 
-### 1. Dünyanın ilk SMS-i telefondan göndərilməyib — 9/10 — KULLANILDI 2026-12-02
-- **Trend:** 3 Aralık 1992'de ilk SMS — yarın yıl dönümü; teknoloji/gündelik nesne açısı (Lütfi Zadə tipi "hər gün istifadə etdiyin şey").
+### 1. Michelin ulduzlarını əslində təkər şirkəti verir — 9/10
+- **Trend:** Bu akşam İstanbul'da Michelin Rehberi Türkiye 2027 seçkisi açıklanıyor (TR gündem + yemek sayfaları). https://tr.euronews.com/2026/10/09/2027-michelin-rehberi-turkiye-seckisi-3-aralikta-aciklanacak
 - **Seri:** Əslində?
-- **Fakt:** İlk SMS 3 dekabr 1992-də 22 yaşlı mühəndis Nil Papvort tərəfindən kompüterdən göndərilib; mətn "Merry Christmas" idi, Vodafone direktoru Riçard Cərvis telefonunda alıb.
-- **Kanca:** "Dünyanın ilk SMS-i telefondan göndərilməyib!"
-- **Doğrulama:** https://www.history.com/this-day-in-history/december-3/first-sms-text-message-sent ("uses a personal computer", "Merry Christmas") · https://www.vodafone.com/news/technology/25-anniversary-text-message
-- **Görsel:** İyi. `typing text message phone`, `old mobile phone`, `computer keyboard typing`, `christmas lights`, `office 1990s computer`
-- Not: İdeal yayın 2–3 Aralık. Telefon modeli/mesaj sayısı rakamı verme (doğrulanmadı).
+- **Fakt:** Bələdçini 1900-də təkər istehsalçısı Mişlen qardaşları yaradıb: məqsəd sürücüləri daha çox yol getməyə həvəsləndirib daha çox təkər satmaq idi; ilk ~20 il pulsuz paylanıb, ilk ulduz 1926-da verilib.
+- **Kanca:** "Michelin ulduzlarını təkər şirkəti verir!"
+- **Doğrulama:** https://guide.michelin.com/tr/en/article/features/about-the-michelin-guide · https://www.michelin.co.uk/blog/articles/history-of-the-michelin-guide
+- **Görsel:** Çok iyi. `car tire`, `chef plating food`, `fine dining restaurant`, `vintage car driving`, `road trip car`. Logo/rehber görüntüsü KULLANMA.
+- Not: İdeal yayın 3–4 Aralık. Türkiye'deki yıldızlı restoran sayısı verme (tören sonrası değişiyor).
 
-### 2. Pişik şirin dadı hiss edə bilmir — 8/10 (önceki günden)
-- **Trend:** TikTok "My moon my meow cat" formatı (virlo.ai, 30 Kas); kedi içerikleri sürekli yüksek; hayvan + inkâr = insights'ta en iyi kalıp.
-- **Seri:** Bunu bilirdin?
-- **Fakt:** Pişiklərdə şirin dadı tutan Tas1r2 geni işləmir; aslan, pələng də daxil pişikkimilər şəkərin dadını bilmir.
-- **Kanca:** "Pişik şirin dadı ümumiyyətlə bilmir!"
-- **Doğrulama:** https://www.scientificamerican.com/article/strange-but-true-cats-cannot-taste-sweets/ · https://journals.plos.org/plosgenetics/article/info%3Adoi%2F10.1371%2Fjournal.pgen.0010003
-- **Görsel:** Çok iyi. `cat eating`, `cat licking`, `kitten closeup`, `lion eating meat`, `sugar cubes`
-
-### 3. Səhraların çoxunda əslində qum yoxdur — 8/10
-- **Trend:** "Dunesday" (18 Ara: Dune: Part Three + Avengers: Doomsday); fragman/ön satış haberleri sürekli trend. En iyi zaman 14–18 Aralık.
+### 2. Ceyms Bond əslində quş alimi idi — 8/10
+- **Trend:** Robert Pattinson yeni 007 (16 Kas resmî; hâlâ magazin/film gündeminde). https://www.itv.com/news/2026-11-16/robert-pattinson-named-as-new-james-bond
 - **Seri:** Əslində?
-- **Fakt:** Yer üzündəki səhraların yalnız təxminən 20%-i qumla örtülüdür; qalanı daşlı düzənlik, çınqıl, qayalıq və dağlardır.
-- **Kanca:** "Səhraların çoxunda əslində qum yoxdur!"
-- **Doğrulama:** https://pubs.usgs.gov/gip/deserts/features ("Sand covers only about 20 percent of the Earth's deserts") · https://nofilmschool.com/dunesday
-- **Görsel:** Çok iyi. `sand dunes wind`, `rocky desert`, `desert drone`, `gravel plain desert`, `desert mountains`. Filmden görüntü KULLANMA.
-- Not: 26 Kas Antarktida videosuyla karışmasın; Antarktida'ya değinme, yalnız qum/daş karşıtlığı.
+- **Fakt:** Yan Fleminq casusun adını Yamaykadakı evində saxladığı "Birds of the West Indies" kitabının müəllifi, amerikalı ornitoloq Ceyms Bonddan (1900–1984) götürüb.
+- **Kanca:** "Ceyms Bond əslində quş alimi idi!"
+- **Doğrulama:** https://blog.tepapa.govt.nz/2019/08/22/how-james-bond-got-his-name-ornithologist-to-superspy/ · https://en.wikipedia.org/wiki/James_Bond_(ornithologist)
+- **Görsel:** İyi. `tropical birds`, `hummingbird`, `birdwatching binoculars`, `jamaica beach`, `parrot flying`. Film/aktör görüntüsü KULLANMA.
 
-### 4. Bir qaşıq torpaqda Yer üzündəki insanlardan çox canlı var — 7/10 (önceki günden)
-- **Trend:** 5 Aralık Dünya Torpaq Günü (FAO). Yayın en geç 5 Aralık.
-- **Seri:** Bunu bilirdin?
-- **Fakt:** Bir xörək qaşığı torpaqdakı canlıların sayı Yer üzündəki bütün insanlardan çoxdur.
-- **Kanca:** "Bu qaşıqda bütün insanlardan çox canlı var!"
-- **Doğrulama:** https://www.fao.org/world-soil-day/en
-- **Görsel:** Orta-iyi. `soil hands`, `earthworm soil`, `microscope bacteria`, `crowd people city`. "Çay qaşığı" değil "xörək qaşığı".
+### 3. Pişik şirin dadı hiss edə bilmir — 8/10 (önceki günden)
+- **Trend:** Kedi içerikleri sürekli yüksek; hayvan + inkâr = insights'ta en iyi kalıp.
+- **Seri:** Bunu bilirdin? · **Kanca:** "Pişik şirin dadı ümumiyyətlə bilmir!"
+- **Fakt:** Pişiklərdə şirin dadı tutan Tas1r2 geni işləmir; aslan, pələng də daxil.
+- **Doğrulama:** https://www.scientificamerican.com/article/strange-but-true-cats-cannot-taste-sweets/
+- **Görsel:** Çok iyi. `cat eating`, `kitten closeup`, `lion eating meat`, `sugar cubes`
 
-### 5. Bu ulduz axını kometdən yox, asteroiddən gəlir — 8/10 (ideal 11–13 Ara)
-- **Trend:** Geminidler 13–14 Aralık zirvesi; ay ince hilal.
-- **Seri:** Əslində?
-- **Fakt:** Geminidlər 3200 Faeton asteroidinin qırıntılarıdır; çox ulduz axını isə kometlərdən yaranır.
-- **Kanca:** "Bu ulduz axını kometdən gəlmir!"
-- **Doğrulama:** https://www.nasa.gov/blogs/watch-the-skies/2024/12/12/its-an-asteroid-its-a-comet-its-the-geminids-meteor-shower · https://earthsky.org/astronomy-essentials/everything-you-need-to-know-geminid-meteor-shower/
-- **Görsel:** İyi. `meteor shower night sky`, `shooting star`, `asteroid space`, `starry night timelapse`
-
-### 6. Piramidalar tikiləndə mamontlar hələ yaşayırdı — 6/10
-- **Trend:** Ice Age 6 (18 Ara, sınırlı gösterim; Box Office Mojo). Dunesday gölgesinde, güncellik zayıf.
+### 4. İki milyard ulduzluq xəritə Süd Yolunun cəmi 1%-idir — 7/10
+- **Trend:** 2 Ara ESA Gaia DR4 yayımlandı (space.com canlı yayın, earthsky). https://earthsky.org/space/gaia-data-release-2-billion-stars-black-holes-planets/
 - **Seri:** Gündəm
-- **Fakt:** Son yunlu mamontlar Vrangel adasında ~4000 il əvvələ qədər yaşayıb — Gizə piramidalarından sonra.
-- **Kanca:** "Piramidalar tikiləndə mamontlar hələ yaşayırdı!"
-- **Doğrulama:** https://worldatlas.com/articles/did-woolly-mammoths-still-roam-parts-of-earth-when-the-great-pyramids-were-built.html
-- **Görsel:** Orta. `pyramids giza aerial`, `elephant snow`, `arctic tundra`, `mammoth skeleton museum`
+- **Fakt:** Gaia ~2 milyard ulduzu xəritələyib, amma bu Süd Yolundakı ulduzların təxminən 1%-dir.
+- **Kanca:** "Bu nəhəng xəritə Qalaktikanın heç 1%-i deyil!"
+- **Doğrulama:** https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_factsheet ("about 1 percent")
+- **Görsel:** İyi. `milky way timelapse`, `stars night sky`, `galaxy space`, `telescope observatory`
+- Not: DR4 kara delik/ötegezegen rakamları kaynaklar arasında tutarsız → KULLANMA.
+
+### 5. Qar dənəciyi niyə həmişə altı qollu olur — 7/10
+- **Trend:** TR'de MGM kar uyarısı (11 il), AZ'de dekabr soyuq gözlənilir; kış ilk karı.
+- **Seri:** Bunu bilirdin? · **Kanca:** "Qar dənəciyinin həmişə altı qolu var!"
+- **Fakt:** Su molekulları altıbucaqlı qəfəs qurur, ona görə qar kristalı altı simmetriyalıdır; eyni dənəcikdə qollar belə nadir hallarda eyni olur.
+- **Doğrulama:** https://www.pbs.org/newshour/science/the-science-of-snowflakes (Libbrecht)
+- **Görsel:** Çok iyi. `snowflake macro`, `snow falling`, `ice crystal`, `winter forest snow`
+- Not: Nadir üçgen/12 qollu dənəciklər var → "demək olar ki, həmişə" de. Qütb ayısı videosundaki "ağ deyil" açısını TEKRARLAMA.
+
+### 6. Bir qaşıq torpaqda bütün insanlardan çox canlı var — 7/10 (SON GÜN: 4–5 Ara)
+- **Trend:** 5 Aralık Dünya Torpaq Günü (FAO). · **Seri:** Bunu bilirdin?
+- **Kanca:** "Bu qaşıqda bütün insanlardan çox canlı var!" · "xörək qaşığı" de.
+- **Doğrulama:** https://www.fao.org/world-soil-day/en
+- **Görsel:** Orta-iyi. `soil hands`, `earthworm soil`, `microscope bacteria`, `crowd people city`
+
+### 7. Səhraların çoxunda əslində qum yoxdur — 8/10 (ideal 14–18 Ara)
+- **Trend:** 18 Ara "Dunesday" (Dune: Part Three + Avengers: Doomsday). · **Seri:** Əslində?
+- **Fakt:** Səhraların yalnız ~20%-i qumla örtülüdür. · **Kanca:** "Səhraların çoxunda əslində qum yoxdur!"
+- **Doğrulama:** https://pubs.usgs.gov/gip/deserts/features
+- **Görsel:** `sand dunes wind`, `rocky desert`, `desert drone`. Antarktida'ya değinme.
+
+### 8. Bu ulduz axını kometdən yox, asteroiddən gəlir — 8/10 (ideal 11–13 Ara)
+- **Trend:** Geminidler 13–14 Ara zirvesi. · **Seri:** Əslində? · **Kanca:** "Bu ulduz axını kometdən gəlmir!"
+- **Fakt:** Geminidlər 3200 Faeton asteroidinin qırıntılarıdır.
+- **Doğrulama:** https://www.nasa.gov/blogs/watch-the-skies/2024/12/12/its-an-asteroid-its-a-comet-its-the-geminids-meteor-shower
+- **Görsel:** `meteor shower night sky`, `shooting star`, `starry night timelapse`
 
 ## Elenenler (kısa)
-- Spotify Wrapped: tarih resmî değil, kalıcı fakt açısı yok. Avengers: Doomsday: gerçek bilgi açısı yok (Dune → səhra açısı seçildi).
-- Cambridge "human" / Collins "mogging": dil trendi, görsel ve fakt açısı zayıf.
-- 3 Ara 1967 ilk kalp nakli: sağlık konusu → elendi.
+- TÜİK enflasyon, siyasi ziyaretler, Yemen/Gazze/İran: siyaset/çatışma. Dünya Engelliler Günü: hassas, sağlık sınırında.
+- Hentbol EURO 2026 Antalya: ilgi düşük, güçlü fakt açısı yok. Spotify Wrapped 2026: tarih belirsiz.
+- Gaia "en yakın kara delik 650 ışık yılı": tek kaynak, ikinci kaynak doğrulamadı.
 
 ## Önceki günlerden kullanılmamış iyi adaylar
-- Hinduşka əslində Hindistandan deyil — 6/10 (Yılbaşı hindisi ile Aralık sonuna kadar) · https://www.nationalgeographic.com/culture/article/fowl-play-the-twisted-linguistics-of-turkey
+- Piramidalar tikiləndə mamontlar hələ yaşayırdı — 6/10 (Ice Age 6, 18 Ara) · https://worldatlas.com/articles/did-woolly-mammoths-still-roam-parts-of-earth-when-the-great-pyramids-were-built.html
+- Hinduşka əslində Hindistandan deyil — 6/10 (Aralık sonuna kadar) · https://www.nationalgeographic.com/culture/article/fowl-play-the-twisted-linguistics-of-turkey
 - Neptunun ən böyük ayı (Triton) tərsinə fırlanır — 5/10 · https://science.nasa.gov/neptune/moons/triton
