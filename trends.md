@@ -18,7 +18,7 @@
 - **Doğrulama:** https://www.livescience.com/technology/what-do-black-boxes-on-planes-actually-record ("They're orange — on purpose")
 - **Görsel:** Çok iyi. `airplane takeoff`, `airplane cockpit`, `airport runway night`, `plane clouds`. Qəza/enkaz görüntüsü KULLANMA; qəzadan bəhs etmə, "axtarışda tez tapılsın" de.
 
-### 2. Ay əslində köhnə asfalt kimi tünd rənglidir — 8/10
+### 2. Ay əslində köhnə asfalt kimi tünd rənglidir — 8/10 — KULLANILDI 2026-12-04
 - **Trend:** TikTok/IG "My moon my man" (zirvede) + "My moon my meow"; 24 Ara süper ay (yılın sonuncusu). https://virlo.ai/trends/2026-12 · https://skyatnightmagazine.com/news/christmas-eve-supermoon-2026
 - **Seri:** Əslində? · **Kanca:** "Ay əslində ağ deyil, asfalt kimi tündür!"
 - **Fakt:** Ay üzərinə düşən Günəş işığının cəmi ~onda birini əks etdirir; NASA onu asfaltla müqayisə edir.

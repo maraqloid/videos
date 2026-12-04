@@ -1,0 +1,56 @@
+{
+  "title": "Ay əslində asfalt kimi tündür",
+  "series": "Əslində?",
+  "palette": [
+    [
+      20,
+      24,
+      40
+    ],
+    [
+      200,
+      200,
+      215
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "Ay əslində ağ deyil, köhnə asfalt kimi tündür!",
+      "emoji": [
+        "🌕",
+        "🌑"
+      ],
+      "big": "AY TÜNDDÜR!",
+      "query": "moon rising timelapse",
+      "pixabay_id": 326908
+    },
+    {
+      "text": "Bəs onda gecə səmasında niyə bu qədər parlaq görünür?",
+      "emoji": [
+        "🌙",
+        "✨"
+      ],
+      "big": "BƏS NİYƏ?",
+      "query": "moon night clouds"
+    },
+    {
+      "text": "Ay Günəş işığının cəmi on faizə yaxınını qaytarır. Qaranlıq səmada bu da bəs edir!",
+      "emoji": [
+        "☀️",
+        "🌕"
+      ],
+      "big": "CƏMİ 10%",
+      "query": "moon craters rotation",
+      "pixabay_id": 44335
+    },
+    {
+      "text": "Yəni ayaq altındakı asfaltla Ay demək olar eyni rəngdədir. Sən bilirdin? Şərhdə yaz!",
+      "emoji": [
+        "💬",
+        "🛣️"
+      ],
+      "big": "SƏN BİLİRDİN?",
+      "query": "asphalt road driving"
+    }
+  ]
+}
