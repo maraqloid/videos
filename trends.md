@@ -12,7 +12,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Təyyarənin "qara qutusu" əslində qara deyil — 9/10 (ideal 5–7 Ara)
+### 1. Təyyarənin "qara qutusu" əslində qara deyil — 9/10 (ideal 5–7 Ara) — KULLANILDI 2026-12-05
 - **Trend:** 7 Ara Uluslararası Sivil Havacılık Günü (ICAO). https://www.icao.int/international-civil-aviation-day-7-december
 - **Seri:** Əslində? · **Kanca:** "Təyyarənin qara qutusu əslində qara deyil!"
 - **Fakt:** Uçuş qeydiyyatçıları parlaq narıncı rəngə boyanır ki, axtarışda tez tapılsın.
