@@ -1,0 +1,56 @@
+{
+  "title": "Santa Klaus əslində Türkiyədə yaşayıb",
+  "series": "Əslində?",
+  "palette": [
+    [
+      30,
+      14,
+      18
+    ],
+    [
+      200,
+      30,
+      40
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "Santa Klaus əslində Türkiyədə yaşayıb!",
+      "emoji": [
+        "🎅",
+        "🇹🇷"
+      ],
+      "big": "TÜRKİYƏDƏ!",
+      "query": "santa claus christmas",
+      "pixabay_id": 74718
+    },
+    {
+      "text": "Rəvayətə görə, onun əsli dördüncü əsrdə Antalyada yepiskop olan Nikolaydır.",
+      "emoji": [
+        "⛪",
+        "🏛️"
+      ],
+      "big": "IV ƏSR, ANTALYA",
+      "query": "antalya coast aerial"
+    },
+    {
+      "text": "Hollandlar ona Sinterklas dedi, Amerikada bu ad Santa Klaus oldu.",
+      "emoji": [
+        "🌷",
+        "🗽"
+      ],
+      "big": "SİNTERKLAS",
+      "query": "amsterdam canal boat",
+      "pixabay_id": 213096
+    },
+    {
+      "text": "Yəni Santa Şimal qütbündən yox, Antalyadan gəlir. Sən bilirdin? Şərhdə yaz!",
+      "emoji": [
+        "💬",
+        "🎁"
+      ],
+      "big": "SƏN BİLİRDİN?",
+      "query": "christmas tree lights"
+    }
+  ]
+}

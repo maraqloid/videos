@@ -11,7 +11,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Santa Klausun əsli Türkiyədəndir — 9/10 (BUGÜN 6 Ara)
+### 1. Santa Klausun əsli Türkiyədəndir — 9/10 (BUGÜN 6 Ara) — KULLANILDI 2026-12-06
 - **Trend:** 6 Ara Aziz Nikolaos günü + IG/TikTok Noel içerikleri ("Dear Santa", "Last Christmas"). https://newengen.com/insights/instagram-trends/
 - **Seri:** Əslində? · **Kanca:** "Santa Klaus əslində Türkiyədə yaşayıb!"
 - **Fakt:** Santa obrazı IV əsrdə Myrada (indiki Demre, Antalya) yepiskop olmuş Müqəddəs Nikolaydan gəlir; Hollandiyada "Sinterklaas" oldu, köçkünlər Nyu-Yorka apardı; qalıqları 1087-də İtaliyanın Bari şəhərinə aparılıb.
