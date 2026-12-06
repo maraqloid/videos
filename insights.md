@@ -1,22 +1,23 @@
 # Haftalık öğrenimler
 
-_Son analiz: 29 Kasım 2026 (Bakü) · Dayanak: 15 video = 30 gönderi (YT Shorts + IG Reels, 15–29 Kas). Bulud (29 Kas) ve Qütb ayısı YT (28 Kas) henüz veri yok → dışarıda. Antarktida (26 Kas) ve İldırım (21 Kas) IG'de 1 erişim aldı (dağıtım sorunu olabilir) → karşılaştırma dışı. Örneklem küçük: yön gösterir, kesin değil._
+_Son analiz: 6 Aralık 2026 (Bakü) · Dayanak: 22 video = 44 gönderi (YT Shorts + IG Reels, 14 Kas–6 Ara). 5–6 Ara gönderileri henüz olgunlaşmadı → karşılaştırma dışı. IG'de ≤3 izlenme alan 5 video (İldırım, Antarktida, Bulud, Çita, Ay) dağıtım sorunu sayıldı → ortalamalara katılmadı. Örneklem küçük: yön gösterir, kesin değil._
 
-**Özet veri:** Son 7 gün 664 izlenme (önceki hafta 745, −%11), 2 beğeni (önceki 7), 0 yorum. IG ortalaması yükseldi (~115 izlenme/video, önceki ~92), YouTube düştü (~18/video, önceki ~27). 30 gönderide toplam 0 yorum, 0 kaydetme. Ortalama izleme 4.5–7.8 sn / ~21 sn video.
+**Özet veri:** Son 7 gün 785 izlenme (önceki 812, −%3), 13 beğeni (önceki 5), 0 yorum, etkileşim %1.79 (önceki %0.68). YouTube ilk kez IG'yi geçti: Çita 212 ve Ay 191 izlenme (YT eski ortalaması ~25). 44 gönderide toplam 0 yorum, 0 kaydetme; tek paylaşım patlaması hâlâ Flaminqo (9 paylaşım).
 
 ## Daha çok yap
-- "İnkâr + şaşırtıcı gerçek" kancası ("X əslində Y deyil!", "...bir dənə də Z yoxdur!"): IG ortalama ~112 izlenme (5 video) vs rakamlı kancalar ~66 (4 video). Ana kalıp bu olsun.
-- İnsan bədəni + hayvanlar: Barmaqlar (133 izlenme, 6.8 sn izleme) ve Qütb ayısı (129, 7.8 sn – en uzun izleme) en iyi elde tutma.
-- Gündem/popüler kültür: GTA 6 hâlâ rekor (IG 193 / 160 erişim). Haftada 1 gündem konusu.
-- Azerbaycan konusu insan açısıyla çalışıyor: Lütfi Zadə IG 112 izlenme (palçıq vulkanı 29'du). Yerel konuyu kişi/gündelik nesne üzerinden anlat, coğrafya üzerinden değil.
+- "Əslində ... deyil!" inkâr kancası ana kalıp olarak kalsın: IG ort. ~99 izlenme (8 video) vs rakamla açılan kancalar ~68 (4 video).
+- Hayvan + uzay/doğa konuları: en iyi YT (Çita 212, Ay 191) ve en iyi IG'lerin çoğu (Barmaq 137, Qütb ayısı 130, Köpəkbalığı 111) bu gruptan.
+- ~15–17 sn video: izlenme oranı yükseldi (Michelin IG ort. 8.1 sn / 16.5 sn ≈ %49; eski ~21 sn videolarda %22–36). Bu uzunlukta kal.
+- YT açıklamasının ilk cümlesi IG ile aynı kısa kanca olsun (Çita/Ay böyleydi). Tek başına yetmiyor (Michelin YT 3) ama bırakma.
+- Haftada 1 gündem/popüler kültür konusu (GTA 6 IG 194, hâlâ IG rekoru).
 
 ## Daha az yap
-- Rakamla açılan ama inkâr içermeyen kancalar (Venera 65, Sümüklər 70, Palçıq 29) – ortalamanın altında.
-- İki seçenekli yorum sorusu (23–28 Kas, 6 videoda denendi): yine 0 yorum. Tek başına yorum getirmiyor; videonun sonunda daha kısa tut.
-- YouTube açıklama/başlığını uzun açıklayıcı cümleyle başlatmak (YT izlenmesi her hafta düşüyor).
+- Teknoloji/iş tarihi konuları YouTube'da çok zayıf (SMS 10, Michelin 3); IG'de orta (81–114). Bu konular gelirse kancayı hayvan/doğa kadar görsel ve şaşırtıcı yap.
+- Rakamla açılan, inkâr içermeyen kancalar (Palçıq 29, Venera 65, Sümük 75).
+- "Hə ya yox, şərhdə yaz" tipi yorum çağrısı 3 haftadır 0 yorum getirdi: altyazıda kısalt, yerine paylaşma çağrısını öne al.
 
 ## Sonraki hafta denenecek 2 fikir
-1. YouTube başlığı/ilk satırı IG ile aynı kısa kanca olsun ("Qütb ayısı əslində ağ deyil! 🐻‍❄️") → YT izlenmesi 18/video'nun üstüne çıkıyor mu, ölç.
-2. Videoda ekrana yazılı, cevabı bilinen tek kelimelik soru ("Sənə görə neçə tondur? Rəqəmi yaz 👇") + IG'de ilk yorum olarak aynı soru → ilk yorumu almayı hedefle.
+1. Çita/Ay formülünü tekrarla: 2 hayvan + 1 uzay konusu, "əslində" kancası, ~15 sn → YT'de 100+ izlenme tekrar ediyor mu, ölç.
+2. Flaminqo tipi "paylaşılabilir" kapanış: son sahnede ekranda "Bunu bilməyən dostunu etiketlə 👇" yazısı → paylaşım/etiket sayısını izle (yorum yerine).
 
-_Not: Antarktida ve İldırım IG'de neden 1 erişim aldı? (ses/telif, işlenme hatası) Instagram uygulamasında kontrol edilmeli. Bir sonraki analiz: 6 Aralık._
+_Not: IG'de 5 video (≈%23) neredeyse hiç dağıtılmadı (Çita 3, Ay 1 izlenme; aynı videolar YT'de en iyisiydi). Instagram uygulamasında bu Reels'lerin durumu / telif-ses uyarısı kontrol edilmeli. Sonraki analiz: 13 Aralık._
