@@ -12,7 +12,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Qar əslində ağ deyil — 9/10 (BUGÜN; TR kar tatili trendi)
+### 1. Qar əslində ağ deyil — 9/10 (BUGÜN; TR kar tatili trendi) — KULLANILDI 2026-12-07
 - **Trend:** Google Trends TR "istanbul okullar tatil mi" 200K+, "kocaeli valiliği" 100K+; 1–3 Ara kar tatilleri. https://www.ntv.com.tr/turkiye/bircok-ilde-egitime-kar-engeli-1753515
 - **Seri:** Əslində? · **Kanca:** "Qar əslində ağ deyil!"
 - **Fakt:** Qar dənəcikləri şəffaf buzdur; çoxüzlü kristallar işığın bütün rənglərini səpələyir, gözümüzə ağ görünür. Sıx buzlaq buzu isə mavi görünür.

@@ -1,0 +1,57 @@
+{
+  "title": "Qar əslində ağ deyil",
+  "series": "Əslində?",
+  "palette": [
+    [
+      12,
+      28,
+      52
+    ],
+    [
+      90,
+      160,
+      220
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "Qar əslində ağ deyil!",
+      "emoji": [
+        "❄️",
+        "🌨️"
+      ],
+      "big": "QAR AĞ DEYİL!",
+      "query": "snowfall forest heavy",
+      "pixabay_id": 243875
+    },
+    {
+      "text": "Hər qar dənəciyi şəffaf buzdur. Bəs onda niyə ağ görünür?",
+      "emoji": [
+        "❄️",
+        "🔍"
+      ],
+      "big": "ŞƏFFAF BUZ",
+      "query": "ice crystals freezing",
+      "pixabay_id": 7105
+    },
+    {
+      "text": "Milyonlarla kristal işığın bütün rənglərini səpələyir, gözümüz isə bunu ağ görür.",
+      "emoji": [
+        "🌈",
+        "✨"
+      ],
+      "big": "İŞIQ SƏPƏLƏNİR",
+      "query": "snow sparkle sunlight",
+      "pixabay_id": 100287
+    },
+    {
+      "text": "Sıxılmış buzlaq buzu isə mavi görünür. Qar ağdır deyən dostuna göndər!",
+      "emoji": [
+        "🧊",
+        "📩"
+      ],
+      "big": "DOSTUNA GÖNDƏR",
+      "query": "glacier blue ice"
+    }
+  ]
+}
