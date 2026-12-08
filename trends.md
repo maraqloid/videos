@@ -1,73 +1,71 @@
-# Trend adayları — 7 Aralık 2026 (Pazartesi, Bakü)
+# Trend adayları — 8 Aralık 2026 (Salı, Bakü)
 
 ## Kaynaklar
-- ❌ trends24.in/azerbaijan, Google Trends RSS (AZ): sayfa okuma izni yanıtsız → okunamadı (getdaytrends, RSS TR/US denenmedi, aynı engel)
-- ✅ Google Trends TR (son 24 sa): futbol maçları, "istanbul okullar tatil mi" 200K+, "kocaeli valiliği" 100K+ (kar tatili), istavrit, zeytin
-- ✅ milligazete/ntv (1–3 Ara): İstanbul ve birçok ilde kar nedeniyle okul tatili
-- ✅ virlo.ai (TikTok, 6 Ara): yeni trend yok; "My moon my man" hâlâ zirvede · que.es (TikTok Ara): Brr basket, "Jingle Bell Rock Brazil" dansı, "Lunch in my city"
-- ✅ blog.youtube (1 Ara): 2026 YT trendleri — GTA VI, The Backrooms, Squishy oyuncaklar, Dünya Kupası
-- ✅ space.com/planetary.org (4–6 Ara): Europa Clipper geçişi, Geminidler başladı, Mars Odyssey arızası
-- ⚠️ "Twitter gündem Türkiye", azca "viral" aramaları: somut güncel liste yok
-- ✅ Takvim: 7 Ara Apollo 17 fırlatılışı (1972) + "Mavi Bilye" fotoğrafı; 10 Ara Nobel töreni; 11 Ara Dağ Günü; 13–14 Ara Geminidler
+- ✅ Google Trends RSS AZ: "hava" 10K+, "hava durumu"/"погода"/"yarınki hava" 5K+, "снег" + Report.az "Azərbaycanda güclü külək gözlənilir" → hava/kış ilgisi sürüyor
+- ✅ Google Trends RSS US: NFL, WoW hotfix, ünlü haberleri (kanala uygun değil)
+- ⚠️ Google Trends RSS TR, trends24.in/turkey: yalnızca eski önbellek kopyası (Eki 2026 / 2024) → kullanılmadı
+- ❌ trends24.in/azerbaijan, getdaytrends.com/azerbaijan: site hatası
+- ✅ virlo.ai (TikTok, 7 Ara): yeni trend yok; "My moon my man" soluyor, Noel geçiş trendleri (Mariah Carey, Last Christmas)
+- ✅ blog.youtube (1 Ara): 2026 YT trendleri — GTA VI, The Backrooms, Squishy, Dünya Kupası
+- ✅ space.com (5–8 Ara): Tianwen-2 Kamo'oalewa'dan örnek aldı (5 Ara); NASA Roman teleskobunun ilk görüntüleri (7 Ara); "The Simpsons vs. The Future" ilk fragmanı (7 Ara, Avengers: Doomsday parodisi); Apollo 17 yıldönümü
+- ⚠️ "Twitter gündem Türkiye", azca "viral", IG Reels haftalık aramaları: güncel somut liste yok
+- ✅ Takvim: 10 Ara Nobel töreni · 11 Ara Dağ Günü + Apollo 17 Aya iniş · 13–14 Ara Geminidler · 18 Ara Avengers: Doomsday + Dune: Part Three
 
 ## Adaylar (puana göre)
 
-### 1. Qar əslində ağ deyil — 9/10 (BUGÜN; TR kar tatili trendi) — KULLANILDI 2026-12-07
-- **Trend:** Google Trends TR "istanbul okullar tatil mi" 200K+, "kocaeli valiliği" 100K+; 1–3 Ara kar tatilleri. https://www.ntv.com.tr/turkiye/bircok-ilde-egitime-kar-engeli-1753515
-- **Seri:** Əslində? · **Kanca:** "Qar əslində ağ deyil!"
-- **Fakt:** Qar dənəcikləri şəffaf buzdur; çoxüzlü kristallar işığın bütün rənglərini səpələyir, gözümüzə ağ görünür. Sıx buzlaq buzu isə mavi görünür.
-- **Doğrulama:** https://www.popsci.com/science/why-snow-is-white/ · https://www.uu.edu/blog/2001/why-is-water-clear-but-when-it-freezes-it-is-often-white-as-in-snow/
-- **Not:** Qütb ayısı (28 Kas) da "səpələnmə" idi → buzlaq mavisi / qar dənəciyinin altı qolu ilə fərqləndir.
-- **Görsel:** Çok iyi. `snowfall slow motion`, `snowflake macro`, `snowy city street`, `ice crystals`, `glacier blue ice`.
+### 1. Aydan qopmuş qaya Yerlə yanaşı dolaşır — 9/10 (BUGÜN; taze uzay haberi)
+- **Trend:** Çin'in Tianwen-2 sondası 5 Ara'da "mini-ay" Kamo'oalewa'dan örnek topladı; haber 7 Ara. https://www.space.com/space-exploration/asteroid-comet-missions/watch-chinas-tianwen-2-asteroid-probe-collect-rare-samples-from-earths-mini-moon-kamooalewa-video
+- **Seri:** Gündəm · **Kanca:** "Ay Yerin yeganə yoldaşı deyil!"
+- **Fakt:** 40–100 m'lik Kamo'oalewa Güneş etrafında Yer'le neredeyse aynı yörüngede dönüyor; araştırmaya göre Ay'ın arka yüzündeki ~22 km'lik Giordano Bruno kraterini açan çarpışmayla (~4 mln yıl önce) Ay'dan koptu. Örnek 2027'den sonra Dünya'ya gelecek. ("Gerçek ay" deme: "yoldaş/qonşu".)
+- **Doğrulama:** https://lpl.arizona.edu/news/spotlight/near-earth-asteroid-was-blasted-crater-moon-study-finds · https://www.nature.com/articles/s41550-024-02258-z.pdf
+- **Görsel:** İyi (NASA/Pixabay). `asteroid space`, `moon surface craters`, `earth orbit from space`, `rocket launch`, `moon far side`.
 
 ### 2. Nobel mükafatının pulunun bir hissəsi Bakı neftindəndir — 8/10 (ideal 9–10 Ara)
-- **Trend:** 10 Ara Nobel töreni (Nobel Week). https://www.nobelprize.org/ceremonies/nobel-week-2026/
-- **Seri:** Azərbaycan · **Kanca:** "Nobel mükafatının pulu Bakı neftindən gəlir!" (kısmen: "bir hissəsi" de)
-- **Fakt:** Alfred Nobel qardaşlarının Bakıdakı "Branobel" şirkətinin ən böyük fərdi investoru idi; mükafat fonunun ~12%-i bu səhmlərdən. Dünyanın ilk uğurlu neft tankeri "Zoroastr" (1878) Bakı–Həştərxan arasında üzüb.
+- **Trend:** 10 Ara Nobel töreni. https://www.nobelprize.org/ceremonies/nobel-week-2026/
+- **Seri:** Azərbaycan · **Kanca:** "Nobel mükafatının pulu Bakı neftindən gəlir!" (metinde "bir hissəsi")
+- **Fakt:** Alfred Nobel, kardeşlerinin Bakü'deki "Branobel" şirketinin en büyük bireysel yatırımcısıydı; ödül fonunun ~%12'si bu hisselerden. İlk başarılı petrol tankeri "Zoroastr" (1878) Bakü–Həştərxan arasında çalıştı.
 - **Doğrulama:** https://en.wikipedia.org/wiki/Branobel · https://en.wikipedia.org/wiki/History_of_the_oil_tanker
-- **Görsel:** İyi. `oil derrick`, `baku`, `caspian sea`, `oil tanker ship`, `old oil field`, `gold medal`.
+- **Görsel:** İyi. `oil derrick`, `baku`, `caspian sea`, `oil tanker ship`, `gold medal`.
 
-### 3. Ayda son insan 1972-də gəzib — 8/10 (7–14 Ara; Apollo 17 yıldönümü)
-- **Trend:** 7 Ara 1972 Apollo 17 fırlatıldı, aynı gün "Blue Marble" çekildi; 11 Ara Aya iniş. https://www.space.com/apollo-17-50-year-launch-anniversary
-- **Seri:** Bunu bilirdin? · **Kanca:** "54 ildir Ayda heç kim gəzməyib!"
-- **Fakt:** Apollo 17 Aya enən son missiyadır; Yucin Sernan Ayda iz qoyan son insandır. Artemis II (2026) Ayın ətrafında uçdu, enmədi.
-- **Doğrulama:** https://www.britannica.com/biography/Eugene-Andrew-Cernan · https://www.nasa.gov/image-feature/apollo-17-astronauts-capture-iconic-blue-marble-50-years-ago
-- **Görsel:** Çok iyi (NASA arşivi). `apollo moon landing`, `astronaut moon walk`, `moon surface`, `earth from space`, `saturn v launch`.
-
-### 4. Dünyanın ən hündür dağı Everest deyil — 8/10 (ideal 9–11 Ara)
+### 3. Dünyanın ən hündür dağı Everest deyil — 8/10 (ideal 10–11 Ara)
 - **Trend:** 11 Ara Uluslararası Dağ Günü. https://www.fao.org/international-mountain-day/en/
-- **Seri:** Əslində? · **Fakt:** Mauna Kea okean dibindən ~10 211 m; Everest dəniz səviyyəsindən 8 848 m.
+- **Seri:** Əslində? · **Kanca:** "Dünyanın ən hündür dağı Everest deyil!"
+- **Fakt:** Mauna Kea okyanus tabanından ~10 211 m; Everest deniz seviyesinden 8 848 m.
 - **Doğrulama:** https://www.usgs.gov/faqs/how-big-are-hawaiian-volcanoes · https://www.guinnessworldrecords.com/world-records/tallest-mountain.html
 - **Görsel:** Çok iyi. `mount everest`, `hawaii volcano`, `mauna kea`, `underwater ocean deep`.
 
-### 5. Bu ulduz axını kometdən yox, asteroiddən gəlir — 7/10 (ideal 11–13 Ara)
-- **Trend:** Geminidler başladı, zirve 13–14 Ara. https://www.space.com/archive/2026/12
-- **Seri:** Əslində? · **Fakt:** Geminidlər 3200 Faeton asteroidinin qırıntılarıdır.
+### 4. NASA-nın yeni teleskopu əslində casus peyk üçün düzəldilmişdi — 7/10 (bugün–10 Ara)
+- **Trend:** 7 Ara Roman Uzay Teleskobu'nun ilk 7 bilim görüntüsü (Orion Bulutsusu, Samanyolu merkezinde ~300 mln yıldız). https://www.space.com/astronomy/nasa-unveils-first-photos-nancy-grace-roman-space-telescope-stunning-images
+- **Seri:** Əslində? · **Kanca:** "Bu teleskop əslində casuslar üçün idi!"
+- **Fakt:** ABD Ulusal Keşif Ofisi (NRO) 2012'de Hubble boyutunda iki kullanılmamış teleskobu NASA'ya bağışladı; Roman'ın 2,4 m aynası bunlardan biri. Görüş alanı Hubble'ın ~100 katı. Adı "Hubble'ın annesi" Nancy Grace Roman'dan.
+- **Doğrulama:** https://en.wikipedia.org/wiki/Nancy_Grace_Roman_Space_Telescope · space.com linki
+- **Görsel:** İyi. `nebula space`, `galaxy stars`, `milky way timelapse`, `telescope`. Not: insights → teknoloji YT'de zayıf; uzay görselleriyle aç.
+
+### 5. Bu ulduz axını kometdən yox, asteroiddən gəlir — 7/10 (ideal 12–13 Ara)
+- **Trend:** Geminidler zirvesi 13–14 Ara. https://www.space.com/archive/2026/12
+- **Seri:** Əslində? · **Fakt:** Geminidler 3200 Faeton asteroidinin kırıntıları. (#1 seçilirse arka arkaya asteroid olmasın.)
 - **Doğrulama:** https://www.nasa.gov/blogs/watch-the-skies/2024/12/12/its-an-asteroid-its-a-comet-its-the-geminids-meteor-shower
 - **Görsel:** `meteor shower night sky`, `shooting star`, `starry night timelapse`.
 
-### 6. Pişik şirin dadı hiss edə bilmir — 7/10
-- **Trend:** TikTok "My moon my meow" kedi varyantı (soğuyor). https://virlo.ai/trends/2026-12
-- **Seri:** Bunu bilirdin? · **Fakt:** Pişiklərdə Tas1r2 geni işləmir; aslan, pələng də daxil.
-- **Doğrulama:** https://www.scientificamerican.com/article/strange-but-true-cats-cannot-taste-sweets/
-- **Görsel:** Çok iyi. `cat eating`, `kitten closeup`, `lion eating meat`, `sugar cubes`.
+### 6. Ayda son insan 1972-də gəzib — 7/10 (ideal 11 Ara, Apollo 17 Aya iniş)
+- **Seri:** Bunu bilirdin? · **Kanca:** "54 ildir Ayda heç kim gəzməyib!"
+- **Fakt:** Apollo 17 Ay'a inen son görev; Eugene Cernan son ayak izi. Artemis II (2026) Ay'ın etrafında uçtu, inmedi.
+- **Doğrulama:** https://www.space.com/space-exploration/on-this-day-in-space-december-7-2026 · https://www.britannica.com/biography/Eugene-Andrew-Cernan
+- **Görsel:** Çok iyi (NASA). `apollo moon landing`, `astronaut moon walk`, `saturn v launch`.
 
-### 7. Şaxta babanı qırmızı geyindirən Coca-Cola deyil — 7/10 (ideal 15–30 Ara)
-- **Fakt:** Qırmızı Santa 1868 reklamında və 1881 Nast çizimində var. · https://snopes.com/cokelore/santa.asp
-- **Görsel:** `santa claus`, `christmas lights`, `vintage christmas`. Logo/şişe KULLANMA.
-
-### 8. Riyaziyyat üzrə Nobel mükafatı yoxdur — 6/10 (Nobel haftası; #2 seçilirse atla)
-- **Fakt:** Nobel vəsiyyətində riyaziyyat yox idi; "arvadı səbəb oldu" əfsanəsi yalandır (Nobel heç evlənməyib). · https://www.snopes.com/science/nobel.asp
-- **Görsel:** Zayıf. `math equations chalkboard`, `stockholm city`.
+### 7. Simpsonlar niyə sarıdır — 5/10 (fragman trendi; doğrulama karışık)
+- **Trend:** 7 Ara "The Simpsons vs. The Future" ilk fragmanı (Avengers parodisi). space.com linki
+- **Fakt:** Renk seçimi animatör Gyorgyi Peluce'den; açıklamalar kaynaklara göre değişiyor ("kanal değiştirirken dikkat çeksin" vs "evrensel renk"). Tek gerçek net değil → ancak dikkatli anlat. https://www.slashfilm.com/1093851/theres-a-simple-answer-to-the-question-why-are-the-simpsons-yellow
+- **Görsel:** Zayıf (telifli karakter kullanılamaz).
 
 ## Elenenler (kısa)
-- Futbol maçları (Beşiktaş–Samsunspor vb.), KKTC seçimleri, dolandırıcılık: kural dışı.
-- Squishy oyuncak trendi (zehir iddiası haberleri), Brr basket, "Lunch in my city": doğrulanabilir fakt açısı zayıf.
-- "Mavi Bilye" fotoğrafı ters çevrildi iddiası: güvenilir kaynakta doğrulanamadı.
+- NFL, Türkiye Kupası, ünlü dava haberleri, Samur-Abşeron kanalı kazası, sağlık dolandırıcılığı: kural dışı.
+- Avengers: Doomsday (18 Ara): kalıcı fakt açısı bulunamadı; Dune için çöl adayı aşağıda.
+- AZ güçlü rüzgâr/xəzri: Bakü adının "küləklər şəhəri" anlamı halk etimolojisi, doğrulanamadı.
 
 ## Önceki günlerden kullanılmamış iyi adaylar
 - Səhraların çoxunda əslində qum yoxdur — 8/10 (Dune: Part Three, 18 Ara; ideal 14–18 Ara) · https://pubs.usgs.gov/gip/deserts/features
+- Şaxta babanı qırmızı geyindirən Coca-Cola deyil — 7/10 (ideal 15–30 Ara; logo kullanma) · https://snopes.com/cokelore/santa.asp
+- Pişik şirin dadı hiss edə bilmir — 7/10 · https://www.scientificamerican.com/article/strange-but-true-cats-cannot-taste-sweets/
 - Ceyms Bond əslində quş alimi idi — 7/10 · https://blog.tepapa.govt.nz/2019/08/22/how-james-bond-got-his-name-ornithologist-to-superspy/
-- Yupiterin Avropa peykində Yerdəkindən ~2 dəfə çox su ola bilər — 6/10 · https://www.jpl.nasa.gov/news/8-things-to-know-about-nasas-mission-to-an-ocean-moon-of-jupiter/
-- Titanda insan qanadla uça bilərdi — 6/10 (NASA Dragonfly) · https://planetary.org/dragonfly
 - Piramidalar tikiləndə mamontlar hələ yaşayırdı — 6/10 · https://worldatlas.com/articles/did-woolly-mammoths-still-roam-parts-of-earth-when-the-great-pyramids-were-built.html
