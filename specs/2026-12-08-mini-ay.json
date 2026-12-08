@@ -1,0 +1,61 @@
+{
+  "title": "Ay Yerin yeganə yoldaşı deyil",
+  "series": "Gündəm",
+  "display_map": {
+    "Kamo-Oaleva": "KAMOʻOALEWA"
+  },
+  "palette": [
+    [
+      10,
+      12,
+      30
+    ],
+    [
+      120,
+      110,
+      170
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "Ay Yerin yeganə yoldaşı deyil!",
+      "emoji": [
+        "🌕",
+        "🌍"
+      ],
+      "big": "AY TƏK DEYİL!",
+      "query": "moon full clouds night",
+      "pixabay_id": 326908
+    },
+    {
+      "text": "Kamo-Oaleva adlı kiçik qaya Yerlə yanaşı Günəşin ətrafında fırlanır. Bəs haradan gəlib?",
+      "emoji": [
+        "☄️",
+        "☀️"
+      ],
+      "big": "MİNİ-AY",
+      "query": "asteroid space rock",
+      "source": "nasa"
+    },
+    {
+      "text": "Alimlərə görə, bu qaya milyonlarla il əvvəl Aydan qopub!",
+      "emoji": [
+        "🌑",
+        "💥"
+      ],
+      "big": "AYDAN QOPUB",
+      "query": "moon craters telescope",
+      "pixabay_id": 6367
+    },
+    {
+      "text": "Bu ay Çin zondu ondan nümunə götürdü. Bunu bilməyən dostuna göndər!",
+      "emoji": [
+        "🚀",
+        "📩"
+      ],
+      "big": "DOSTUNA GÖNDƏR",
+      "query": "earth orbit space station",
+      "pixabay_id": 103053
+    }
+  ]
+}

@@ -13,7 +13,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Aydan qopmuş qaya Yerlə yanaşı dolaşır — 9/10 (BUGÜN; taze uzay haberi)
+### 1. Aydan qopmuş qaya Yerlə yanaşı dolaşır — 9/10 (BUGÜN; taze uzay haberi) — KULLANILDI 2026-12-08
 - **Trend:** Çin'in Tianwen-2 sondası 5 Ara'da "mini-ay" Kamo'oalewa'dan örnek topladı; haber 7 Ara. https://www.space.com/space-exploration/asteroid-comet-missions/watch-chinas-tianwen-2-asteroid-probe-collect-rare-samples-from-earths-mini-moon-kamooalewa-video
 - **Seri:** Gündəm · **Kanca:** "Ay Yerin yeganə yoldaşı deyil!"
 - **Fakt:** 40–100 m'lik Kamo'oalewa Güneş etrafında Yer'le neredeyse aynı yörüngede dönüyor; araştırmaya göre Ay'ın arka yüzündeki ~22 km'lik Giordano Bruno kraterini açan çarpışmayla (~4 mln yıl önce) Ay'dan koptu. Örnek 2027'den sonra Dünya'ya gelecek. ("Gerçek ay" deme: "yoldaş/qonşu".)
