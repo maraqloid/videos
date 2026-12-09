@@ -13,7 +13,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Nobel mükafatının pulunun bir hissəsi Bakı neftindəndir — 9/10 (BUGÜN/YARIN; 10 Ara tören)
+### 1. Nobel mükafatının pulunun bir hissəsi Bakı neftindəndir — 9/10 (BUGÜN/YARIN; 10 Ara tören) — KULLANILDI 2026-12-09
 - **Trend:** 10 Ara Nobel ödül töreni (Stockholm/Oslo); haftaboyu haber akışı. https://www.nobelprize.org/ceremonies/nobel-week-2026/
 - **Seri:** Azərbaycan · **Kanca:** "Nobel mükafatının pulu Bakı neftindən gəlir!" (metinde "bir hissəsi")
 - **Fakt:** Alfred Nobel, kardeşleri Ludvig ve Robert'in Bakü'deki "Branobel" şirketinin büyük hissedarıydı; servetinin bir kısmı (dolayısıyla ödül fonu) bu hisselerden. İlk başarılı petrol tankeri "Zoroastr" (1878) Hazar'da çalıştı.

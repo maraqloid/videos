@@ -1,0 +1,56 @@
+{
+  "title": "Nobel mükafatı və Bakı nefti",
+  "series": "Azərbaycan",
+  "palette": [
+    [
+      20,
+      16,
+      10
+    ],
+    [
+      190,
+      150,
+      60
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "Nobel mükafatının pulunun bir hissəsi Bakı neftindən gəlir!",
+      "emoji": [
+        "🛢️",
+        "🏅"
+      ],
+      "big": "BAKI NEFTİ!",
+      "query": "oil refinery silhouette",
+      "pixabay_id": 67364
+    },
+    {
+      "text": "Alfred Nobelin qardaşları Bakıda nəhəng neft şirkəti qurmuşdu. Bəs Alfred?",
+      "emoji": [
+        "🏭",
+        "👬"
+      ],
+      "big": "NOBEL QARDAŞLARI",
+      "query": "oil tanker ship sea",
+      "pixabay_id": 63189
+    },
+    {
+      "text": "O, bu şirkətin iri səhmdarı idi. Mükafat fondu onun sərvətindən yarandı.",
+      "emoji": [
+        "💰",
+        "📈"
+      ],
+      "big": "MÜKAFAT FONDU",
+      "query": "gold bars stack"
+    },
+    {
+      "text": "Sabah Nobel təqdim olunanda Bakını xatırla. Bunu bilməyən dostuna göndər!",
+      "emoji": [
+        "🇦🇿",
+        "📩"
+      ],
+      "big": "DOSTUNA GÖNDƏR",
+      "query": "baku city night"
+    }
+  ]
+}
