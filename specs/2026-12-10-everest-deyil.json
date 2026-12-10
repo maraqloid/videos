@@ -1,0 +1,58 @@
+{
+  "title": "Dünyanın ən hündür dağı Everest deyil",
+  "series": "Əslində?",
+  "display_map": {
+    "Mauna-Kea": "MAUNA KEA"
+  },
+  "palette": [
+    [
+      12,
+      22,
+      40
+    ],
+    [
+      90,
+      150,
+      210
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "Dünyanın ən hündür dağı əslində Everest deyil!",
+      "emoji": [
+        "🏔️",
+        "❌"
+      ],
+      "big": "EVEREST DEYİL!",
+      "query": "mountain peak snow clouds aerial"
+    },
+    {
+      "text": "Everest dəniz səviyyəsindən səkkiz min səkkiz yüz metr yüksəlir. Bəs rekord kimindir?",
+      "emoji": [
+        "⛰️",
+        "🤔"
+      ],
+      "big": "8 849 M",
+      "query": "everest mountain summit"
+    },
+    {
+      "text": "Havaydakı Mauna-Kea vulkanı okean dibindən on min metrdən də hündürdür!",
+      "emoji": [
+        "🌋",
+        "🌊"
+      ],
+      "big": "10 000+ M",
+      "query": "mauna kea summit",
+      "source": "wikimedia"
+    },
+    {
+      "text": "Sadəcə yarıdan çoxu suyun altında gizlənib. Bunu bilməyən dostuna göndər!",
+      "emoji": [
+        "🌊",
+        "📩"
+      ],
+      "big": "DOSTUNA GÖNDƏR",
+      "query": "ocean underwater deep blue"
+    }
+  ]
+}

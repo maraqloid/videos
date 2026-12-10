@@ -11,7 +11,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Dünyanın ən hündür dağı Everest deyil — 9/10 (bugün veya 11 Ara)
+### 1. Dünyanın ən hündür dağı Everest deyil — 9/10 (bugün veya 11 Ara) — KULLANILDI 2026-12-10
 - **Trend:** 11 Ara Uluslararası Dağ Günü. https://www.fao.org/international-mountain-day/en/
 - **Seri:** Əslində? · **Kanca:** "Dünyanın ən hündür dağı Everest deyil!"
 - **Fakt:** Mauna Kea okyanus tabanından ~10 200 m; Everest deniz seviyesinden 8 849 m (en "yüksek" zirve ama en "uzun" dağ değil).
