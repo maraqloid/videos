@@ -1,0 +1,32 @@
+{
+  "title": "Bu tısbağa elektrik lampasından qocadır",
+  "series": "Bunu bilirdin?",
+  "display_map": {"Conatan": "CONATAN", "Conatandır": "CONATANDIR"},
+  "palette": [[20, 40, 25], [140, 190, 90]],
+  "scenes": [
+    {
+      "text": "Bu tısbağa elektrik lampasından da qocadır!",
+      "emoji": ["🐢", "💡"],
+      "big": "LAMPADAN QOCA!",
+      "query": "tortoise walking grass"
+    },
+    {
+      "text": "Adı Conatandır, təxminən yüz doxsan dörd yaşı var. Bəs lampa necə?",
+      "emoji": ["🐢", "🤔"],
+      "big": "194 YAŞ",
+      "query": "tortoise giant eating"
+    },
+    {
+      "text": "Edisonun lampası min səkkiz yüz yetmiş doqquzda yananda, o artıq qırxdan böyük idi!",
+      "emoji": ["💡", "⏳"],
+      "big": "1879",
+      "query": "light bulb glowing filament"
+    },
+    {
+      "text": "Yaşayan ən qoca quru heyvanı odur. Bunu bilməyən dostuna göndər!",
+      "emoji": ["🐢", "📩"],
+      "big": "DOSTUNA GÖNDƏR",
+      "query": "tortoise close up head"
+    }
+  ]
+}

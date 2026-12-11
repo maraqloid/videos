@@ -10,7 +10,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Bu tısbağa elektrik lampasından da qocadır — 8/10
+### 1. Bu tısbağa elektrik lampasından da qocadır — 8/10 — KULLANILDI 2026-12-11
 - **Trend:** Jonathan (~194 yaş) Science Advances çalışması (ScienceDaily 22 Kas): 287 "yaşlanma karşıtı" gen varyantı; 2026'da Guinness ICON. https://www.sciencedaily.com/releases/2026/11/261121221130.htm
 - **Seri:** Bunu bilirdin? · **Kanca:** "Bu tısbağa elektrik lampasından da qocadır!"
 - **Fakt:** ~1832'de yumurtadan çıktı (Edison lambası 1879); yaşayan en yaşlı kara hayvanı; St. Helena'da valilik bahçesinde yaşıyor.
