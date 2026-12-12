@@ -1,0 +1,62 @@
+{
+  "title": "Bu ulduz axını kometdən gəlmir",
+  "series": "Əslində?",
+  "display_map": {
+    "Faeton": "FAETON",
+    "Geminid": "GEMİNİD"
+  },
+  "palette": [
+    [
+      8,
+      12,
+      35
+    ],
+    [
+      70,
+      90,
+      200
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "Bu ulduz axını əslində kometdən gəlmir!",
+      "emoji": [
+        "🌠",
+        "❌"
+      ],
+      "big": "KOMETDƏN DEYİL!",
+      "query": "milky way timelapse",
+      "pixabay_id": 1096
+    },
+    {
+      "text": "Ulduz axınlarının çoxu kometlərin tozudur. Bəs Geminid axınını kim səpir?",
+      "emoji": [
+        "☄️",
+        "🤔"
+      ],
+      "big": "BƏS KİM?",
+      "query": "meteor night sky",
+      "pixabay_id": 73478
+    },
+    {
+      "text": "Daş asteroid Faeton! Hər dekabrda Yer onun qırıntılarının içindən keçir.",
+      "emoji": [
+        "🪨",
+        "🌍"
+      ],
+      "big": "ASTEROİD FAETON",
+      "query": "asteroid space",
+      "pixabay_id": 141783
+    },
+    {
+      "text": "On üç dekabr gecəsi saatda yüzə qədər ulduz axacaq. Bunu bilməyən dostuna göndər!",
+      "emoji": [
+        "✨",
+        "📩"
+      ],
+      "big": "13–14 DEKABR",
+      "query": "stargazing tent night",
+      "pixabay_id": 31569
+    }
+  ]
+}

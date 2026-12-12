@@ -9,7 +9,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Bu ulduz axını kometdən yox, asteroiddən gəlir — 9/10 (bugün/yarın ideal)
+### 1. Bu ulduz axını kometdən yox, asteroiddən gəlir — 9/10 (bugün/yarın ideal) KULLANILDI 2026-12-12
 - **Trend:** Geminidler zirvesi 13→14 Ara gecesi, ince hilal → iyi gözlem. https://fox5dc.com/news/december-2026-meteor-showers-when-watch-geminids-ursids-more
 - **Seri:** Əslində? · **Kanca:** "Bu ulduz axını kometdən gəlmir!" · Kaynak 3200 Faeton asteroidi; saatte 100–150 meteor.
 - **Doğrulama:** https://www.nasa.gov/blogs/watch-the-skies/2024/12/12/its-an-asteroid-its-a-comet-its-the-geminids-meteor-shower
