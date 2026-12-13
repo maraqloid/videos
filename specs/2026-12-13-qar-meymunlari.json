@@ -1,0 +1,59 @@
+{
+  "title": "Bu meymunlar qarda yaşayır",
+  "series": "Əslində?",
+  "palette": [
+    [
+      20,
+      40,
+      70
+    ],
+    [
+      200,
+      220,
+      240
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "Bu meymunlar əslində cəngəllikdə yox, qarda yaşayır!",
+      "emoji": [
+        "🐒",
+        "❄️"
+      ],
+      "big": "QARDA MEYMUN!",
+      "query": "monkey snow walking",
+      "pixabay_id": 218734,
+      "offset": 2.5
+    },
+    {
+      "text": "Yaponiyada şaxta mənfi on dərəcədən də aşağı düşür. Bəs necə isinirlər?",
+      "emoji": [
+        "🥶",
+        "🤔"
+      ],
+      "big": "NECƏ İSİNİRLƏR?",
+      "query": "macaque snow",
+      "pixabay_id": 218736
+    },
+    {
+      "text": "İsti bulaqda çimirlər! Alimlər deyir, bu onların stresini də azaldır.",
+      "emoji": [
+        "♨️",
+        "🛁"
+      ],
+      "big": "İSTİ BULAQ",
+      "query": "monkey hot spring",
+      "pixabay_id": 218735
+    },
+    {
+      "text": "İnsandan sonra ən şimalda yaşayan primat budur. Bunu bilməyən dostuna göndər!",
+      "emoji": [
+        "🌏",
+        "📩"
+      ],
+      "big": "DOSTUNA GÖNDƏR",
+      "query": "macaque monkey bathing",
+      "pixabay_id": 218731
+    }
+  ]
+}

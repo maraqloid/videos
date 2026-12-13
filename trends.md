@@ -18,7 +18,7 @@
 - **Doğrulama:** https://horniman.ac.uk/?p=10010 · https://en.wikipedia.org/wiki/Tea_growing_in_Azerbaijan · https://en.wikipedia.org/wiki/International_Tea_Day
 - **Görsel:** Çok iyi. `tea plantation`, `tea leaves picking`, `pouring tea glass`, `green tea black tea`.
 
-### 2. Meymunlar əslində qarda da yaşayır — 8/10 (ideal 13–14 Ara)
+### 2. Meymunlar əslində qarda da yaşayır — 8/10 (ideal 13–14 Ara) — KULLANILDI 2026-12-13
 - **Trend:** 14 Ara Maymun Günü + IG "Copy the Monkey Challenge" (11 Ara listesi) → 2 platform. https://newengen.com/insights/instagram-trends/
 - **Seri:** Əslində? · **Kanca:** "Meymunlar əslində qarda da yaşayır!" · Japon makakı, insan dışı en kuzeyli primat; kışın sıcak kaynakta yıkanır.
 - **Doğrulama:** https://www.discoverwildlife.com/mammals/snow-monkey-bathing-japan
