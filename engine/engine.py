@@ -1,5 +1,6 @@
 """Maraqloid video engine: JSON spec -> 1080x1920 30fps mp4 with Azerbaijani voice + captions.
 Usage: python3 engine.py spec.json out.mp4
+       python3 engine.py preview spec.json out.mp4   (no voice, for checking visuals / 3D)
 spec = {"title": "...", "palette": [[r,g,b],[r,g,b]],
         "scenes": [{"text": "Sentence spoken + captioned", "emoji": ["🐙","❤️"], "big": "3 ÜRƏK",
                     "palette": optional override}], "outro": "Abunə ol!"}
@@ -320,6 +321,104 @@ class Particles:
 
 def draw_text_outlined(d, xy, text, f, fill, anchor="mm", stroke=10, stroke_fill=(0, 0, 0, 255)):
     d.text(xy, text, font=f, fill=fill, anchor=anchor, stroke_width=stroke, stroke_fill=stroke_fill)
+
+# ---------------- 3D layer ----------------
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import three_d
+
+def use_3d(sc=None):
+    return os.environ.get("MQ_3D", "1") != "0" and not (sc or {}).get("flat_emoji")
+
+def paste_rgba(bg, spr, x, y):
+    """alpha_composite that tolerates sprites hanging off the frame edge."""
+    x, y = int(round(x)), int(round(y))
+    l, t = max(0, -x), max(0, -y)
+    r, b = min(spr.width, bg.width - x), min(spr.height, bg.height - y)
+    if r <= l or b <= t:
+        return
+    if (l, t, r, b) != (0, 0, spr.width, spr.height):
+        spr = spr.crop((l, t, r, b))
+    bg.alpha_composite(spr, (x + l, y + t))
+
+def text3d_image(text, color=(255, 214, 40)):
+    """Flat text picture that three_d.inflate() turns into puffy 3D letters."""
+    fsz = 300
+    fb = font(F_BOLD, fsz)
+    tmp = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    lines = wrap(az_upper(text), fb, 1800, tmp)
+    lw = int(max(tmp.textlength(l, font=fb) for l in lines))
+    im = Image.new("RGBA", (lw + 80, len(lines) * (fsz + 20) + 80), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    dark = tuple(int(c * 0.62) for c in color)
+    for i, ln in enumerate(lines):
+        d.text((im.width / 2, 40 + fsz * 0.55 + i * (fsz + 20)), ln, font=fb, fill=color + (255,), anchor="mm",
+               stroke_width=14, stroke_fill=dark + (255,))
+    return im
+
+def make_model3d(cfg, sc):
+    cfg = dict(cfg)
+    img = None
+    if cfg.get("type", "emoji") == "emoji":
+        ch = cfg.get("emoji") or (sc.get("emoji") or ["⭐"])[0]
+        img = emoji_img(ch, 1024)
+    elif cfg.get("type") == "text":
+        img = text3d_image(cfg.get("text") or sc.get("big") or "?", tuple(cfg.get("color", (255, 214, 40))))
+    return three_d.Model3D(cfg, img)
+
+_big_cache = {}
+def big3d_sprite(lines, fsz):
+    """Extruded 3D headline: dark outline, orange depth layers, yellow front face with a light-to-dark gradient."""
+    k = (tuple(lines), fsz)
+    if k in _big_cache:
+        return _big_cache[k]
+    fb = font(F_BOLD, fsz)
+    tmp = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    lw = max(tmp.textlength(l, font=fb) for l in lines)
+    depth, pad = max(8, fsz // 10), 34
+    cw, chh = int(lw + 2 * pad + depth), int(len(lines) * (fsz + 8) + 2 * pad + depth)
+    cx0 = cw / 2 - depth * 0.25
+    def y_of(li):
+        return pad + fsz * 0.55 + li * (fsz + 8)
+    back = Image.new("RGBA", (cw, chh), (0, 0, 0, 0))
+    d = ImageDraw.Draw(back)
+    for kk in range(depth, -1, -1):  # outline of the whole extruded block
+        for li, ln in enumerate(lines):
+            d.text((cx0 + kk * 0.5, y_of(li) + kk), ln, font=fb, fill=(20, 10, 40, 255), anchor="mm", stroke_width=16, stroke_fill=(20, 10, 40, 255))
+    for kk in range(depth, 0, -1):  # side walls, darker towards the back
+        s = 0.55 + 0.35 * (1 - kk / depth)
+        c = (int(235 * s), int(130 * s), int(15 * s), 255)
+        for li, ln in enumerate(lines):
+            d.text((cx0 + kk * 0.5, y_of(li) + kk), ln, font=fb, fill=c, anchor="mm", stroke_width=9, stroke_fill=c)
+    front = Image.new("RGBA", (cw, chh), (0, 0, 0, 0))
+    fd = ImageDraw.Draw(front)
+    for li, ln in enumerate(lines):
+        fd.text((cx0, y_of(li)), ln, font=fb, fill=(255, 226, 70, 255), anchor="mm", stroke_width=9, stroke_fill=(255, 170, 20, 255))
+    fa = np.asarray(front).astype(np.float32)
+    g = np.ones((chh, 1), np.float32)
+    for li in range(len(lines)):  # per-line vertical shading
+        y0, y1 = y_of(li) - fsz * 0.55, y_of(li) + fsz * 0.55
+        yy = np.arange(chh, dtype=np.float32)[:, None]
+        inl = (yy >= y0) & (yy < y1)
+        g = np.where(inl, 1.14 - 0.3 * (yy - y0) / (y1 - y0), g)
+    fa[..., :3] = np.clip(fa[..., :3] * g[..., None], 0, 255)
+    back.alpha_composite(Image.fromarray(fa.astype(np.uint8), "RGBA"))
+    _big_cache[k] = (back, cx0, pad + fsz * 0.55)
+    return _big_cache[k]
+
+def _persp_coeffs(src, dst):
+    A, B = [], []
+    for (x, y), (u, v) in zip(dst, src):
+        A.append([x, y, 1, 0, 0, 0, -u * x, -u * y]); B.append(u)
+        A.append([0, 0, 0, x, y, 1, -v * x, -v * y]); B.append(v)
+    return np.linalg.solve(np.array(A, np.float64), np.array(B, np.float64)).tolist()
+
+def swing(spr, e):
+    """Fake 3D turn around the vertical axis: one side grows, the other shrinks (e ~ -0.08..0.08)."""
+    w, h = spr.size
+    src = [(0, 0), (w, 0), (w, h), (0, h)]
+    dl, dr = h * e, -h * e
+    dst = [(0, -dl / 2), (w, -dr / 2), (w, h + dr / 2), (0, h + dl / 2)]
+    return spr.transform((w, h), Image.PERSPECTIVE, _persp_coeffs(src, dst), Image.BICUBIC)
 
 def wrap(text, f, maxw, d):
     words, lines, cur = text.split(), [], ""
@@ -685,7 +784,13 @@ def render_scene(sc, idx, total_scenes, t0_global, dur_total, out_path, pal, par
     if media:
         src = BgVideo(media[1], dur, media[2]) if media[0] == "video" else BgPhoto(media[1], dur, seed=idx,
                                                                                     focus_x=sc.get("focus_x", 0.5), focus_y=sc.get("focus_y", 0.5))
-    emojis = [] if src else sc.get("emoji", [])
+    m3d_cfg = sc.get("model3d")
+    m3d = make_model3d(m3d_cfg, sc) if m3d_cfg else None
+    emojis = [] if (src or m3d) else sc.get("emoji", [])
+    emoji3d = None
+    if emojis and use_3d(sc):  # fallback emoji scenes become puffy 3D emojis
+        emoji3d = [three_d.Model3D({"type": "emoji", "size": 600}, emoji_img(emojis[0], 1024))]
+        emoji3d += [three_d.Model3D({"type": "emoji", "size": 210, "sway": 45}, emoji_img(c, 1024)) for c in emojis[1:]]
     big = sc.get("big", "")
     for i in range(n):
         t = i / FPS
@@ -704,8 +809,36 @@ def render_scene(sc, idx, total_scenes, t0_global, dur_total, out_path, pal, par
             d = ImageDraw.Draw(ov)
             part.draw(d, tg)
             bg = Image.alpha_composite(bg, ov)
-        # main emoji
-        if emojis:
+        # 3D object (spec "model3d"), drawn over footage or gradient
+        if m3d:
+            e_in = 1.0 if sc.get("_first") else clamp(t / 0.5)
+            k3 = ease_out_back(e_in) if e_in < 1 else 1.0
+            cx = m3d_cfg.get("x", W // 2)
+            cy = m3d_cfg.get("y", 820) + 14 * math.sin(t * 1.8)
+            if m3d.glow:
+                sun = m3d_cfg.get("kind") == "sun"
+                g = three_d.glow_sprite(m3d.S, (255, 170, 60) if sun else (255, 255, 255), 150 if sun else (70 if src else 55))
+                paste_rgba(bg, g, cx - g.width / 2, cy - g.height / 2)
+            spr = m3d.frame(tg, enter=k3)
+            paste_rgba(bg, spr, cx - spr.width / 2, cy - spr.height / 2)
+        # main emoji (3D)
+        if emojis and emoji3d:
+            e_in = 1.0 if sc.get("_first") else clamp(t / 0.45)
+            sc_ = ease_out_back(e_in) if e_in < 1 else 1.0
+            cx, cy = W // 2, 760 + 22 * math.sin(t * 2)
+            g = three_d.glow_sprite(600, (255, 255, 255), 60)
+            paste_rgba(bg, g, cx - g.width / 2, cy - g.height / 2)
+            spr = emoji3d[0].frame(tg, enter=sc_)
+            paste_rgba(bg, spr, cx - spr.width / 2, cy - spr.height / 2)
+            for k, m in enumerate(emoji3d[1:]):
+                a_in = 1.0 if sc.get("_first") else clamp((t - 0.35 - 0.15 * k) / 0.4)
+                if a_in <= 0: continue
+                ang = tg * 0.9 + k * (2 * math.pi / max(1, len(emojis) - 1))
+                ex, ey = cx + 390 * math.cos(ang), cy + 230 * math.sin(ang)
+                spr = m.frame(tg + k, enter=ease_out_back(a_in))
+                paste_rgba(bg, spr, ex - spr.width / 2, ey - spr.height / 2)
+        # main emoji (flat, MQ_3D=0 or "flat_emoji": true)
+        elif emojis:
             e_in = 1.0 if sc.get("_first") else clamp(t / 0.45)
             sc_ = ease_out_back(e_in) if e_in < 1 else 1 + 0.04 * math.sin(t * 3)
             size = int(520 * max(0.01, sc_))
@@ -745,6 +878,15 @@ def render_scene(sc, idx, total_scenes, t0_global, dur_total, out_path, pal, par
                     lines = wrap(big, fb, W - 120, d)
                 yb = sc.get("big_y", 340) - (len(lines) - 1) * fsz // 2
                 off = (1 - ease_out_back(b_in)) * 120
+                if use_3d(sc):  # extruded 3D headline that gently turns
+                    spr, cx0, y0 = big3d_sprite(lines, fsz)
+                    spr = swing(spr, 0.07 * math.sin(tg * 1.6))
+                    if b_in < 1:
+                        spr = spr.copy()
+                        spr.putalpha(spr.getchannel("A").point(lambda v: int(v * b_in)))
+                    paste_rgba(bg, spr, W / 2 - cx0, yb - y0 + off)
+                    d = ImageDraw.Draw(bg)
+                    lines = []
                 for li, ln in enumerate(lines):
                     draw_text_outlined(d, (W // 2, yb + li * (fsz + 8) + off), ln, fb, (255, 222, 60, int(255 * b_in)), stroke=12,
                                        stroke_fill=(20, 10, 40, int(255 * b_in)))
@@ -793,7 +935,8 @@ def render_scene(sc, idx, total_scenes, t0_global, dur_total, out_path, pal, par
         raise RuntimeError("ffmpeg failed")
     os.replace(tmp, out_path)
 
-def build(spec_path, out):
+def build(spec_path, out, preview=False):
+    """preview=True: no voice (no TTS quota), ~3.6 s per scene, music + sfx only - for checking visuals."""
     spec = json.load(open(spec_path))
     pal = spec.get("palette", [[20, 30, 90], [120, 30, 140]])
     work = os.path.splitext(out)[0] + "_work"
@@ -802,7 +945,7 @@ def build(spec_path, out):
     voice_parts, engine_used = [], set()
     gap = np.zeros(int(0.12 * SR), np.float32)
     gem = None
-    if tts_mode() == "gemini":
+    if tts_mode() == "gemini" and not preview:
         try:
             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
             import tts_gemini
@@ -817,7 +960,11 @@ def build(spec_path, out):
         sc["_display_map"] = spec.get("display_map", {})
         sc["_series"] = spec.get("series")
         lead = 0.0 if si == 0 else 0.1
-        if gem is not None:
+        if preview:
+            ws = chunks_of(sc["text"]); step = 3.6 / max(1, len(ws))
+            sc["chunks"] = [{"text": c, "s": lead + i * step, "e": lead + (i + 1) * step - 0.05} for i, c in enumerate(ws)]
+            audio = [np.zeros(int((lead + 3.6) * SR), np.float32)]; engine_used.add("none (preview)")
+        elif gem is not None:
             a, gchunks = gem[si]; engine_used.add("gemini")
             # spread each caption chunk's time evenly over its letters -> char timings, so tighten() can reuse them
             chars = []
@@ -888,7 +1035,7 @@ def build(spec_path, out):
         files.append(f); t0 += sc["dur"]
     with open(os.path.join(work, "list.txt"), "w") as fh:
         fh.writelines(f"file '{os.path.abspath(f)}'\n" for f in files)
-    mix = voice / (np.abs(voice).max() + 1e-6) * 0.9
+    mix = voice / (np.abs(voice).max() + 1e-6) * 0.9 if np.abs(voice).max() > 0 else voice
     mus = music(total)[: len(mix)]
     if len(mus) < len(mix):
         mus = np.pad(mus, (0, len(mix) - len(mus)))
@@ -926,5 +1073,7 @@ def still(spec_path, scene_idx, t, png):
 if __name__ == "__main__":
     if sys.argv[1] == "still":
         still(sys.argv[2], int(sys.argv[3]), float(sys.argv[4]), sys.argv[5])
+    elif sys.argv[1] == "preview":
+        build(sys.argv[2], sys.argv[3], preview=True)
     else:
         build(sys.argv[1], sys.argv[2])

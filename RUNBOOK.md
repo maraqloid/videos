@@ -30,6 +30,25 @@ Her sahneye `"query"` alanı ekle: o sahnede anlatılanı birebir gösteren, İn
 - Render çıktısındaki `"real_media_scenes"` değeri en az sahnelerin çoğunluğu, `"video_scenes"` ideal olarak sahnelerin 4/5'i olmalı. Fotoğrafa düşen sahnenin sorgusunu daha genel/hareketli bir çekime çevirip (ör. "polar bear walking snow") ya da `source` ekleyip yeniden dene. Log'da `lookup failed` görürsen sorgu kelimelerini değiştir.
 - **Görüntü doğruluğu:** Render sonrası her sahneden bir kare çıkarıp bak. Görüntü anlatılanla örtüşmüyorsa (ör. palçıq vulkanı yerine lav püskürten volkan, Venera yerine Ay) sorguyu değiştir ve yeniden render et. Yanlış ya da yanıltıcı görüntü kullanma; tanınabilir kişileri, anlatılan olayla ilgisiz bir bağlamda gösterme.
 
+## 3D animasyon (her videoda en az 1–2 sahne)
+Motor GPU olmadan gerçek 3D nesne çizer (`engine/three_d.py` + `engine/r3d.c`; ilk çalıştırmada gcc ile derlenir). Otomatik olarak:
+- `big` başlık her sahnede derinlikli, hafifçe dönen 3D yazı olur.
+- Görüntü bulunamayan (emoji) sahnelerde emojiler şişkin, ışıklı 3D nesneye dönüşür.
+
+Bir sahneye 3D nesne koymak için `"model3d"` ekle; gerçek video/fotoğrafın üstünde ya da renkli zeminde ortada döner:
+```json
+"model3d": {"type": "planet", "kind": "saturn"}
+```
+- `emoji` → herhangi bir emojinin 3D hali: `{"type": "emoji", "emoji": "🐙"}` (konu hayvansa, nesneyse ilk tercih)
+- `text` → 3D rakam/kelime: `{"type": "text", "text": "8848 M"}` (çarpıcı sayıyı öne çıkarmak için ideal)
+- `planet` → `kind`: earth, mars, jupiter, saturn, moon, sun, venus, neptune
+- `dna`, `atom`, `gem` (elmas/kristal), `obj` (`"path"` ile kendi .obj modelin)
+- İsteğe bağlı: `"size"` (px, varsayılan 640), `"x"`, `"y"` (merkez, varsayılan 540 / 820), `"spin"` (derece/sn), `"sway"`, `"tilt"`, `"glow": false`.
+
+Kurallar: Her videoda en az 1, en fazla 2 sahneye `model3d` koy — tercihen ana sayının ya da ana nesnenin geçtiği sahne (ör. kancadaki rakam → `text`). 1. sahnede kullanırsan görüntüyü kapatmaması için `"size": 520` ve `"y": 900` gibi değerler dene. Yüzlerin ya da önemli bir görüntünün üstüne gelmesin. Render öncesi görsel kontrol için sessiz önizleme (TTS kotası harcamaz):
+`python3 engine/engine.py preview specs/<dosya>.json /tmp/render/<dosya>-onizleme.mp4`
+3D'yi tamamen kapatmak için `MQ_3D=0`, tek sahnede düz emoji için `"flat_emoji": true`.
+
 ## Kısaltmalar ve yabancı adlar (seslendirme / altyazı)
 Seslendirmenin yanlış okuyabileceği kısaltma ve yabancı adları `text` içinde okunuşuyla, tek parça (tireyle) yaz ve spec'in en üstüne `display_map` ekle; altyazıda doğru yazım görünür:
 ```json
@@ -58,7 +77,7 @@ Shorts/Reels algoritması önce "izlendi mi, geçildi mi"ye, sonra izlenme oran�
 
 ## Üretim
 ```bash
-pip install --break-system-packages -q espeakng-loader numpy pillow cairosvg
+pip install --break-system-packages -q espeakng-loader numpy pillow cairosvg opencv-python-headless
 MQ_GEMINI_KEY=<gemini-anahtar> MQ_PIXABAY_KEY=<anahtar> \
   python3 engine/engine.py specs/<dosya>.json /tmp/render/<dosya>.mp4
 ```
