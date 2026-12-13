@@ -1,15 +1,17 @@
-"""Maraqloid 3D layer: real 3D objects rendered on the CPU (no GPU, no Blender), composited into the video.
+"""Maraqloid 3D layer v2: cinematic, physically based 3D objects rendered on the CPU (no GPU, no Blender).
 
-The rasterizer is a ~120-line C file (r3d.c) compiled with gcc on first use and cached in ~/.cache/maraqloid.
+r3d.c (compiled with gcc on first use, cached in ~/.cache/maraqloid) shades in linear HDR: GGX specular,
+studio reflections, real planet textures, Earth night lights, ring shadows. Python adds bloom and ACES
+filmic tone mapping, like a film/broadcast render.
 
 Spec usage (per scene):
-  "model3d": {"type": "emoji", "emoji": "🐙"}                 puffy 3D (inflated) emoji, sways left/right
-  "model3d": {"type": "text", "text": "8848 M"}                 puffy 3D yellow text
-  "model3d": {"type": "planet", "kind": "saturn"}               earth | mars | jupiter | saturn | moon | sun | venus | neptune
+  "model3d": {"type": "planet", "kind": "earth"}     earth | mars | jupiter | saturn | moon | sun | venus | neptune | mercury | uranus
+  "model3d": {"type": "text", "text": "8848 M", "material": "gold"}     bevelled metal 3D text: gold | silver | chrome | white | dark | copper
   "model3d": {"type": "dna"}  /  {"type": "atom"}  /  {"type": "gem"}
-  "model3d": {"type": "obj", "path": "/path/model.obj", "color": [r,g,b]}
-Optional keys: "size" (px, default 640), "x", "y" (centre, default 540 / 820), "spin" (deg/s, continuous turn),
-               "sway" (deg, back-and-forth turn), "tilt" (deg), "glow" (true/false).
+  "model3d": {"type": "obj", "path": "/path/model.obj", "color": [r,g,b], "material": "silver"}
+  "model3d": {"type": "emoji", "emoji": "🐙"}         stylised (toy-like) - avoid for a professional look
+Optional: "turn" (deg, which side of a planet faces you), "size" (px, default 700), "x", "y" (centre, default 540 / 830), "spin" (deg/s), "sway" (deg), "tilt" (deg).
+Planet textures: Earth = NASA Blue/Black Marble (public domain); other planets = Solar System Scope (CC BY 4.0) -> credit.
 """
 import ctypes, hashlib, math, os, subprocess
 import numpy as np
@@ -17,6 +19,8 @@ import cv2
 from PIL import Image
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
+ASSETS = os.path.join(_HERE, "assets", "planets")
+CREDIT_SSS = "Planet textures: Solar System Scope (solarsystemscope.com), CC BY 4.0"
 _lib = None
 
 
@@ -33,14 +37,30 @@ def _load_lib():
         subprocess.run(["gcc", "-O3", "-march=native", "-ffast-math", "-shared", "-fPIC", src, "-o", so + ".tmp", "-lm"], check=True)
         os.replace(so + ".tmp", so)
     lib = ctypes.CDLL(so)
-    P = ctypes.c_void_p
-    lib.r3d_draw.argtypes = [ctypes.c_int, ctypes.c_int, P, P, ctypes.c_int, P, ctypes.c_int, P, P, ctypes.c_int, ctypes.c_int, P]
+    P, I = ctypes.c_void_p, ctypes.c_int
+    lib.r3d_draw.argtypes = [I, I, P, P, P, I, P, I, P, P, I, I, P, I, I, P, I, I, P, I, P]
     lib.r3d_draw.restype = None
     _lib = lib
     return lib
 
 
+def srgb_to_lin(c):
+    c = np.asarray(c, np.float32)
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+def clamp01(x):
+    return max(0.0, min(1.0, x))
+
+
 # ---------------------------------------------------------------- meshes
+MAT = dict(rough=0.5, metal=0.0, spec=1.0, rim=0.0, rim_col=(0.6, 0.8, 1.0), emissive=0.0, env=1.0, blend=0, night=0.0)
+MATERIALS = {  # name -> (albedo sRGB 0-1, metal, roughness)
+    "gold": ((1.00, 0.80, 0.42), 1.0, 0.24), "silver": ((0.95, 0.95, 0.96), 1.0, 0.2), "chrome": ((0.92, 0.93, 0.95), 1.0, 0.07),
+    "white": ((0.88, 0.88, 0.88), 0.0, 0.32), "dark": ((0.05, 0.05, 0.06), 0.0, 0.22), "copper": ((0.96, 0.62, 0.48), 1.0, 0.26),
+}
+
+
 class Mesh:
     def __init__(self, v, n, tri, uv=None, col=None, tex=None, **mat):
         self.v = np.asarray(v, np.float32)
@@ -50,14 +70,14 @@ class Mesh:
         c = np.ones((len(self.v), 3), np.float32) if col is None else np.asarray(col, np.float32)
         if c.ndim == 1:
             c = np.tile(c[None, :], (len(self.v), 1))
-        self.col = c
+        self.col = c  # linear
         self.tex = None if tex is None else np.ascontiguousarray(tex, np.uint8)
-        self.mat = dict(spec=0.35, shin=40.0, rim=0.35, emissive=0.0)
+        self.tex2 = self.tex3 = self.ringp = None
+        self.mat = dict(MAT)
         self.mat.update(mat)
 
 
 def merge(meshes):
-    """Merge meshes that share one material/texture into one draw call."""
     off, V, N, T, UV, C = 0, [], [], [], [], []
     for m in meshes:
         V.append(m.v); N.append(m.n); UV.append(m.uv); C.append(m.col); T.append(m.tri + off); off += len(m.v)
@@ -66,7 +86,7 @@ def merge(meshes):
 
 
 def grid_tris(rows, cols, wrap=False):
-    r, c = np.meshgrid(np.arange(rows - 1), np.arange(cols - 1 if not wrap else cols), indexing="ij")
+    r, c = np.meshgrid(np.arange(rows - 1), np.arange(cols if wrap else cols - 1), indexing="ij")
     c2 = (c + 1) % cols if wrap else c + 1
     a, b, d, e = r * cols + c, r * cols + c2, (r + 1) * cols + c, (r + 1) * cols + c2
     return np.concatenate([np.stack([a, d, b], -1).reshape(-1, 3), np.stack([b, d, e], -1).reshape(-1, 3)])
@@ -81,122 +101,138 @@ def sphere(r=1.0, nu=96, nv=48, center=(0, 0, 0), **kw):
     return Mesh(n * r + np.asarray(center), n, grid_tris(nv + 1, nu + 1), uv, **kw)
 
 
-def tube(path, r=0.06, m=14, **kw):
+def tube(path, r=0.06, m=16, **kw):
     path = np.asarray(path, np.float64)
     tg = np.gradient(path, axis=0)
     tg /= np.linalg.norm(tg, axis=1, keepdims=True) + 1e-9
     up = np.array([0, 1.0, 0]) if abs(tg[0, 1]) < 0.9 else np.array([1.0, 0, 0])
-    V, N = [], []
     a = np.linspace(0, 2 * np.pi, m, endpoint=False)
     nrm = np.cross(tg[0], up); nrm /= np.linalg.norm(nrm)
+    V, N = [], []
     for i in range(len(path)):
-        nrm = nrm - tg[i] * np.dot(nrm, tg[i]); nrm /= np.linalg.norm(nrm) + 1e-9   # parallel transport
+        nrm = nrm - tg[i] * np.dot(nrm, tg[i]); nrm /= np.linalg.norm(nrm) + 1e-9
         bn = np.cross(tg[i], nrm)
         ring = np.cos(a)[:, None] * nrm + np.sin(a)[:, None] * bn
         N.append(ring); V.append(path[i] + ring * r)
     V, N = np.concatenate(V), np.concatenate(N)
     tri = grid_tris(len(path), m, wrap=True)
-    # end caps (flat fans)
-    caps_v, caps_n, caps_t, base = [], [], [], len(V)
+    cv, cn, ct, base = [], [], [], len(V)
     for end, sgn in ((0, -1), (len(path) - 1, 1)):
-        caps_v.append(path[end][None]); caps_n.append((tg[end] * sgn)[None])
-        c = base; base += 1
+        cv.append(path[end][None]); cn.append((tg[end] * sgn)[None])
         ring = np.arange(m) + end * m
-        caps_t.append(np.stack([np.full(m, c), ring, np.roll(ring, -1)], -1))
-    V = np.concatenate([V] + caps_v); N = np.concatenate([N] + caps_n)
-    # cap vertices use the side normals of their ring; fine for thin tubes
-    return Mesh(V, N, np.concatenate([tri] + caps_t), **kw)
+        ct.append(np.stack([np.full(m, base), ring, np.roll(ring, -1)], -1)); base += 1
+    return Mesh(np.concatenate([V] + cv), np.concatenate([N] + cn), np.concatenate([tri] + ct), **kw)
 
 
-def torus(R=1.0, r=0.03, nu=96, nv=12, **kw):
-    u = np.linspace(0, 2 * np.pi, nu, endpoint=False)
+def torus(R=1.0, r=0.03, nu=128, nv=10, **kw):
+    u = np.linspace(0, 2 * np.pi, nu + 1)
     v = np.linspace(0, 2 * np.pi, nv, endpoint=False)
     U, Vv = np.meshgrid(u, v, indexing="ij")
     n = np.stack([np.cos(Vv) * np.cos(U), np.sin(Vv), np.cos(Vv) * np.sin(U)], -1)
     c = np.stack([np.cos(U), np.zeros_like(U), np.sin(U)], -1) * R
-    tri = grid_tris(nu + 1, nv, wrap=True)
-    V = np.concatenate([(c + n * r).reshape(-1, 3), (c + n * r)[:1].reshape(-1, 3)])
-    N = np.concatenate([n.reshape(-1, 3), n[:1].reshape(-1, 3)])
-    return Mesh(V, N, tri, **kw)
+    return Mesh((c + n * r).reshape(-1, 3), n.reshape(-1, 3), grid_tris(nu + 1, nv, wrap=True), **kw)
 
 
-def annulus(r0, r1, n=160, **kw):
-    a = np.linspace(0, 2 * np.pi, n, endpoint=False)
-    inner = np.stack([np.cos(a) * r0, np.zeros(n), np.sin(a) * r0], -1)
-    outer = np.stack([np.cos(a) * r1, np.zeros(n), np.sin(a) * r1], -1)
-    V = np.concatenate([inner, outer])
-    N = np.tile([[0, 1.0, 0]], (2 * n, 1))
-    i = np.arange(n); j = (i + 1) % n
-    tri = np.concatenate([np.stack([i, i + n, j], -1), np.stack([j, i + n, j + n], -1)])
-    return Mesh(V, N, tri, **kw)
+def annulus(r0, r1, n=256, rings=24, **kw):
+    a = np.linspace(0, 2 * np.pi, n + 1)
+    rs = np.linspace(r0, r1, rings)
+    R, A = np.meshgrid(rs, a, indexing="ij")
+    V = np.stack([np.cos(A) * R, np.zeros_like(R), np.sin(A) * R], -1).reshape(-1, 3)
+    uv = np.stack([(R - r0) / (r1 - r0) * 0.998 + 0.001, np.full_like(R, 0.5)], -1).reshape(-1, 2)
+    N = np.tile([[0, 1.0, 0]], (len(V), 1))
+    return Mesh(V, N, grid_tris(rings, n + 1), uv, **kw)
 
 
-def _bleed(rgba):
-    """Push colours out under transparent pixels so bilinear sampling at the edge has no dark fringe."""
-    a = rgba[..., 3:4].astype(np.float32) / 255
-    rgb = rgba[..., :3].astype(np.float32)
-    out = rgb.copy()
-    pm, aa = rgb * a, a.copy()
-    for k in (3, 9, 27):
-        pm_b = cv2.GaussianBlur(pm, (0, 0), k); a_b = cv2.GaussianBlur(aa, (0, 0), k)[..., None]
-        fill = pm_b / np.maximum(a_b, 1e-4)
-        out = np.where(a < 0.5, np.where(a_b > 0.02, fill, out), out)
-    res = rgba.copy()
-    res[..., :3] = np.clip(np.where(a > 0.5, rgb, out), 0, 255).astype(np.uint8)
-    res[..., 3] = 255
-    return res
-
-
-def inflate(img, grid=220, puff=0.22, **kw):
-    """Turn a flat RGBA picture (emoji, text) into a closed, puffy 3D shape ("balloon" look) using its alpha."""
+def _mask_mesh(img, grid, height_fn):
+    """Shared core of inflate/extrude: grid mesh over an alpha mask with a height field and smooth silhouette."""
     img = img.convert("RGBA")
     s = (grid - 8) / max(img.size)
     w, h = max(2, int(img.width * s)), max(2, int(img.height * s))
     small = np.zeros((h + 8, w + 8, 4), np.uint8)
     small[4:4 + h, 4:4 + w] = np.asarray(img.resize((w, h), Image.LANCZOS))
-    a = cv2.GaussianBlur(small[..., 3].astype(np.float32) / 255, (0, 0), 0.7)
+    a = cv2.GaussianBlur(small[..., 3].astype(np.float32) / 255, (0, 0), 0.6)
     mask = (a > 0.5).astype(np.uint8)
-    # drop specks so tiny islands don't become needles
     nlab, lab, stats, _ = cv2.connectedComponentsWithStats(mask, 8)
     for k in range(1, nlab):
         if stats[k, cv2.CC_STAT_AREA] < 6:
             mask[lab == k] = 0
     dt = cv2.distanceTransform(mask, cv2.DIST_L2, 5)
-    R = max(2.0, min(dt.max(), grid * 0.16))
-    sN = np.clip(dt / R, 0, 1)
-    hgt = np.sqrt(np.clip(sN * (2 - sN), 0, 1)) * R * puff * 4.0
-    hgt = cv2.GaussianBlur(hgt, (0, 0), 1.2) * mask
-    hgt[dt <= 1.0] = 0.0
-    gy, gx = np.gradient(cv2.GaussianBlur(a, (0, 0), 1.0))
+    hgt = height_fn(dt, mask)
+    gy, gx = np.gradient(cv2.GaussianBlur(a, (0, 0), 0.8))
     rows, cols = mask.shape
     yy, xx = np.mgrid[0:rows, 0:cols].astype(np.float32)
-    # snap rim vertices onto the alpha = 0.5 contour (smooth silhouette instead of grid stairs)
     g2 = gx * gx + gy * gy + 1e-6
     rim = (dt <= 1.5) & (mask > 0)
     d = np.clip((a - 0.5) / g2, -1.2, 1.2)
     X = xx - np.where(rim, d * gx, 0); Y = yy - np.where(rim, d * gy, 0)
     hy, hx = np.gradient(hgt)
     sc = 2.0 / max(rows, cols)
-    cx, cy = cols / 2, rows / 2
-    idx = -np.ones(mask.shape, np.int64)
     inside = mask > 0
     nin = int(inside.sum())
-    idx[inside] = np.arange(nin)
-    px, py, pz = (X[inside] - cx) * sc, -(Y[inside] - cy) * sc, hgt[inside] * sc
+    idx = -np.ones(mask.shape, np.int64); idx[inside] = np.arange(nin)
+    px, py, pz = (X[inside] - cols / 2) * sc, -(Y[inside] - rows / 2) * sc, hgt[inside] * sc
     nf = np.stack([-hx[inside], hy[inside], np.ones(nin)], -1)
     nf /= np.linalg.norm(nf, axis=1, keepdims=True)
     uv = np.stack([X[inside] / cols, Y[inside] / rows], -1)
-    V = np.concatenate([np.stack([px, py, pz], -1), np.stack([px, py, -pz], -1)])
-    N = np.concatenate([nf, nf * [1, 1, -1]])
-    UV = np.concatenate([uv, uv])
     a00, a01, a10, a11 = idx[:-1, :-1], idx[:-1, 1:], idx[1:, :-1], idx[1:, 1:]
-    t1 = np.stack([a00, a10, a01], -1).reshape(-1, 3)
-    t2 = np.stack([a01, a10, a11], -1).reshape(-1, 3)
-    T = np.concatenate([t1, t2])
+    T = np.concatenate([np.stack([a00, a10, a01], -1).reshape(-1, 3), np.stack([a01, a10, a11], -1).reshape(-1, 3)])
     T = T[(T >= 0).all(1)]
-    T = np.concatenate([T, T[:, ::-1] + nin])
-    tex = _bleed(np.asarray(img.resize((min(1024, img.width), min(1024, img.height)), Image.LANCZOS)))
-    return Mesh(V, N, T, UV, None, tex, **kw)
+    out_n = np.stack([-gx[inside], gy[inside]], -1)  # outward in object xy (alpha falls outward)
+    out_n /= np.linalg.norm(out_n, axis=1, keepdims=True) + 1e-9
+    return dict(p=np.stack([px, py, pz], -1), n=nf, uv=uv, T=T, nin=nin, out_n=out_n, sc=sc)
+
+
+def extrude(img, grid=560, depth=0.16, bevel=4.0, bevel_h=0.7, **kw):
+    """Solid 3D lettering: flat front face, rounded bevel, straight side walls, flat back (like a title render)."""
+    def hf(dt, mask):
+        s = np.clip(dt / bevel, 0, 1)
+        return np.sqrt(np.clip(1 - (1 - s) ** 2, 0, 1)) * bevel * bevel_h * mask
+    m = _mask_mesh(img, grid, hf)
+    bh = bevel * bevel_h * m["sc"]   # bevel height in object units
+    half = depth / 2
+    p = m["p"]; nin = m["nin"]
+    z0 = half - bh
+    front = p.copy(); front[:, 2] = z0 + p[:, 2]
+    back = front * [1, 1, -1]
+    V = [front, back]; N = [m["n"], m["n"] * [1, 1, -1]]; UV = [m["uv"], m["uv"]]
+    T = [m["T"], m["T"][:, ::-1] + nin]
+    # side walls along boundary edges (edges used by exactly one triangle)
+    e = np.concatenate([m["T"][:, [0, 1]], m["T"][:, [1, 2]], m["T"][:, [2, 0]]])
+    _, inv, cnt = np.unique(np.sort(e, 1), axis=0, return_inverse=True, return_counts=True)
+    bd = e[cnt[inv.ravel()] == 1]
+    if len(bd):
+        i, j = bd[:, 0], bd[:, 1]
+        k = len(i)
+        fi = np.column_stack([p[i, :2], np.full(k, z0)]); fj = np.column_stack([p[j, :2], np.full(k, z0)])
+        ni = np.column_stack([m["out_n"][i], np.zeros(k)]); nj = np.column_stack([m["out_n"][j], np.zeros(k)])
+        V.append(np.concatenate([fi, fj, fi * [1, 1, -1], fj * [1, 1, -1]]))
+        N.append(np.concatenate([ni, nj, ni, nj]))
+        UV.append(np.concatenate([m["uv"][i], m["uv"][j], m["uv"][i], m["uv"][j]]))
+        ii = np.arange(k) + 2 * nin
+        T.append(np.concatenate([np.stack([ii, ii + k, ii + 2 * k], -1), np.stack([ii + k, ii + 3 * k, ii + 2 * k], -1)]))
+    return Mesh(np.concatenate(V), np.concatenate(N), np.concatenate(T), np.concatenate(UV), **kw)
+
+
+def inflate(img, grid=220, puff=0.22, **kw):
+    """Puffy 'balloon' version of an emoji (stylised; opt-in only)."""
+    def hf(dt, mask):
+        R = max(2.0, min(dt.max(), grid * 0.16))
+        sN = np.clip(dt / R, 0, 1)
+        h = np.sqrt(np.clip(sN * (2 - sN), 0, 1)) * R * puff * 4.0
+        h = cv2.GaussianBlur(h, (0, 0), 1.2) * mask
+        h[dt <= 1.0] = 0
+        return h
+    m = _mask_mesh(img, grid, hf)
+    p, nin = m["p"], m["nin"]
+    V = np.concatenate([p, p * [1, 1, -1]]); N = np.concatenate([m["n"], m["n"] * [1, 1, -1]])
+    T = np.concatenate([m["T"], m["T"][:, ::-1] + nin])
+    rgba = np.asarray(img.convert("RGBA").resize((min(1024, img.width), min(1024, img.height)), Image.LANCZOS)).copy()
+    a = rgba[..., 3:4].astype(np.float32) / 255
+    pm = cv2.GaussianBlur(rgba[..., :3].astype(np.float32) * a, (0, 0), 6)
+    ab = cv2.GaussianBlur(a[..., 0], (0, 0), 6)[..., None]
+    rgba[..., :3] = np.where(a > 0.5, rgba[..., :3], np.clip(pm / np.maximum(ab, 1e-3), 0, 255)).astype(np.uint8)
+    rgba[..., 3] = 255
+    return Mesh(V, N, T, np.concatenate([m["uv"], m["uv"]]), None, rgba, **kw)
 
 
 def flat_faceted(V, tri, cols):
@@ -204,13 +240,11 @@ def flat_faceted(V, tri, cols):
     P = V[tri].reshape(-1, 3)
     fn = np.cross(V[tri[:, 1]] - V[tri[:, 0]], V[tri[:, 2]] - V[tri[:, 0]])
     fn /= np.linalg.norm(fn, axis=1, keepdims=True) + 1e-9
-    N = np.repeat(fn, 3, axis=0)
-    C = np.repeat(np.asarray(cols, np.float32), 3, axis=0)
-    return P, N, np.arange(len(P)).reshape(-1, 3), C
+    return P, np.repeat(fn, 3, axis=0), np.arange(len(P)).reshape(-1, 3), np.repeat(np.asarray(cols, np.float32), 3, axis=0)
 
 
 def load_obj(path):
-    vs, vns, faces = [], [], []
+    vs, faces = [], []
     for line in open(path, encoding="utf-8", errors="ignore"):
         p = line.split()
         if not p:
@@ -220,8 +254,7 @@ def load_obj(path):
         elif p[0] == "f":
             ids = [int(q.split("/")[0]) for q in p[1:]]
             ids = [i - 1 if i > 0 else len(vs) + i for i in ids]
-            for k in range(1, len(ids) - 1):
-                faces.append([ids[0], ids[k], ids[k + 1]])
+            faces += [[ids[0], ids[k], ids[k + 1]] for k in range(1, len(ids) - 1)]
     V = np.array(vs, np.float64); T = np.array(faces, np.int64)
     V -= (V.max(0) + V.min(0)) / 2
     V /= np.abs(V).max() + 1e-9
@@ -233,109 +266,19 @@ def load_obj(path):
     return V, N, T
 
 
-# ---------------------------------------------------------------- procedural textures
-def _vnoise3(p, seed=0):
-    """Smooth 3D value noise, p: (...,3) -> (...)"""
-    rng = np.random.default_rng(seed)
-    perm = rng.permutation(256); perm = np.concatenate([perm, perm])
-    vals = rng.random(256)
-    pi = np.floor(p).astype(np.int64); pf = p - pi
-    w = pf * pf * (3 - 2 * pf)
-    xi, yi, zi = pi[..., 0] & 255, pi[..., 1] & 255, pi[..., 2] & 255
-
-    def h(dx, dy, dz):
-        return vals[perm[perm[perm[xi + dx] + yi + dy] + zi + dz]]
-    out = 0
-    for dx in (0, 1):
-        wx = w[..., 0] if dx else 1 - w[..., 0]
-        for dy in (0, 1):
-            wy = w[..., 1] if dy else 1 - w[..., 1]
-            for dz in (0, 1):
-                wz = w[..., 2] if dz else 1 - w[..., 2]
-                out = out + wx * wy * wz * h(dx, dy, dz)
-    return out
-
-
-def fbm(p, oct=5, seed=0):
-    s, amp, tot = 0, 0.5, 0
-    for o in range(oct):
-        s = s + amp * _vnoise3(p * (2 ** o), seed + o)
-        tot += amp; amp *= 0.5
-    return s / tot
-
-
-def _sphere_dirs(tw=1024, th=512):
-    u = (np.arange(tw) + 0.5) / tw * 2 * np.pi
-    v = (np.arange(th) + 0.5) / th * np.pi
-    V, U = np.meshgrid(v, u, indexing="ij")
-    return np.stack([np.sin(V) * np.cos(U), np.cos(V), -np.sin(V) * np.sin(U)], -1), V
-
-
-def _ramp(x, stops):
-    xs = np.array([s[0] for s in stops]); cs = np.array([s[1] for s in stops], np.float64)
-    return np.stack([np.interp(x, xs, cs[:, k]) for k in range(3)], -1)
-
-
 _tex_cache = {}
 
 
-def planet_texture(kind):
-    if kind in _tex_cache:
-        return _tex_cache[kind]
-    d, lat = _sphere_dirs()
-    y = d[..., 1]
-    if kind == "earth":
-        n = fbm(d * 1.6 + 3.1, 6, 11)
-        land = n > 0.52
-        ocean = _ramp(n, [(0.2, (10, 40, 110)), (0.52, (30, 110, 190))])
-        landc = _ramp(n, [(0.52, (70, 140, 60)), (0.62, (120, 150, 70)), (0.72, (150, 120, 80)), (0.85, (235, 235, 235))])
-        desert = fbm(d * 3 + 9, 3, 5) > 0.64
-        landc = np.where((desert & (np.abs(y) < 0.5))[..., None], [[[200, 170, 110]]], landc)
-        c = np.where(land[..., None], landc, ocean)
-        ice = np.abs(y) > 0.86 + 0.05 * fbm(d * 4, 2, 3)
-        c = np.where(ice[..., None], [[[240, 245, 250]]], c)
-        cl = np.clip((fbm(d * 2.5 + 1.7, 5, 21) - 0.56) * 3.0, 0, 0.8)[..., None]
-        c = c * (1 - cl) + 255 * cl
-    elif kind == "mars":
-        n = fbm(d * 2.0, 6, 4)
-        c = _ramp(n, [(0.25, (120, 50, 30)), (0.5, (190, 90, 50)), (0.7, (220, 140, 90))])
-        c = np.where((np.abs(y) > 0.92)[..., None], [[[245, 240, 235]]], c)
-    elif kind in ("jupiter", "saturn", "neptune", "venus"):
-        warp = fbm(d * np.array([3, 1.2, 3]) + 2.0, 4, 7)
-        b = y * (9 if kind == "jupiter" else 6) + warp * (2.2 if kind == "jupiter" else 1.2)
-        x = 0.5 + 0.5 * np.sin(b * 2.0) * 0.8 + 0.2 * (fbm(d * 6, 3, 9) - 0.5)
-        stops = {"jupiter": [(0, (140, 90, 60)), (0.45, (200, 160, 120)), (0.75, (235, 220, 195)), (1, (180, 120, 80))],
-                 "saturn": [(0, (190, 160, 110)), (0.5, (225, 200, 150)), (1, (240, 225, 190))],
-                 "neptune": [(0, (30, 60, 160)), (0.5, (60, 110, 210)), (1, (130, 180, 240))],
-                 "venus": [(0, (190, 150, 90)), (0.5, (225, 195, 140)), (1, (245, 230, 190))]}[kind]
-        c = _ramp(x, stops)
-        if kind == "jupiter":  # great red spot
-            u0 = np.array([math.cos(1.0) * 0.93, -0.36, -math.sin(1.0) * 0.93])
-            dd = np.linalg.norm((d - u0) * np.array([1, 2.2, 1]), axis=-1)
-            spot = np.clip((0.22 - dd) / 0.06, 0, 1)[..., None]
-            c = c * (1 - spot) + np.array([190, 80, 55]) * spot
-    elif kind == "moon":
-        n = fbm(d * 2.5, 6, 13)
-        c = _ramp(n, [(0.3, (90, 90, 95)), (0.55, (160, 160, 160)), (0.8, (215, 215, 210))])
-        rng = np.random.default_rng(2)
-        for _ in range(60):
-            cdir = rng.normal(size=3); cdir /= np.linalg.norm(cdir)
-            rr = rng.uniform(0.04, 0.16)
-            dist = np.linalg.norm(d - cdir, axis=-1)
-            ring = np.clip(1 - np.abs(dist - rr) / (rr * 0.25), 0, 1)
-            inner = np.clip((rr - dist) / (rr * 0.3), 0, 1)
-            c = c * (1 - 0.25 * inner[..., None]) + 40 * ring[..., None]
-    elif kind == "sun":
-        n = fbm(d * 4.0, 5, 17)
-        c = _ramp(n, [(0.3, (230, 90, 10)), (0.55, (255, 170, 30)), (0.8, (255, 240, 150))])
-    else:
-        c = np.full(d.shape, 200.0)
-    tex = np.dstack([np.clip(c, 0, 255).astype(np.uint8), np.full(d.shape[:2], 255, np.uint8)])
-    _tex_cache[kind] = tex
-    return tex
+def _tex(name):
+    if name not in _tex_cache:
+        im = Image.open(os.path.join(ASSETS, name))
+        arr = np.asarray(im.convert("L")) if im.mode == "L" else np.asarray(im.convert("RGBA"))
+        if arr.ndim == 2:
+            arr = np.dstack([arr, arr, arr, np.full_like(arr, 255)])
+        _tex_cache[name] = np.ascontiguousarray(arr)
+    return _tex_cache[name]
 
 
-# ---------------------------------------------------------------- presets
 def rot(ax, deg):
     a = math.radians(deg); c, s = math.cos(a), math.sin(a)
     if ax == "x":
@@ -345,151 +288,281 @@ def rot(ax, deg):
     return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
 
 
+def _unit(*v):
+    v = np.array(v, np.float64)
+    return v / np.linalg.norm(v)
+
+
+LIGHT_SPACE = dict(key=_unit(-0.88, 0.2, -0.32), key_col=(2.5, 2.42, 2.3), fill=_unit(0.8, -0.2, -0.4), fill_col=(0.004, 0.006, 0.01),
+                   sky=(0.002, 0.003, 0.005), ground=(0.0, 0.0, 0.0))
+LIGHT_STUDIO = dict(key=_unit(-0.55, 0.62, -0.56), key_col=(2.6, 2.5, 2.35), fill=_unit(0.85, -0.05, -0.5), fill_col=(0.18, 0.24, 0.34),
+                    sky=(0.05, 0.055, 0.065), ground=(0.012, 0.011, 0.01))
+
+
+def aces(x):
+    return np.clip((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0, 1)
+
+
 class Model3D:
     """Builds a preset once, then renders it as an RGBA sprite for any time t."""
 
     def __init__(self, cfg, image=None):
         self.cfg = cfg
-        self.kind = cfg.get("type", "emoji")
-        self.S = int(cfg.get("size", 640))
+        self.kind = cfg.get("type", "planet")
+        self.S = int(cfg.get("size", 700))
+        self.credits = []
+        self.light = LIGHT_STUDIO
+        self.halo = None
+        self.ring = None
         self.parts = self._build(image)
         r = max(float(np.linalg.norm(m.v, axis=1).max()) for m in self.parts if len(m.v))
         self.norm = 1.0 / max(r, 1e-6)
-        if self.kind == "planet" and cfg.get("kind") == "saturn":
-            self.norm *= 1.15  # rings are thin; let the disc fill more of the box
-        defaults = {"emoji": dict(sway=32, spin=0, tilt=8), "text": dict(sway=28, spin=0, tilt=10),
-                    "planet": dict(sway=0, spin=0, tilt=12), "dna": dict(sway=0, spin=60, tilt=0),
-                    "atom": dict(sway=30, spin=0, tilt=0), "gem": dict(sway=0, spin=45, tilt=18),
-                    "obj": dict(sway=0, spin=40, tilt=15)}.get(self.kind, {})
+        if self.ring is not None:
+            self.norm *= 1.12
+        defaults = {"planet": dict(spin=7, sway=0, tilt=0), "text": dict(spin=0, sway=14, tilt=6), "emoji": dict(spin=0, sway=20, tilt=6),
+                    "dna": dict(spin=28, sway=0, tilt=-8), "atom": dict(spin=0, sway=22, tilt=0), "gem": dict(spin=24, sway=0, tilt=22),
+                    "obj": dict(spin=24, sway=0, tilt=12)}.get(self.kind, {})
         self.spin = float(cfg.get("spin", defaults.get("spin", 0)))
         self.sway = float(cfg.get("sway", defaults.get("sway", 0)))
         self.tilt = float(cfg.get("tilt", defaults.get("tilt", 0)))
-        self.glow = cfg.get("glow", self.kind in ("emoji", "text", "planet", "atom", "gem", "dna"))
+        self.background = "space" if self.kind in ("planet", "atom") else "studio"
 
+    # ---- presets
     def _build(self, image):
         k = self.kind
-        if k in ("emoji", "text"):
-            return [inflate(image, grid=int(self.cfg.get("grid", 220)), puff=float(self.cfg.get("puff", 0.22)),
-                            spec=0.45, shin=50, rim=0.3)]
         if k == "planet":
             kind = self.cfg.get("kind", "earth")
-            em = 1.0 if kind == "sun" else 0.0
-            parts = [sphere(1.0, 128, 64, tex=planet_texture(kind), spec=0.0 if kind != "earth" else 0.25, shin=30,
-                            rim=0.45 if kind != "sun" else 0.0, emissive=em)]
+            self.light = LIGHT_SPACE
+            if kind != "earth":
+                self.credits.append(CREDIT_SSS)
+            if kind == "sun":
+                m = sphere(1.0, 128, 64, tex=_tex("sun.jpg"), rough=1, spec=0, env=0, emissive=2.2)
+                m.col[:] = 1.0
+                self.light = dict(LIGHT_SPACE, key_col=(0, 0, 0))
+                self.halo = ((1.0, 0.55, 0.15), 1.6, 0.06)
+                return [m]
+            m = sphere(1.0, 160, 80, tex=_tex(f"{kind}.jpg"), rough=0.85, spec=0.25, env=0.0)
             if kind == "earth":
-                parts[0].mat["rim_col"] = (0.45, 0.7, 1.0)
+                m.tex2 = _tex("earth_night.jpg"); m.tex3 = _tex("earth_water.jpg")
+                m.mat.update(rough=0.45, spec=0.45, night=1.6, rim=2.0, rim_col=(0.18, 0.42, 1.0))
+                self.halo = ((0.35, 0.6, 1.0), 1.0, 0.035)
+            elif kind in ("venus", "neptune", "uranus"):
+                rc = {"venus": (1.0, 0.8, 0.45), "neptune": (0.3, 0.5, 1.0), "uranus": (0.5, 0.85, 0.95)}[kind]
+                m.mat.update(rim=1.2, rim_col=rc)
+                self.halo = (rc, 0.6, 0.03)
+            parts = [m]
             if kind == "saturn":
-                rings = []
-                for r0, r1, col in ((1.25, 1.55, (0.75, 0.68, 0.55)), (1.58, 1.88, (0.88, 0.80, 0.64)), (1.95, 2.15, (0.70, 0.64, 0.54))):
-                    rings.append(annulus(r0, r1, col=col))
-                parts.append(merge(rings)); parts[-1].mat.update(spec=0.0, rim=0.0)
+                ring = annulus(1.24, 2.27, tex=_tex("saturn_ring.png"), rough=0.9, spec=0.2, env=0.0, blend=1)
+                self.ring = (1.24, 2.27)
+                m.ringp = ring.tex
+                parts.append(ring)
             return parts
+        if k == "text":
+            name = self.cfg.get("material", "gold")
+            alb, metal, rough = MATERIALS.get(name, MATERIALS["gold"])
+            return [extrude(image, grid=int(self.cfg.get("grid", 560)), depth=float(self.cfg.get("depth", 0.16)),
+                            col=srgb_to_lin(alb), metal=metal, rough=rough, env=1.3, spec=1.0)]
+        if k == "emoji":
+            return [inflate(image, rough=0.35, spec=0.6, env=0.6)]
         if k == "dna":
-            n, turns, hgt, R = 160, 2.2, 3.4, 0.62
+            n, turns, hgt, R = 200, 2.2, 3.4, 0.62
             s = np.linspace(0, 1, n)
             a = s * turns * 2 * np.pi
             y = (s - 0.5) * hgt
             s1 = np.stack([R * np.cos(a), y, R * np.sin(a)], -1)
             s2 = np.stack([R * np.cos(a + np.pi * 0.8), y, R * np.sin(a + np.pi * 0.8)], -1)
-            parts = [tube(s1, 0.075, col=(0.25, 0.55, 1.0), spec=0.6, shin=60, rim=0.4),
-                     tube(s2, 0.075, col=(0.75, 0.35, 1.0), spec=0.6, shin=60, rim=0.4)]
-            pairs = [((1.0, 0.35, 0.35), (1.0, 0.85, 0.25)), ((0.3, 0.9, 0.5), (0.3, 0.75, 1.0))]
-            rungs = []
-            for i in range(6, n - 6, 8):
-                ca, cb = pairs[(i // 8) % 2]
-                if (i // 16) % 2:
-                    ca, cb = cb, ca
+            strand = dict(rough=0.18, spec=1.0, env=1.2, rim=1.6, rim_col=(0.25, 0.6, 1.0))
+            parts = [tube(s1, 0.07, col=srgb_to_lin((0.10, 0.32, 0.78)), **strand),
+                     tube(s2, 0.07, col=srgb_to_lin((0.08, 0.55, 0.72)), **strand)]
+            pal = [srgb_to_lin(c) for c in ((0.86, 0.88, 0.92), (0.30, 0.72, 0.78), (0.90, 0.62, 0.28), (0.55, 0.45, 0.85))]
+            rungs, nodes = [], []
+            for q, i in enumerate(range(6, n - 6, 9)):
+                ca, cb = pal[q % 4], pal[(q + 2) % 4]
                 mid = (s1[i] + s2[i]) / 2
-                rungs.append(tube([s1[i], mid], 0.05, col=ca)); rungs.append(tube([mid, s2[i]], 0.05, col=cb))
-                rungs.append(sphere(0.1, 16, 8, center=s1[i], col=(0.35, 0.6, 1.0)))
-                rungs.append(sphere(0.1, 16, 8, center=s2[i], col=(0.8, 0.45, 1.0)))
-            m = merge(rungs); m.mat.update(spec=0.5, shin=50, rim=0.35)
-            return parts + [m]
+                rungs += [tube([s1[i], mid], 0.04, col=ca), tube([mid, s2[i]], 0.04, col=cb)]
+                nodes += [sphere(0.085, 20, 10, center=s1[i], col=srgb_to_lin((0.2, 0.45, 0.95))),
+                          sphere(0.085, 20, 10, center=s2[i], col=srgb_to_lin((0.15, 0.7, 0.85)))]
+            r_ = merge(rungs); r_.mat.update(rough=0.3, spec=0.8, env=0.8, rim=0.6, rim_col=(0.6, 0.8, 1.0))
+            n_ = merge(nodes); n_.mat.update(**strand)
+            return parts + [r_, n_]
         if k == "atom":
+            self.light = dict(LIGHT_STUDIO, sky=(0.02, 0.025, 0.035))
             rng = np.random.default_rng(5)
             nuc = []
-            for i in range(9):
-                p = rng.normal(size=3); p = p / np.linalg.norm(p) * 0.2 * rng.random() ** 0.3
-                nuc.append(sphere(0.17, 24, 12, center=p, col=(1.0, 0.3, 0.3) if i % 2 else (0.35, 0.55, 1.0)))
-            m = merge(nuc); m.mat.update(spec=0.7, shin=70, rim=0.3)
+            for i in range(11):
+                p = rng.normal(size=3); p = p / np.linalg.norm(p) * 0.21 * rng.random() ** 0.3
+                nuc.append(sphere(0.16, 28, 14, center=p, col=srgb_to_lin((0.62, 0.10, 0.08) if i % 2 else (0.55, 0.58, 0.64))))
+            m = merge(nuc); m.mat.update(rough=0.22, spec=1.0, env=1.0, rim=0.5)
             self._orbits = [rot("z", 60 * i) @ rot("x", 16) for i in range(3)]
             orbs = []
             for M in self._orbits:
-                t_ = torus(1.0, 0.022, col=(0.55, 0.85, 1.0))
-                t_.v = t_.v @ M.T; t_.n = t_.n @ M.T
+                t_ = torus(1.0, 0.012)
+                t_.v = (t_.v @ M.T).astype(np.float32); t_.n = (t_.n @ M.T).astype(np.float32)
                 orbs.append(t_)
-            o = merge(orbs); o.mat.update(spec=0.3, rim=0.6, emissive=0.45)
-            self._electron = sphere(0.085, 20, 10, col=(1.0, 0.9, 0.3), spec=0.6, rim=0.5, emissive=0.5)
+            o = merge(orbs); o.col[:] = srgb_to_lin((0.35, 0.75, 1.0)); o.mat.update(rough=1, spec=0, env=0, emissive=2.2)
+            o.col *= 1.0
+            self._electron = sphere(0.055, 20, 10, col=srgb_to_lin((0.6, 0.9, 1.0)), rough=1, spec=0, env=0, emissive=7.0)
             return [m, o]
         if k == "gem":
             ring = lambda n, r, y, off=0: [(r * math.cos(2 * math.pi * (i + off) / n), y, r * math.sin(2 * math.pi * (i + off) / n)) for i in range(n)]
-            V = [(0, 0.42, 0)] + ring(8, 0.55, 0.42) + ring(16, 1.0, 0.08, 0.25) + ring(16, 1.0, -0.02, 0.25) + [(0, -1.0, 0)]
-            V = np.array(V); T = []
+            V = np.array([(0, 0.42, 0)] + ring(8, 0.55, 0.42) + ring(16, 1.0, 0.08, 0.25) + ring(16, 1.0, -0.02, 0.25) + [(0, -1.0, 0)])
+            T = [[0, 1 + i, 1 + (i + 1) % 8] for i in range(8)]
             for i in range(8):
-                T.append([0, 1 + i, 1 + (i + 1) % 8])
-            for i in range(8):  # crown: table edge to girdle (kite facets)
                 a, b = 1 + i, 1 + (i + 1) % 8
                 g0, g1, g2 = 9 + 2 * i, 9 + (2 * i + 1) % 16, 9 + (2 * i + 2) % 16
                 T += [[a, g0, g1], [a, g1, b], [b, g1, g2]]
             for i in range(16):
-                a, b = 9 + i, 9 + (i + 1) % 16
-                c, d = 25 + i, 25 + (i + 1) % 16
+                a, b, c, d = 9 + i, 9 + (i + 1) % 16, 25 + i, 25 + (i + 1) % 16
                 T += [[a, c, b], [b, c, d], [c, 41, d]]
             T = np.array(T)
             rng = np.random.default_rng(3)
-            cols = np.clip(np.array([0.72, 0.9, 1.0]) + rng.normal(0, 0.12, (len(T), 3)) * [1, 0.6, 0.3], 0.35, 1.0)
-            P, N, TT, C = flat_faceted(V, T, cols)
-            return [Mesh(P, N, TT, None, C, spec=1.4, shin=90, rim=0.7)]
+            spectral = np.array([[1.0, 0.75, 0.85], [0.7, 0.9, 1.0], [1.0, 0.95, 0.7], [0.85, 1.0, 0.85], [1, 1, 1], [1, 1, 1]])
+            tint = spectral[rng.integers(0, len(spectral), len(T))] * rng.uniform(0.55, 1.0, (len(T), 1))
+            P_, N_, TT, C = flat_faceted(V, T, tint)
+            N_ = N_ + np.repeat(rng.normal(0, 0.28, (len(T), 3)), 3, axis=0)   # facets catch the lights at different angles
+            N_ /= np.linalg.norm(N_, axis=1, keepdims=True)
+            return [Mesh(P_, N_, TT, None, C, metal=1.0, rough=0.03, env=0.6, spec=0.8)]
         if k == "obj":
             V, N, T = load_obj(self.cfg["path"])
-            col = np.array(self.cfg.get("color", [200, 200, 210])) / 255
-            return [Mesh(V, N, T, None, col, spec=0.5, shin=50, rim=0.4)]
+            name = self.cfg.get("material", "silver")
+            alb, metal, rough = MATERIALS.get(name, MATERIALS["silver"])
+            if self.cfg.get("color"):
+                alb = tuple(c / 255 for c in self.cfg["color"])
+            return [Mesh(V, N, T, None, srgb_to_lin(alb), metal=metal, rough=rough, env=1.2)]
         raise ValueError(f"unknown model3d type {k!r}")
 
-    def frame(self, t, enter=1.0):
-        """RGBA (straight alpha) PIL sprite of size S x S at time t (s). enter: 0..1 pop-in progress."""
+    # ---- rendering
+    def frame(self, t, enter=1.0, zoom=1.0):
+        """RGBA (straight alpha) PIL sprite S x S at time t. enter 0..1 = fade/scale-in, zoom = slow dolly."""
         S, ss = self.S, 2
         Wp = S * ss
         lib = _load_lib()
         zbuf = np.full(Wp * Wp, 1e9, np.float32)
-        out = np.zeros(Wp * Wp * 4, np.uint8)
-        D, f = 4.6, 0.44 * Wp * 4.6
+        rgb = np.zeros(Wp * Wp * 3, np.float32)
+        alpha = np.zeros(Wp * Wp, np.float32)
+        D = 4.6
+        f = float(self.cfg.get("fill", 0.36 if self.kind == "planet" else 0.42)) * Wp * D
         cx = cy = Wp / 2
-        sc = self.norm * max(0.01, enter)
-        yaw = self.spin * t + self.sway * math.sin(t * 1.25)
-        G = rot("x", self.tilt + 4 * math.sin(t * 0.9)) @ rot("y", yaw)
+        e = 1 - (1 - clamp01(enter)) ** 3
+        sc = self.norm * (0.94 + 0.06 * e) * zoom
+        yaw = self.spin * t + self.sway * math.sin(t * 0.7)
+        G = rot("x", self.tilt) @ rot("y", yaw)
         if self.kind == "planet":
-            G = rot("x", self.tilt) @ rot("z", 22 if self.cfg.get("kind") == "saturn" else 12) @ rot("y", 18 * t + 40)
-        G = np.diag([1.0, 1.0, -1.0]) @ G          # object +z (front) faces the camera
+            base = {"earth": 15}.get(self.cfg.get("kind"), 150) + float(self.cfg.get("turn", 0))   # Earth: Caucasus / Middle East in view
+            G = rot("x", 14 if self.ring else 8) @ rot("z", 18 if self.ring else 10) @ rot("y", yaw + base)
+        G = np.diag([1.0, 1.0, -1.0]) @ G
+        Lt = self.light
         draws = [(m, np.eye(3), np.zeros(3)) for m in self.parts]
         if self.kind == "atom":
             for i, M in enumerate(self._orbits):
-                ang = t * (2.2 + 0.4 * i) + i * 2.1
-                p = M @ np.array([math.cos(ang), 0, math.sin(ang)])
-                draws.append((self._electron, np.eye(3), p))
-        keyd = np.array([-0.45, 0.65, -0.62]); keyd /= np.linalg.norm(keyd)
-        filld = np.array([0.75, -0.15, -0.55]); filld /= np.linalg.norm(filld)
+                ang = t * (1.6 + 0.3 * i) + i * 2.1
+                draws.append((self._electron, np.eye(3), M @ np.array([math.cos(ang), 0, math.sin(ang)])))
+        centre = np.array([0, 0, D])
+        ring_n = G @ np.array([0, 1.0, 0])
+
+        def tp(x):
+            return (x.ctypes.data, x.shape[1], x.shape[0]) if x is not None else (None, 0, 0)
         for m, M, T in draws:
             L = G @ M
-            pv = ((m.v @ L.T) + (G @ T)) * sc
-            pv[:, 2] += D
+            pv = ((m.v @ L.T) + (G @ T)) * sc + centre
             nv = m.n @ L.T
             sx = cx + f * pv[:, 0] / pv[:, 2]
             sy = cy - f * pv[:, 1] / pv[:, 2]
             vtx = np.ascontiguousarray(np.column_stack([sx, sy, pv[:, 2], nv, pv, m.uv, m.col]), np.float32)
             mt = m.mat
-            rc = mt.get("rim_col", (0.75, 0.85, 1.0))
-            P = np.array([*keyd, 0.95, 0.92, 0.88, *filld, 0.28, 0.32, 0.42, 0.36, 0.36, 0.42,
-                          mt["spec"], mt["shin"], mt["rim"], *rc, mt["emissive"], 0, 0], np.float32)
-            tex = m.tex
-            lib.r3d_draw(Wp, Wp, zbuf.ctypes.data, out.ctypes.data, len(vtx), vtx.ctypes.data, len(m.tri), m.tri.ctypes.data,
-                         tex.ctypes.data if tex is not None else None, 0 if tex is None else tex.shape[1],
-                         0 if tex is None else tex.shape[0], P.ctypes.data)
-        img = cv2.resize(out.reshape(Wp, Wp, 4), (S, S), interpolation=cv2.INTER_AREA)
-        a = img[..., 3:4].astype(np.float32)
-        rgb = np.where(a > 0, img[..., :3].astype(np.float32) * 255 / np.maximum(a, 1), 0)
-        img[..., :3] = np.clip(rgb, 0, 255).astype(np.uint8)
-        return Image.fromarray(img, "RGBA")
+            P = np.zeros(48, np.float32)
+            P[0:3], P[3:6], P[6:9], P[9:12] = Lt["key"], Lt["key_col"], Lt["fill"], Lt["fill_col"]
+            P[12:15], P[15:18] = Lt["sky"], Lt["ground"]
+            P[18], P[19], P[20], P[21] = mt["rough"], mt["metal"], mt["spec"], mt["rim"]
+            P[22:25] = mt["rim_col"]; P[25] = mt["emissive"]; P[26] = mt["blend"]; P[27] = mt["env"]; P[41] = mt["night"]
+            if self.ring is not None:
+                if mt["blend"]:   # ring: shadowed by the planet
+                    P[28:31] = centre; P[31] = sc
+                else:             # planet: shadowed by the ring
+                    P[32:35] = ring_n; P[35], P[36] = self.ring[0] * sc, self.ring[1] * sc; P[37] = 0.85; P[38:41] = centre
+            t1, t2, t3 = tp(m.tex), tp(m.tex2), tp(m.tex3)
+            rp = m.ringp
+            lib.r3d_draw(Wp, Wp, zbuf.ctypes.data, rgb.ctypes.data, alpha.ctypes.data, len(vtx), vtx.ctypes.data,
+                         len(m.tri), m.tri.ctypes.data, *t1, *t2, *t3,
+                         rp.ctypes.data if rp is not None else None, 0 if rp is None else rp.shape[1], P.ctypes.data)
+        rgb = cv2.resize(rgb.reshape(Wp, Wp, 3), (S, S), interpolation=cv2.INTER_AREA)   # premultiplied linear HDR
+        al = cv2.resize(alpha.reshape(Wp, Wp), (S, S), interpolation=cv2.INTER_AREA)
+        if self.halo is not None:  # atmosphere / corona just outside the limb, brighter on the lit side
+            col, strength, width = self.halo
+            blur = cv2.GaussianBlur(al, (0, 0), S * width)
+            ring = np.clip(blur - al, 0, 1) * strength
+            if self.cfg.get("kind") != "sun":
+                xs = np.linspace(1.0, 0.0, S, dtype=np.float32)[None, :]
+                ring *= 0.25 + 0.75 * xs ** 1.5
+            rgb += ring[..., None] * np.array(col, np.float32) * 2.0
+            al = np.clip(al + ring * 0.9, 0, 1)
+        # bloom: bright highlights bleed light, like a camera lens
+        bright = np.maximum(rgb - float(self.cfg.get("bloom_at", 1.6)), 0)
+        if bright.max() > 0:
+            q = cv2.resize(bright, (S // 4, S // 4), interpolation=cv2.INTER_AREA)
+            b = cv2.GaussianBlur(q, (0, 0), S / 160) * 0.6 + cv2.GaussianBlur(q, (0, 0), S / 50) * 0.5
+            b = cv2.resize(b, (S, S), interpolation=cv2.INTER_LINEAR)
+            rgb += b
+            al = np.clip(al + np.clip(b.max(axis=2), 0, 1), 0, 1)
+        straight = rgb / np.maximum(al, 1e-4)[..., None]
+        exp = float(self.cfg.get("exposure", 1.35 if self.cfg.get("kind") == "earth" else 1.0))
+        c = np.power(aces(straight * exp), 1 / 2.2)
+        out = np.dstack([np.clip(c * 255 + 0.5, 0, 255), np.clip(al * e * 255 + 0.5, 0, 255)]).astype(np.uint8)
+        return Image.fromarray(out, "RGBA")
+
+
+_bg_cache = {}
+
+
+def background(kind, W, H, seed=7):
+    """Cinematic backdrops for 3D scenes without footage: 'space' (deep starfield) or 'studio' (dark seamless).
+    Returned 8 % larger than the frame so it can drift slowly."""
+    k = (kind, W, H, seed)
+    if k in _bg_cache:
+        return _bg_cache[k]
+    rng = np.random.default_rng(seed)
+    BW, BH = int(W * 1.08), int(H * 1.08)
+    y, x = np.mgrid[0:BH, 0:BW].astype(np.float32)
+    if kind == "space":
+        img = np.zeros((BH, BW, 3), np.float32)
+        r = np.sqrt(((x - BW * 0.3) / BW) ** 2 + ((y - BH * 0.35) / BH) ** 2)
+        img += np.clip(0.55 - r, 0, 1)[..., None] * np.array([0.020, 0.030, 0.060], np.float32) * 2.0
+        neb = cv2.GaussianBlur(rng.random((BH // 16, BW // 16)).astype(np.float32), (0, 0), 3)
+        neb = cv2.resize((neb - neb.min()) / (np.ptp(neb) + 1e-6), (BW, BH), interpolation=cv2.INTER_CUBIC)
+        img += (np.clip(neb, 0, 1) ** 3)[..., None] * np.array([0.03, 0.02, 0.06], np.float32)
+        n = 1700
+        sx, sy = rng.integers(0, BW, n), rng.integers(0, BH, n)
+        mag = rng.random(n) ** 8 * 1.8 + 0.012
+        tint = np.array([[1.0, 0.95, 0.9], [0.85, 0.9, 1.0], [1.0, 1.0, 1.0]])[rng.integers(0, 3, n)]
+        stars = np.zeros_like(img)
+        np.add.at(stars, (sy, sx), (tint * mag[:, None]).astype(np.float32))
+        img += stars * 0.8 + cv2.GaussianBlur(stars, (0, 0), 1.1) * 1.2
+        img = np.power(aces(img * 1.2), 1 / 2.2)
+    else:
+        r = np.sqrt(((x - BW / 2) / BW) ** 2 + ((y - BH * 0.42) / (BH * 0.8)) ** 2)
+        v = np.clip(1 - r * 1.6, 0, 1) ** 1.6
+        base = np.array([0.020, 0.022, 0.027], np.float32); spot = np.array([0.16, 0.17, 0.19], np.float32)
+        img = np.power(np.clip(base + v[..., None] * (spot - base), 0, 1), 1 / 2.2)
+    img = img + rng.normal(0, 0.004, img.shape).astype(np.float32)  # fine grain: no colour banding
+    out = Image.fromarray(np.clip(img * 255, 0, 255).astype(np.uint8), "RGB")
+    _bg_cache[k] = out
+    return out
+
+
+_scrim = {}
+
+
+def scrim(size, strength=150):
+    """Soft dark pool placed behind an object over real footage so it reads clearly."""
+    k = (size, strength)
+    if k not in _scrim:
+        g = int(size * 1.6)
+        y, x = np.mgrid[0:g, 0:g].astype(np.float32)
+        r = np.sqrt((x - g / 2) ** 2 + (y - g / 2) ** 2) / (g / 2)
+        a = (np.clip(1 - r, 0, 1) ** 1.8 * strength).astype(np.uint8)
+        z = np.zeros((g, g), np.uint8)
+        _scrim[k] = Image.fromarray(np.dstack([z, z, z, a]), "RGBA")
+    return _scrim[k]
 
 
 _glow_cache = {}
@@ -502,6 +575,5 @@ def glow_sprite(size, color=(255, 255, 255), alpha=70):
         y, x = np.mgrid[0:g, 0:g].astype(np.float32)
         r = np.sqrt((x - g / 2) ** 2 + (y - g / 2) ** 2) / (g / 2)
         a = (np.clip(1 - r, 0, 1) ** 2 * alpha).astype(np.uint8)
-        arr = np.dstack([np.full((g, g), c, np.uint8) for c in color] + [a])
-        _glow_cache[k] = Image.fromarray(arr, "RGBA")
+        _glow_cache[k] = Image.fromarray(np.dstack([np.full((g, g), c, np.uint8) for c in color] + [a]), "RGBA")
     return _glow_cache[k]

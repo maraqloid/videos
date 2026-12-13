@@ -31,23 +31,21 @@ Her sahneye `"query"` alanı ekle: o sahnede anlatılanı birebir gösteren, İn
 - **Görüntü doğruluğu:** Render sonrası her sahneden bir kare çıkarıp bak. Görüntü anlatılanla örtüşmüyorsa (ör. palçıq vulkanı yerine lav püskürten volkan, Venera yerine Ay) sorguyu değiştir ve yeniden render et. Yanlış ya da yanıltıcı görüntü kullanma; tanınabilir kişileri, anlatılan olayla ilgisiz bir bağlamda gösterme.
 
 ## 3D animasyon (her videoda en az 1–2 sahne)
-Motor GPU olmadan gerçek 3D nesne çizer (`engine/three_d.py` + `engine/r3d.c`; ilk çalıştırmada gcc ile derlenir). Otomatik olarak:
-- `big` başlık her sahnede derinlikli, hafifçe dönen 3D yazı olur.
-- Görüntü bulunamayan (emoji) sahnelerde emojiler şişkin, ışıklı 3D nesneye dönüşür.
+Motor GPU olmadan sinematik, fiziksel tabanlı (PBR) 3D çizer (`engine/three_d.py` + `engine/r3d.c`; ilk çalıştırmada gcc ile derlenir): gerçek gezegen dokuları, stüdyo yansımaları, gölgeler, bloom ve film tonlaması. Görünüm "profesyonel yayın" tarzında olmalı; çizgi film/oyuncak görünümü YOK.
 
-Bir sahneye 3D nesne koymak için `"model3d"` ekle; gerçek video/fotoğrafın üstünde ya da renkli zeminde ortada döner:
+Bir sahneye 3D nesne koymak için `"model3d"` ekle. Görüntü (video) varsa nesne onun üstünde, arkasında hafif karartmayla durur; yoksa otomatik sinematik zemin (gezegen/atom → uzay, diğerleri → koyu stüdyo) kullanılır:
 ```json
-"model3d": {"type": "planet", "kind": "saturn"}
+"model3d": {"type": "planet", "kind": "earth"}
 ```
-- `emoji` → herhangi bir emojinin 3D hali: `{"type": "emoji", "emoji": "🐙"}` (konu hayvansa, nesneyse ilk tercih)
-- `text` → 3D rakam/kelime: `{"type": "text", "text": "8848 M"}` (çarpıcı sayıyı öne çıkarmak için ideal)
-- `planet` → `kind`: earth, mars, jupiter, saturn, moon, sun, venus, neptune
-- `dna`, `atom`, `gem` (elmas/kristal), `obj` (`"path"` ile kendi .obj modelin)
-- İsteğe bağlı: `"size"` (px, varsayılan 640), `"x"`, `"y"` (merkez, varsayılan 540 / 820), `"spin"` (derece/sn), `"sway"`, `"tilt"`, `"glow": false`.
+- `text` → metal 3D rakam/kelime: `{"type": "text", "text": "8848 M", "material": "gold"}` (`gold`, `silver`, `chrome`, `copper`, `white`, `dark`). Kancadaki çarpıcı sayı için ilk tercih; en fazla ~10 karakter.
+- `planet` → `kind`: earth, moon, sun, mars, jupiter, saturn, venus, neptune, mercury, uranus. `"turn"` (derece) gezegenin hangi yüzünün göründüğünü değiştirir. Dünya varsayılan olarak Kafkasya/Orta Doğu tarafını gösterir.
+- `dna`, `atom`, `gem` (elmas), `obj` (`"path"` + `"material"` ile kendi .obj modelin).
+- İsteğe bağlı: `"size"` (px, varsayılan 700), `"x"`, `"y"` (merkez, varsayılan 540 / 830), `"spin"`, `"sway"`, `"tilt"`, `"scrim"` (görüntü üstünde karartma 0–255, varsayılan 150). Sahneye `"bg3d": "space"|"studio"` ile zemin seçilebilir.
+- `emoji` tipi (şişkin 3D emoji) oyuncak gibi görünür, KULLANMA.
 
-Kurallar: Her videoda en az 1, en fazla 2 sahneye `model3d` koy — tercihen ana sayının ya da ana nesnenin geçtiği sahne (ör. kancadaki rakam → `text`). 1. sahnede kullanırsan görüntüyü kapatmaması için `"size": 520` ve `"y": 900` gibi değerler dene. Yüzlerin ya da önemli bir görüntünün üstüne gelmesin. Render öncesi görsel kontrol için sessiz önizleme (TTS kotası harcamaz):
-`python3 engine/engine.py preview specs/<dosya>.json /tmp/render/<dosya>-onizleme.mp4`
-3D'yi tamamen kapatmak için `MQ_3D=0`, tek sahnede düz emoji için `"flat_emoji": true`.
+Kurallar: Her videoda 1–2 sahneye `model3d` koy, tercihen ana sayının ya da ana nesnenin geçtiği sahne. 3D sahnede `big` kısa tut (sayı zaten 3D'de görünüyorsa `big` farklı bir şey söylesin). Yüzlerin ya da önemli bir görüntünün üstüne gelmesin. Gezegen kullanınca render çıktısındaki `credits` satırını (Solar System Scope, CC BY 4.0) açıklamaya ekle; Dünya dokusu NASA'dır, kredi gerekmez.
+Sessiz önizleme (TTS kotası harcamaz): `python3 engine/engine.py preview specs/<dosya>.json /tmp/render/<dosya>-onizleme.mp4`
+3D'yi kapatmak için `MQ_3D=0`.
 
 ## Kısaltmalar ve yabancı adlar (seslendirme / altyazı)
 Seslendirmenin yanlış okuyabileceği kısaltma ve yabancı adları `text` içinde okunuşuyla, tek parça (tireyle) yaz ve spec'in en üstüne `display_map` ekle; altyazıda doğru yazım görünür:

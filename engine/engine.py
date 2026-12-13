@@ -7,6 +7,7 @@ spec = {"title": "...", "palette": [[r,g,b],[r,g,b]],
 """
 import json, sys, os, math, random, subprocess, wave, re, hashlib
 import numpy as np
+import cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
@@ -340,19 +341,17 @@ def paste_rgba(bg, spr, x, y):
         spr = spr.crop((l, t, r, b))
     bg.alpha_composite(spr, (x + l, y + t))
 
-def text3d_image(text, color=(255, 214, 40)):
-    """Flat text picture that three_d.inflate() turns into puffy 3D letters."""
+def text3d_image(text):
+    """Flat white lettering whose alpha three_d.extrude() turns into solid bevelled 3D text."""
     fsz = 300
     fb = font(F_BOLD, fsz)
     tmp = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
-    lines = wrap(az_upper(text), fb, 1800, tmp)
+    lines = wrap(az_upper(text), fb, 1500, tmp)
     lw = int(max(tmp.textlength(l, font=fb) for l in lines))
-    im = Image.new("RGBA", (lw + 80, len(lines) * (fsz + 20) + 80), (0, 0, 0, 0))
+    im = Image.new("RGBA", (lw + 80, len(lines) * (fsz + 30) + 80), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    dark = tuple(int(c * 0.62) for c in color)
     for i, ln in enumerate(lines):
-        d.text((im.width / 2, 40 + fsz * 0.55 + i * (fsz + 20)), ln, font=fb, fill=color + (255,), anchor="mm",
-               stroke_width=14, stroke_fill=dark + (255,))
+        d.text((im.width / 2, 40 + fsz * 0.55 + i * (fsz + 30)), ln, font=fb, fill=(255, 255, 255, 255), anchor="mm")
     return im
 
 def make_model3d(cfg, sc):
@@ -362,63 +361,39 @@ def make_model3d(cfg, sc):
         ch = cfg.get("emoji") or (sc.get("emoji") or ["⭐"])[0]
         img = emoji_img(ch, 1024)
     elif cfg.get("type") == "text":
-        img = text3d_image(cfg.get("text") or sc.get("big") or "?", tuple(cfg.get("color", (255, 214, 40))))
-    return three_d.Model3D(cfg, img)
+        img = text3d_image(cfg.get("text") or sc.get("big") or "?")
+    m = three_d.Model3D(cfg, img)
+    for c in m.credits:
+        if c not in MEDIA_CREDITS:
+            MEDIA_CREDITS.append(c)
+    return m
 
 _big_cache = {}
-def big3d_sprite(lines, fsz):
-    """Extruded 3D headline: dark outline, orange depth layers, yellow front face with a light-to-dark gradient."""
+def title_sprite(lines, fsz):
+    """Clean broadcast-style headline: white heavy type with a soft drop shadow (no outline, no cartoon extrusion)."""
     k = (tuple(lines), fsz)
     if k in _big_cache:
         return _big_cache[k]
     fb = font(F_BOLD, fsz)
     tmp = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
     lw = max(tmp.textlength(l, font=fb) for l in lines)
-    depth, pad = max(8, fsz // 10), 34
-    cw, chh = int(lw + 2 * pad + depth), int(len(lines) * (fsz + 8) + 2 * pad + depth)
-    cx0 = cw / 2 - depth * 0.25
+    pad = 60
+    cw, chh = int(lw + 2 * pad), int(len(lines) * (fsz + 8) + 2 * pad)
     def y_of(li):
         return pad + fsz * 0.55 + li * (fsz + 8)
-    back = Image.new("RGBA", (cw, chh), (0, 0, 0, 0))
-    d = ImageDraw.Draw(back)
-    for kk in range(depth, -1, -1):  # outline of the whole extruded block
-        for li, ln in enumerate(lines):
-            d.text((cx0 + kk * 0.5, y_of(li) + kk), ln, font=fb, fill=(20, 10, 40, 255), anchor="mm", stroke_width=16, stroke_fill=(20, 10, 40, 255))
-    for kk in range(depth, 0, -1):  # side walls, darker towards the back
-        s = 0.55 + 0.35 * (1 - kk / depth)
-        c = (int(235 * s), int(130 * s), int(15 * s), 255)
-        for li, ln in enumerate(lines):
-            d.text((cx0 + kk * 0.5, y_of(li) + kk), ln, font=fb, fill=c, anchor="mm", stroke_width=9, stroke_fill=c)
-    front = Image.new("RGBA", (cw, chh), (0, 0, 0, 0))
-    fd = ImageDraw.Draw(front)
+    txt = Image.new("RGBA", (cw, chh), (0, 0, 0, 0))
+    d = ImageDraw.Draw(txt)
     for li, ln in enumerate(lines):
-        fd.text((cx0, y_of(li)), ln, font=fb, fill=(255, 226, 70, 255), anchor="mm", stroke_width=9, stroke_fill=(255, 170, 20, 255))
-    fa = np.asarray(front).astype(np.float32)
-    g = np.ones((chh, 1), np.float32)
-    for li in range(len(lines)):  # per-line vertical shading
-        y0, y1 = y_of(li) - fsz * 0.55, y_of(li) + fsz * 0.55
-        yy = np.arange(chh, dtype=np.float32)[:, None]
-        inl = (yy >= y0) & (yy < y1)
-        g = np.where(inl, 1.14 - 0.3 * (yy - y0) / (y1 - y0), g)
-    fa[..., :3] = np.clip(fa[..., :3] * g[..., None], 0, 255)
-    back.alpha_composite(Image.fromarray(fa.astype(np.uint8), "RGBA"))
-    _big_cache[k] = (back, cx0, pad + fsz * 0.55)
+        d.text((cw / 2, y_of(li)), ln, font=fb, fill=(255, 255, 255, 255), anchor="mm")
+    a = np.asarray(txt.getchannel("A")).astype(np.float32)
+    sh = np.roll(cv2.GaussianBlur(a, (0, 0), fsz * 0.09), int(fsz * 0.05), axis=0) * 0.75
+    sh2 = cv2.GaussianBlur(a, (0, 0), fsz * 0.025) * 0.55
+    sa = np.clip(np.maximum(sh, sh2), 0, 255).astype(np.uint8)
+    z = np.zeros_like(sa)
+    out = Image.fromarray(np.dstack([z, z, z + 6, sa]), "RGBA")
+    out.alpha_composite(txt)
+    _big_cache[k] = (out, cw / 2, y_of(0))
     return _big_cache[k]
-
-def _persp_coeffs(src, dst):
-    A, B = [], []
-    for (x, y), (u, v) in zip(dst, src):
-        A.append([x, y, 1, 0, 0, 0, -u * x, -u * y]); B.append(u)
-        A.append([0, 0, 0, x, y, 1, -v * x, -v * y]); B.append(v)
-    return np.linalg.solve(np.array(A, np.float64), np.array(B, np.float64)).tolist()
-
-def swing(spr, e):
-    """Fake 3D turn around the vertical axis: one side grows, the other shrinks (e ~ -0.08..0.08)."""
-    w, h = spr.size
-    src = [(0, 0), (w, 0), (w, h), (0, h)]
-    dl, dr = h * e, -h * e
-    dst = [(0, -dl / 2), (w, -dr / 2), (w, h + dr / 2), (0, h + dl / 2)]
-    return spr.transform((w, h), Image.PERSPECTIVE, _persp_coeffs(src, dst), Image.BICUBIC)
 
 def wrap(text, f, maxw, d):
     words, lines, cur = text.split(), [], ""
@@ -589,7 +564,7 @@ def nasa_media(query, dur, work, used, strict=True):
                 continue
             cands.append((-sc_, rank, nid, it.get("href")))
         for _, _, nid, href in sorted(cands)[:4]:
-            files = _http_json(href, hdr) if href else []
+            files = _http_json(href.replace(" ", "%20"), hdr) if href else []
             mp4 = [u for u in files if u.lower().endswith(".mp4")]
             pick = next((u for tag in ("~medium.mp4", "~mobile.mp4", "~orig.mp4") for u in mp4 if u.endswith(tag)), None)
             if not pick:
@@ -788,7 +763,7 @@ def render_scene(sc, idx, total_scenes, t0_global, dur_total, out_path, pal, par
     m3d = make_model3d(m3d_cfg, sc) if m3d_cfg else None
     emojis = [] if (src or m3d) else sc.get("emoji", [])
     emoji3d = None
-    if emojis and use_3d(sc):  # fallback emoji scenes become puffy 3D emojis
+    if emojis and sc.get("emoji3d"):  # opt-in stylised 3D emojis (toy look, not used by default)
         emoji3d = [three_d.Model3D({"type": "emoji", "size": 600}, emoji_img(emojis[0], 1024))]
         emoji3d += [three_d.Model3D({"type": "emoji", "size": 210, "sway": 45}, emoji_img(c, 1024)) for c in emojis[1:]]
     big = sc.get("big", "")
@@ -803,23 +778,26 @@ def render_scene(sc, idx, total_scenes, t0_global, dur_total, out_path, pal, par
                 frame = frame.resize((W, H), Image.BICUBIC, box=((W - cw) / 2, (H - chh) / 2, (W + cw) / 2, (H + chh) / 2))
             bg = frame.convert("RGBA")
             bg.alpha_composite(shade_overlay())
+        elif m3d and use_3d(sc):  # cinematic backdrop for 3D scenes without footage: slow drift
+            big_bg = three_d.background(sc.get("bg3d", m3d.background), W, H)
+            k_ = clamp(t / max(dur, 0.1))
+            ox, oy = (big_bg.width - W) * (0.25 + 0.5 * k_), (big_bg.height - H) * (0.6 - 0.2 * k_)
+            bg = big_bg.crop((int(ox), int(oy), int(ox) + W, int(oy) + H)).convert("RGBA")
         else:
             bg = gradient(c1, c2, tg).convert("RGBA")
             ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             d = ImageDraw.Draw(ov)
             part.draw(d, tg)
             bg = Image.alpha_composite(bg, ov)
-        # 3D object (spec "model3d"), drawn over footage or gradient
+        # 3D object (spec "model3d"): smooth fade-in, slow dolly, dark scrim when over real footage
         if m3d:
-            e_in = 1.0 if sc.get("_first") else clamp(t / 0.5)
-            k3 = ease_out_back(e_in) if e_in < 1 else 1.0
+            enter = 1.0 if sc.get("_first") else clamp(t / 0.7)
             cx = m3d_cfg.get("x", W // 2)
-            cy = m3d_cfg.get("y", 820) + 14 * math.sin(t * 1.8)
-            if m3d.glow:
-                sun = m3d_cfg.get("kind") == "sun"
-                g = three_d.glow_sprite(m3d.S, (255, 170, 60) if sun else (255, 255, 255), 150 if sun else (70 if src else 55))
+            cy = m3d_cfg.get("y", 830)
+            if src:
+                g = three_d.scrim(m3d.S, int(m3d_cfg.get("scrim", 150)))
                 paste_rgba(bg, g, cx - g.width / 2, cy - g.height / 2)
-            spr = m3d.frame(tg, enter=k3)
+            spr = m3d.frame(tg, enter=enter, zoom=1.0 + 0.05 * clamp(t / max(dur, 0.1)))
             paste_rgba(bg, spr, cx - spr.width / 2, cy - spr.height / 2)
         # main emoji (3D)
         if emojis and emoji3d:
@@ -878,13 +856,13 @@ def render_scene(sc, idx, total_scenes, t0_global, dur_total, out_path, pal, par
                     lines = wrap(big, fb, W - 120, d)
                 yb = sc.get("big_y", 340) - (len(lines) - 1) * fsz // 2
                 off = (1 - ease_out_back(b_in)) * 120
-                if use_3d(sc):  # extruded 3D headline that gently turns
-                    spr, cx0, y0 = big3d_sprite(lines, fsz)
-                    spr = swing(spr, 0.07 * math.sin(tg * 1.6))
-                    if b_in < 1:
+                if use_3d(sc):  # clean headline: fade + short rise, no bounce
+                    spr, cx0, y0 = title_sprite(lines, fsz)
+                    e_ = 1 - (1 - b_in) ** 3
+                    if e_ < 1:
                         spr = spr.copy()
-                        spr.putalpha(spr.getchannel("A").point(lambda v: int(v * b_in)))
-                    paste_rgba(bg, spr, W / 2 - cx0, yb - y0 + off)
+                        spr.putalpha(spr.getchannel("A").point(lambda v: int(v * e_)))
+                    paste_rgba(bg, spr, W / 2 - cx0, yb - y0 + (1 - e_) * 40)
                     d = ImageDraw.Draw(bg)
                     lines = []
                 for li, ln in enumerate(lines):
@@ -925,7 +903,7 @@ def render_scene(sc, idx, total_scenes, t0_global, dur_total, out_path, pal, par
             d.text((W // 2, 192), stxt, font=fs, fill=(20, 10, 40, 255), anchor="mm")
         # fade in/out at scene edges (soft flash)
         img = bg.convert("RGB")
-        if t < 0.12 and idx > 0 and not src:
+        if t < 0.12 and idx > 0 and not src and not m3d:
             img = Image.blend(Image.new("RGB", (W, H), (255, 255, 255)), img, clamp(t / 0.12) * 0.7 + 0.3)
         p.stdin.write(img.tobytes())
     p.stdin.close()
