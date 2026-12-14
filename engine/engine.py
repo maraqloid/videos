@@ -1,11 +1,13 @@
 """Maraqloid video engine: JSON spec -> 1080x1920 30fps mp4 with Azerbaijani voice + captions.
 Usage: python3 engine.py spec.json out.mp4
+       python3 engine.py preview spec.json out.mp4   (no voice, for checking visuals / 3D)
 spec = {"title": "...", "palette": [[r,g,b],[r,g,b]],
         "scenes": [{"text": "Sentence spoken + captioned", "emoji": ["🐙","❤️"], "big": "3 ÜRƏK",
                     "palette": optional override}], "outro": "Abunə ol!"}
 """
 import json, sys, os, math, random, subprocess, wave, re, hashlib
 import numpy as np
+import cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
@@ -321,6 +323,78 @@ class Particles:
 def draw_text_outlined(d, xy, text, f, fill, anchor="mm", stroke=10, stroke_fill=(0, 0, 0, 255)):
     d.text(xy, text, font=f, fill=fill, anchor=anchor, stroke_width=stroke, stroke_fill=stroke_fill)
 
+# ---------------- 3D layer ----------------
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import three_d
+
+def use_3d(sc=None):
+    return os.environ.get("MQ_3D", "1") != "0" and not (sc or {}).get("flat_emoji")
+
+def paste_rgba(bg, spr, x, y):
+    """alpha_composite that tolerates sprites hanging off the frame edge."""
+    x, y = int(round(x)), int(round(y))
+    l, t = max(0, -x), max(0, -y)
+    r, b = min(spr.width, bg.width - x), min(spr.height, bg.height - y)
+    if r <= l or b <= t:
+        return
+    if (l, t, r, b) != (0, 0, spr.width, spr.height):
+        spr = spr.crop((l, t, r, b))
+    bg.alpha_composite(spr, (x + l, y + t))
+
+def text3d_image(text):
+    """Flat white lettering whose alpha three_d.extrude() turns into solid bevelled 3D text."""
+    fsz = 300
+    fb = font(F_BOLD, fsz)
+    tmp = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    lines = wrap(az_upper(text), fb, 1500, tmp)
+    lw = int(max(tmp.textlength(l, font=fb) for l in lines))
+    im = Image.new("RGBA", (lw + 80, len(lines) * (fsz + 30) + 80), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for i, ln in enumerate(lines):
+        d.text((im.width / 2, 40 + fsz * 0.55 + i * (fsz + 30)), ln, font=fb, fill=(255, 255, 255, 255), anchor="mm")
+    return im
+
+def make_model3d(cfg, sc):
+    cfg = dict(cfg)
+    img = None
+    if cfg.get("type", "emoji") == "emoji":
+        ch = cfg.get("emoji") or (sc.get("emoji") or ["⭐"])[0]
+        img = emoji_img(ch, 1024)
+    elif cfg.get("type") == "text":
+        img = text3d_image(cfg.get("text") or sc.get("big") or "?")
+    m = three_d.Model3D(cfg, img)
+    for c in m.credits:
+        if c not in MEDIA_CREDITS:
+            MEDIA_CREDITS.append(c)
+    return m
+
+_big_cache = {}
+def title_sprite(lines, fsz):
+    """Clean broadcast-style headline: white heavy type with a soft drop shadow (no outline, no cartoon extrusion)."""
+    k = (tuple(lines), fsz)
+    if k in _big_cache:
+        return _big_cache[k]
+    fb = font(F_BOLD, fsz)
+    tmp = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    lw = max(tmp.textlength(l, font=fb) for l in lines)
+    pad = 60
+    cw, chh = int(lw + 2 * pad), int(len(lines) * (fsz + 8) + 2 * pad)
+    def y_of(li):
+        return pad + fsz * 0.55 + li * (fsz + 8)
+    txt = Image.new("RGBA", (cw, chh), (0, 0, 0, 0))
+    d = ImageDraw.Draw(txt)
+    for li, ln in enumerate(lines):
+        d.text((cw / 2, y_of(li)), ln, font=fb, fill=(255, 255, 255, 255), anchor="mm")
+    a = np.asarray(txt.getchannel("A")).astype(np.float32)
+    sh = np.roll(cv2.GaussianBlur(a, (0, 0), fsz * 0.09), int(fsz * 0.05), axis=0) * 0.75
+    sh2 = cv2.GaussianBlur(a, (0, 0), fsz * 0.025) * 0.55
+    sa = np.clip(np.maximum(sh, sh2), 0, 255).astype(np.uint8)
+    z = np.zeros_like(sa)
+    out = Image.fromarray(np.dstack([z, z, z + 6, sa]), "RGBA")
+    out.alpha_composite(txt)
+    _big_cache[k] = (out, cw / 2, y_of(0))
+    return _big_cache[k]
+
 def wrap(text, f, maxw, d):
     words, lines, cur = text.split(), [], ""
     for w in words:
@@ -490,7 +564,7 @@ def nasa_media(query, dur, work, used, strict=True):
                 continue
             cands.append((-sc_, rank, nid, it.get("href")))
         for _, _, nid, href in sorted(cands)[:4]:
-            files = _http_json(href, hdr) if href else []
+            files = _http_json(href.replace(" ", "%20"), hdr) if href else []
             mp4 = [u for u in files if u.lower().endswith(".mp4")]
             pick = next((u for tag in ("~medium.mp4", "~mobile.mp4", "~orig.mp4") for u in mp4 if u.endswith(tag)), None)
             if not pick:
@@ -685,7 +759,13 @@ def render_scene(sc, idx, total_scenes, t0_global, dur_total, out_path, pal, par
     if media:
         src = BgVideo(media[1], dur, media[2]) if media[0] == "video" else BgPhoto(media[1], dur, seed=idx,
                                                                                     focus_x=sc.get("focus_x", 0.5), focus_y=sc.get("focus_y", 0.5))
-    emojis = [] if src else sc.get("emoji", [])
+    m3d_cfg = sc.get("model3d")
+    m3d = make_model3d(m3d_cfg, sc) if m3d_cfg else None
+    emojis = [] if (src or m3d) else sc.get("emoji", [])
+    emoji3d = None
+    if emojis and sc.get("emoji3d"):  # opt-in stylised 3D emojis (toy look, not used by default)
+        emoji3d = [three_d.Model3D({"type": "emoji", "size": 600}, emoji_img(emojis[0], 1024))]
+        emoji3d += [three_d.Model3D({"type": "emoji", "size": 210, "sway": 45}, emoji_img(c, 1024)) for c in emojis[1:]]
     big = sc.get("big", "")
     for i in range(n):
         t = i / FPS
@@ -698,14 +778,45 @@ def render_scene(sc, idx, total_scenes, t0_global, dur_total, out_path, pal, par
                 frame = frame.resize((W, H), Image.BICUBIC, box=((W - cw) / 2, (H - chh) / 2, (W + cw) / 2, (H + chh) / 2))
             bg = frame.convert("RGBA")
             bg.alpha_composite(shade_overlay())
+        elif m3d and use_3d(sc):  # cinematic backdrop for 3D scenes without footage: slow drift
+            big_bg = three_d.background(sc.get("bg3d", m3d.background), W, H)
+            k_ = clamp(t / max(dur, 0.1))
+            ox, oy = (big_bg.width - W) * (0.25 + 0.5 * k_), (big_bg.height - H) * (0.6 - 0.2 * k_)
+            bg = big_bg.crop((int(ox), int(oy), int(ox) + W, int(oy) + H)).convert("RGBA")
         else:
             bg = gradient(c1, c2, tg).convert("RGBA")
             ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             d = ImageDraw.Draw(ov)
             part.draw(d, tg)
             bg = Image.alpha_composite(bg, ov)
-        # main emoji
-        if emojis:
+        # 3D object (spec "model3d"): smooth fade-in, slow dolly, dark scrim when over real footage
+        if m3d:
+            enter = 1.0 if sc.get("_first") else clamp(t / 0.7)
+            cx = m3d_cfg.get("x", W // 2)
+            cy = m3d_cfg.get("y", 830)
+            if src:
+                g = three_d.scrim(m3d.S, int(m3d_cfg.get("scrim", 150)))
+                paste_rgba(bg, g, cx - g.width / 2, cy - g.height / 2)
+            spr = m3d.frame(tg, enter=enter, zoom=1.0 + 0.05 * clamp(t / max(dur, 0.1)))
+            paste_rgba(bg, spr, cx - spr.width / 2, cy - spr.height / 2)
+        # main emoji (3D)
+        if emojis and emoji3d:
+            e_in = 1.0 if sc.get("_first") else clamp(t / 0.45)
+            sc_ = ease_out_back(e_in) if e_in < 1 else 1.0
+            cx, cy = W // 2, 760 + 22 * math.sin(t * 2)
+            g = three_d.glow_sprite(600, (255, 255, 255), 60)
+            paste_rgba(bg, g, cx - g.width / 2, cy - g.height / 2)
+            spr = emoji3d[0].frame(tg, enter=sc_)
+            paste_rgba(bg, spr, cx - spr.width / 2, cy - spr.height / 2)
+            for k, m in enumerate(emoji3d[1:]):
+                a_in = 1.0 if sc.get("_first") else clamp((t - 0.35 - 0.15 * k) / 0.4)
+                if a_in <= 0: continue
+                ang = tg * 0.9 + k * (2 * math.pi / max(1, len(emojis) - 1))
+                ex, ey = cx + 390 * math.cos(ang), cy + 230 * math.sin(ang)
+                spr = m.frame(tg + k, enter=ease_out_back(a_in))
+                paste_rgba(bg, spr, ex - spr.width / 2, ey - spr.height / 2)
+        # main emoji (flat, MQ_3D=0 or "flat_emoji": true)
+        elif emojis:
             e_in = 1.0 if sc.get("_first") else clamp(t / 0.45)
             sc_ = ease_out_back(e_in) if e_in < 1 else 1 + 0.04 * math.sin(t * 3)
             size = int(520 * max(0.01, sc_))
@@ -745,6 +856,15 @@ def render_scene(sc, idx, total_scenes, t0_global, dur_total, out_path, pal, par
                     lines = wrap(big, fb, W - 120, d)
                 yb = sc.get("big_y", 340) - (len(lines) - 1) * fsz // 2
                 off = (1 - ease_out_back(b_in)) * 120
+                if use_3d(sc):  # clean headline: fade + short rise, no bounce
+                    spr, cx0, y0 = title_sprite(lines, fsz)
+                    e_ = 1 - (1 - b_in) ** 3
+                    if e_ < 1:
+                        spr = spr.copy()
+                        spr.putalpha(spr.getchannel("A").point(lambda v: int(v * e_)))
+                    paste_rgba(bg, spr, W / 2 - cx0, yb - y0 + (1 - e_) * 40)
+                    d = ImageDraw.Draw(bg)
+                    lines = []
                 for li, ln in enumerate(lines):
                     draw_text_outlined(d, (W // 2, yb + li * (fsz + 8) + off), ln, fb, (255, 222, 60, int(255 * b_in)), stroke=12,
                                        stroke_fill=(20, 10, 40, int(255 * b_in)))
@@ -783,7 +903,7 @@ def render_scene(sc, idx, total_scenes, t0_global, dur_total, out_path, pal, par
             d.text((W // 2, 192), stxt, font=fs, fill=(20, 10, 40, 255), anchor="mm")
         # fade in/out at scene edges (soft flash)
         img = bg.convert("RGB")
-        if t < 0.12 and idx > 0 and not src:
+        if t < 0.12 and idx > 0 and not src and not m3d:
             img = Image.blend(Image.new("RGB", (W, H), (255, 255, 255)), img, clamp(t / 0.12) * 0.7 + 0.3)
         p.stdin.write(img.tobytes())
     p.stdin.close()
@@ -793,7 +913,8 @@ def render_scene(sc, idx, total_scenes, t0_global, dur_total, out_path, pal, par
         raise RuntimeError("ffmpeg failed")
     os.replace(tmp, out_path)
 
-def build(spec_path, out):
+def build(spec_path, out, preview=False):
+    """preview=True: no voice (no TTS quota), ~3.6 s per scene, music + sfx only - for checking visuals."""
     spec = json.load(open(spec_path))
     pal = spec.get("palette", [[20, 30, 90], [120, 30, 140]])
     work = os.path.splitext(out)[0] + "_work"
@@ -802,7 +923,7 @@ def build(spec_path, out):
     voice_parts, engine_used = [], set()
     gap = np.zeros(int(0.12 * SR), np.float32)
     gem = None
-    if tts_mode() == "gemini":
+    if tts_mode() == "gemini" and not preview:
         try:
             sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
             import tts_gemini
@@ -817,7 +938,11 @@ def build(spec_path, out):
         sc["_display_map"] = spec.get("display_map", {})
         sc["_series"] = spec.get("series")
         lead = 0.0 if si == 0 else 0.1
-        if gem is not None:
+        if preview:
+            ws = chunks_of(sc["text"]); step = 3.6 / max(1, len(ws))
+            sc["chunks"] = [{"text": c, "s": lead + i * step, "e": lead + (i + 1) * step - 0.05} for i, c in enumerate(ws)]
+            audio = [np.zeros(int((lead + 3.6) * SR), np.float32)]; engine_used.add("none (preview)")
+        elif gem is not None:
             a, gchunks = gem[si]; engine_used.add("gemini")
             # spread each caption chunk's time evenly over its letters -> char timings, so tighten() can reuse them
             chars = []
@@ -888,7 +1013,7 @@ def build(spec_path, out):
         files.append(f); t0 += sc["dur"]
     with open(os.path.join(work, "list.txt"), "w") as fh:
         fh.writelines(f"file '{os.path.abspath(f)}'\n" for f in files)
-    mix = voice / (np.abs(voice).max() + 1e-6) * 0.9
+    mix = voice / (np.abs(voice).max() + 1e-6) * 0.9 if np.abs(voice).max() > 0 else voice
     mus = music(total)[: len(mix)]
     if len(mus) < len(mix):
         mus = np.pad(mus, (0, len(mix) - len(mus)))
@@ -926,5 +1051,7 @@ def still(spec_path, scene_idx, t, png):
 if __name__ == "__main__":
     if sys.argv[1] == "still":
         still(sys.argv[2], int(sys.argv[3]), float(sys.argv[4]), sys.argv[5])
+    elif sys.argv[1] == "preview":
+        build(sys.argv[2], sys.argv[3], preview=True)
     else:
         build(sys.argv[1], sys.argv[2])
