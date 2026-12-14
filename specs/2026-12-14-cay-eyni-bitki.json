@@ -1,0 +1,63 @@
+{
+  "title": "Qara və yaşıl çay eyni bitkidir",
+  "series": "Əslində?",
+  "palette": [
+    [
+      30,
+      60,
+      25
+    ],
+    [
+      190,
+      120,
+      50
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "Qara və yaşıl çay əslində eyni bitkidir!",
+      "emoji": [
+        "🍵",
+        "🌿"
+      ],
+      "big": "EYNİ BİTKİ!",
+      "query": "tea plantation aerial",
+      "pixabay_id": 324929
+    },
+    {
+      "text": "Ağ, yaşıl, qara çay, hamısı bir koldan yığılır. Bəs fərq haradan gəlir?",
+      "emoji": [
+        "🌱",
+        "🤔"
+      ],
+      "big": "FƏRQ NƏDİR?",
+      "query": "tea leaf plant",
+      "model3d": {
+        "type": "text",
+        "text": "1 KOL",
+        "material": "gold"
+      },
+      "pixabay_id": 381025
+    },
+    {
+      "text": "Yaşıl çayı dərhal qızdırırlar. Qara çay isə havada oksidləşib qaralır.",
+      "emoji": [
+        "🍃",
+        "🔥"
+      ],
+      "big": "OKSİDLƏŞMƏ",
+      "query": "tea leaves brewing",
+      "pixabay_id": 23642
+    },
+    {
+      "text": "Lənkəran çayı da həmin koldandır. Sən hansını içirsən: qara, yoxsa yaşıl?",
+      "emoji": [
+        "🫖",
+        "💬"
+      ],
+      "big": "QARA? YAŞIL?",
+      "query": "tea glass pouring",
+      "pixabay_id": 143163
+    }
+  ]
+}

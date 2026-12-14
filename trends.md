@@ -10,7 +10,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Qara və yaşıl çay əslində eyni bitkidir — 9/10 (ideal 14–15 Ara)
+### 1. Qara və yaşıl çay əslində eyni bitkidir — 9/10 (ideal 14–15 Ara) — KULLANILDI 2026-12-14
 - **Trend:** 15 Ara Uluslararası Çay Günü. https://nationaldaycalendar.com/international/december/days?week=3 · AZ'de çay gündelik kültür → yerel bağ.
 - **Seri:** Əslində? · **Kanca:** "Qara və yaşıl çay əslində eyni bitkidir!"
 - **Fakt:** Beyaz, yeşil, oolong, siyah hepsi Camellia sinensis; fark oksidasyon. AZ'de çay ~1890'larda Lənkəran'da başladı.
