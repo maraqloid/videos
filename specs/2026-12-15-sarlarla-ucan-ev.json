@@ -1,0 +1,63 @@
+{
+  "title": "Şarlarla uçan ev nağıl deyil",
+  "series": "Gündəm",
+  "palette": [
+    [
+      25,
+      70,
+      140
+    ],
+    [
+      240,
+      140,
+      60
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "Bu ev altı yüz şarla həqiqətən göyə uçdu!",
+      "emoji": [
+        "🎈",
+        "🏠"
+      ],
+      "big": "ŞARLA UÇAN EV",
+      "query": "balloons helium sky",
+      "pixabay_id": 5954
+    },
+    {
+      "text": "Nağıl deyil: dekabrın on birində Kaliforniyada bir pilot bunu etdi. Bəs nə qədər uçdu?",
+      "emoji": [
+        "🏠",
+        "🤔"
+      ],
+      "big": "NAĞIL DEYİL!",
+      "query": "balloons helium release",
+      "model3d": {
+        "type": "text",
+        "text": "600",
+        "material": "gold"
+      },
+      "pixabay_id": 32132,
+      "offset": 4
+    },
+    {
+      "text": "Ev təxminən səkkiz saat havada qaldı. Rekord qırmaq istəyirdilər, amma səhrada tez endilər.",
+      "emoji": [
+        "⏱️",
+        "🏜️"
+      ],
+      "big": "≈8 SAAT",
+      "query": "desert aerial view"
+    },
+    {
+      "text": "Sən belə evdə uçmağa cəsarət edərdin? Şərhdə yaz!",
+      "emoji": [
+        "🎈",
+        "💬"
+      ],
+      "big": "SƏN UÇARDIN?",
+      "query": "balloons colorful bunch",
+      "pixabay_id": 280643
+    }
+  ]
+}

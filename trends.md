@@ -9,7 +9,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Şarlarla uçan ev nağıl deyil — 8/10 (ideal 15–16 Ara)
+### 1. Şarlarla uçan ev nağıl deyil — 8/10 (ideal 15–16 Ara) — KULLANILDI 2026-12-15
 - **Trend:** 11 Ara: 609 helyum balonlu ev Temecula'dan (Kaliforniya) kalktı; virlo 13 Ara 4., 14 Ara 8. sıra (Global). https://virlo.ai/trending/2026-12-14
 - **Seri:** Gündəm · **Kanca:** "Bu ev əslində şarlarla göyə uçdu!"
 - **Fakt:** 609 balon, ~8 saat uçuş, en yüksek ~3 700 m, Thermal'e indi; 2011'de NatGeo ~300 balonla evi ~3 000 m'ye çıkarmıştı.
