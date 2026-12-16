@@ -17,7 +17,7 @@
 - **Doğrulama:** https://report.az/sosial-mudafie/lenkeranda-cille-gecesi-qeyd-olunub · https://en.wikipedia.org/wiki/Yalda
 - **Not:** insights: Santa formülü (tanıdık gelenek + tarih + AZ/TR bağı). UNESCO iddiası kullanma (AZ dahil mi doğrulanamadı). **Görsel:** Çok iyi. `watermelon cutting`, `watermelon slice`, `pomegranate`, `winter night snow`, `candles dark`.
 
-### 2. İlk təyyarə uçuşu cəmi 12 saniyə çəkib — 8/10 (ideal 16–17 Ara)
+### 2. İlk təyyarə uçuşu cəmi 12 saniyə çəkib — 8/10 (ideal 16–17 Ara) — KULLANILDI 2026-12-16
 - **Trend:** 17 Ara 1903 Wright kardeşler Kitty Hawk (yıldönümü yarın). https://www.history.com/this-day-in-history/December-17/first-airplane-flies
 - **Seri:** Bunu bilirdin? · **Kanca:** "İlk təyyarə cəmi on iki saniyə uçub!"
 - **Fakt:** İlk uçuş 12 sn, ~36 m (120 ft) — bugünkü yolcu uçağının boyundan kısa; günün en uzunu 59 sn, ~260 m.

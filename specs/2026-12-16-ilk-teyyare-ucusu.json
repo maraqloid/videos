@@ -1,0 +1,62 @@
+{
+  "title": "İlk təyyarə cəmi 12 saniyə uçub",
+  "series": "Bunu bilirdin?",
+  "palette": [
+    [
+      20,
+      60,
+      120
+    ],
+    [
+      235,
+      170,
+      70
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "İlk təyyarə cəmi on iki saniyə uçub!",
+      "emoji": [
+        "✈️",
+        "⏱️"
+      ],
+      "big": "12 SANİYƏ!",
+      "query": "biplane flying sky",
+      "pixabay_id": 383363
+    },
+    {
+      "text": "Bəs neçə metr? Cəmi otuz altı metr, nəhəng təyyarənin qanadından da qısa!",
+      "emoji": [
+        "📏",
+        "✈️"
+      ],
+      "big": "QANADDAN QISA",
+      "query": "airplane wing flight",
+      "model3d": {
+        "type": "text",
+        "text": "36 M",
+        "material": "gold"
+      }
+    },
+    {
+      "text": "Bu, on yeddi dekabr min doqquz yüz üçdə Rayt qardaşlarının uçuşu idi.",
+      "emoji": [
+        "🛩️",
+        "🏖️"
+      ],
+      "big": "17.12.1903",
+      "query": "wright brothers flyer",
+      "image": "/tmp/media/wright_crop.jpg",
+      "focus_x": 0.55
+    },
+    {
+      "text": "İndi təyyarələr on səkkiz saat dayanmadan uçur. Sən ən uzun neçə saat uçmusan? Şərhdə yaz!",
+      "emoji": [
+        "🌍",
+        "💬"
+      ],
+      "big": "SƏN NEÇƏ SAAT?",
+      "query": "airplane takeoff runway"
+    }
+  ]
+}
