@@ -9,7 +9,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Mövlana əslində Konyada doğulmayıb — 8/10 (yalnız BUGÜN 17 Ara)
+### 1. Mövlana əslində Konyada doğulmayıb — 8/10 (yalnız BUGÜN 17 Ara) — KULLANILDI 2026-12-17
 - **Trend:** 17 Ara Şeb-i Arus, Mevlana'nın 753. ölüm yıldönümü; Konya'da resmî tören, TR gündeminde. https://www.memurlar.net/haber/1187472/17-aralik-2026-dan-onemli-gundem-basliklari.html
 - **Seri:** Əslində? · **Kanca:** "Mövlana əslində Konyada doğulmayıb!"
 - **Fakt:** 30 Eylül 1207'de Belh'te (bugünkü Afganistan) doğdu, 17 Aralık 1273'te Konya'da öldü; ölüm gecesine "Şəbi-Arus" = "toy gecəsi" denir, çünkü ölümü Tanrı'ya kavuşma sayılır.

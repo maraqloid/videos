@@ -1,0 +1,61 @@
+{
+  "title": "Mövlana əslində Konyada doğulmayıb",
+  "series": "Əslində?",
+  "palette": [
+    [
+      90,
+      30,
+      60
+    ],
+    [
+      235,
+      190,
+      90
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "Mövlana əslində Konyada doğulmayıb!",
+      "emoji": [
+        "🕯️",
+        "🌙"
+      ],
+      "big": "KONYALI DEYİL!",
+      "query": "konya mevlana",
+      "source": "wikimedia"
+    },
+    {
+      "text": "O, min iki yüz yeddidə uzaq Bəlx şəhərində doğulub. Bəs Konyaya necə gəlib?",
+      "emoji": [
+        "🏔️",
+        "🐪"
+      ],
+      "big": "BƏLXDƏ DOĞULUB",
+      "query": "map antique asia",
+      "model3d": {
+        "type": "text",
+        "text": "1207",
+        "material": "gold"
+      },
+      "pixabay_id": 30093
+    },
+    {
+      "text": "Ailəsi monqol yürüşündən əvvəl köçüb, ən yaxın dostu Şəms isə Təbrizdən idi!",
+      "emoji": [
+        "🐪",
+        "🤝"
+      ],
+      "big": "DOSTU TƏBRİZDƏN",
+      "query": "camel caravan desert"
+    },
+    {
+      "text": "Ölüm gecəsinə isə Şəbi-Arus, yəni toy gecəsi deyirlər. Sən bunu bilirdin? Şərhdə yaz!",
+      "emoji": [
+        "🕯️",
+        "💬"
+      ],
+      "big": "SƏN BİLİRDİN?",
+      "query": "candle flame night"
+    }
+  ]
+}

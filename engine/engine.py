@@ -606,7 +606,7 @@ def wikimedia_media(query, dur, work, used, strict=True):
                 continue
             if float(ii.get("duration") or 99) < min(dur, 3) or (ii.get("height") or 0) < 480:
                 continue
-            orig = ii["url"]  # .../commons/a/ab/Name.webm -> .../commons/transcoded/a/ab/Name.webm/Name.webm.720p.vp9.webm
+            orig = ii["url"].split("?")[0]  # .../commons/a/ab/Name.webm -> .../commons/transcoded/a/ab/Name.webm/Name.webm.720p.vp9.webm
             name = orig.rsplit("/", 1)[1]
             tbase = orig.replace("/wikipedia/commons/", "/wikipedia/commons/transcoded/", 1) + "/" + name
             path = os.path.join(work, "wiki_" + hashlib.sha1(title.encode()).hexdigest()[:12] + ".webm")
