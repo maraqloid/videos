@@ -1,0 +1,33 @@
+{
+  "title": "Narniyadakı Aslan əslində türk sözüdür",
+  "series": "Əslində?",
+  "display_map": {"Lüis": "LEWIS"},
+  "palette": [[120, 70, 20], [240, 190, 90]],
+  "scenes": [
+    {
+      "text": "Narniyadakı Aslan əslində türk sözüdür!",
+      "emoji": ["🦁", "📖"],
+      "big": "TÜRK SÖZÜ!",
+      "query": "lion roar"
+    },
+    {
+      "text": "Yazıçı Lüis məktubunda yazıb: bu ad türkcə şir deməkdir. Bəs Narniya?",
+      "emoji": ["✉️", "🦁"],
+      "big": "ŞİR DEMƏKDİR",
+      "query": "lion walking",
+      "model3d": {"type": "text", "text": "ASLAN", "material": "gold"}
+    },
+    {
+      "text": "Narniya isə İtaliyadakı Narni şəhərinin qədim latın adıdır!",
+      "emoji": ["🏰", "🇮🇹"],
+      "big": "NARNİ, İTALİYA",
+      "query": "umbria italy town"
+    },
+    {
+      "text": "Yəni nağıldakı şir bizim dildə danışır. Sən bunu bilirdin? Şərhdə yaz!",
+      "emoji": ["🦁", "💬"],
+      "big": "SƏN BİLİRDİN?",
+      "query": "lion cub playing"
+    }
+  ]
+}

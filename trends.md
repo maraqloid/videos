@@ -11,7 +11,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Narniyadakı "Aslan" adı əslində türkcədir — 9/10 (ideal 18–20 Ara)
+### 1. Narniyadakı "Aslan" adı əslində türkcədir — 9/10 (ideal 18–20 Ara) KULLANILDI 2026-12-18
 - **Trend:** Narnia: The Magician's Nephew fragmanında Meryl Streep'in Aslan'ı seslendirmesi virlo 16 Ara 6. sıra (US/Global). https://virlo.ai/trending/2026-12-16
 - **Seri:** Əslində? · **Kanca:** "Narniyadakı Aslan əslində türk sözüdür!"
 - **Fakt:** C.S. Lewis bir mektubunda adı bulduğunu ve "Türkçede aslan demek" olduğunu yazdı (Collected Letters c. III, s. 160); Narnia adı da İtalya'daki Narni kasabasının Latince adı.
