@@ -1,0 +1,32 @@
+{
+  "title": "Qışın ən uzun gecəsində qarpız kəsilir",
+  "series": "Azərbaycan",
+  "palette": [[110, 20, 40], [40, 120, 60]],
+  "scenes": [
+    {
+      "text": "Qışın ən uzun gecəsində qarpız kəsilir!",
+      "emoji": ["🍉", "❄️"],
+      "big": "QIŞDA QARPIZ!",
+      "query": "watermelon cutting"
+    },
+    {
+      "text": "Bu, Çillə gecəsidir: ilin ən uzun gecəsi. Bəs niyə məhz qarpız?",
+      "emoji": ["🌙", "❄️"],
+      "big": "ÇİLLƏ GECƏSİ",
+      "query": "snow falling night"
+    },
+    {
+      "text": "Qarpızın və narın qırmızı rəngi geri qayıdan Günəşin simvoludur!",
+      "emoji": ["☀️", "🍎"],
+      "big": "GÜNƏŞİN RƏMZİ",
+      "query": "pomegranate cutting"
+    },
+    {
+      "text": "Böyük çillə düz qırx gün sürür. Sizin evdə də qarpız kəsilir? Şərhdə yaz!",
+      "emoji": ["🍉", "💬"],
+      "big": "SİZDƏ DƏ?",
+      "query": "watermelon slices",
+      "model3d": {"type": "text", "text": "40 GÜN", "material": "gold"}
+    }
+  ]
+}

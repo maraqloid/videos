@@ -10,7 +10,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Qışda qarpız kəsmək qədim adətdir: Çillə gecəsi — 9/10 (ideal 19–21 Ara)
+### 1. Qışda qarpız kəsmək qədim adətdir: Çillə gecəsi — 9/10 (ideal 19–21 Ara) — KULLANILDI 2026-12-19
 - **Trend:** 20→21 Ara Çillə gecəsi, 21 Ara gündönümü; dünkü TR "kış mevsimi" 20K+. https://www.fox5dc.com/news/winter-solstice-2026-exact-date-time-shortest-day-year-arrives
 - **Seri:** Azərbaycan · **Kanca:** "Qışın ortasında qarpız kəsmək əslində qədim adətdir!"
 - **Fakt:** İlin en uzun gecesi; "çillə" = 40 gün (böyük çillə 21 Ara–29 Oca); karpuz Güneş/bereket simgesi; Lənkəranda nişanlı qıza xonçada qarpız.
