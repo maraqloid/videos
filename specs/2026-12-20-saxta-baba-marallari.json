@@ -1,0 +1,62 @@
+{
+  "title": "Şaxta babanın maralları əslində dişidir",
+  "series": "Əslində?",
+  "palette": [
+    [
+      120,
+      20,
+      30
+    ],
+    [
+      30,
+      70,
+      110
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "Şaxta babanın maralları, çox güman, dişidir!",
+      "emoji": [
+        "🦌",
+        "🎅"
+      ],
+      "big": "MARALLAR DİŞİ?!",
+      "query": "reindeer running snow",
+      "pixabay_id": 328171
+    },
+    {
+      "text": "Şimal maralında dişilərin də buynuzu olur. Bəs bu niyə vacibdir?",
+      "emoji": [
+        "🦌",
+        "❓"
+      ],
+      "big": "DİŞİDƏ BUYNUZ",
+      "query": "reindeer snow forest",
+      "pixabay_id": 329292
+    },
+    {
+      "text": "Erkəklər buynuzunu dekabrda tökür, dişilər isə yaza qədər saxlayır!",
+      "emoji": [
+        "🦌",
+        "❄️"
+      ],
+      "big": "ERKƏK TÖKÜR",
+      "query": "reindeer herd snow",
+      "model3d": {
+        "type": "text",
+        "text": "DEKABR",
+        "material": "gold"
+      }
+    },
+    {
+      "text": "Yəni qışda buynuzlu maral görsən, çox güman, dişidir. Sən nə düşünürdün: erkək, yoxsa dişi?",
+      "emoji": [
+        "🦌",
+        "💬"
+      ],
+      "big": "ERKƏK, DİŞİ?",
+      "query": "reindeer walking forest",
+      "pixabay_id": 328172
+    }
+  ]
+}

@@ -10,7 +10,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Şaxta babanın marallarının çoxu əslində dişidir — 8/10 (ideal 20–25 Ara)
+### 1. Şaxta babanın marallarının çoxu əslində dişidir — 8/10 (ideal 20–25 Ara) — KULLANILDI 2026-12-20
 - **Trend:** Noel haftası; virlo 18 Ara #9 Haaland'ın Santa buluşması (UK), Noel içerikleri. https://virlo.ai/trending/2026-12-18
 - **Seri:** Əslində? · **Kanca:** "Şaxta babanın maralları əslində dişidir!"
 - **Fakt:** Ren geyiği, dişilerinin de boynuzu olan tek geyik türü; erkekler çiftleşme sonrası (Aralık başı–Ocak) boynuzunu döker, dişiler bahara kadar taşır → Noel'de boynuzlu geyik büyük olasılıkla dişi.
