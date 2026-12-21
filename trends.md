@@ -10,7 +10,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Səhraların çoxunda əslində qum yoxdur — 9/10 (ideal 21–23 Ara)
+### 1. Səhraların çoxunda əslində qum yoxdur — 9/10 (ideal 21–23 Ara) — KULLANILDI 2026-12-21
 - **Trend:** "Dunesday" rekor hafta sonu; Dune: Part Three gişede, Doomsday memi TikTok #1. https://www.thewrap.com/culture-lifestyle/culture/avengers-doomsday-975-million-global-opening/
 - **Seri:** Əslində? · **Kanca:** "Səhraların çoxunda əslində qum yoxdur!"
 - **Fakt:** USGS: "Sand covers only about 20 percent of the Earth's deserts." Gerisi kaya, çakıl, tuz düzlüğü.

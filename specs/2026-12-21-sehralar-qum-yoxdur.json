@@ -1,0 +1,62 @@
+{
+  "title": "Səhraların çoxunda əslində qum yoxdur",
+  "series": "Əslində?",
+  "palette": [
+    [
+      150,
+      90,
+      30
+    ],
+    [
+      60,
+      40,
+      25
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "Səhraların çoxunda əslində qum yoxdur!",
+      "emoji": [
+        "🏜️",
+        "❓"
+      ],
+      "big": "QUM YOXDUR?!",
+      "query": "desert sand dune wind",
+      "pixabay_id": 38270
+    },
+    {
+      "text": "Qum səhraların cəmi beşdə birini örtür. Bəs qalanı nədir?",
+      "emoji": [
+        "🏜️",
+        "🤔"
+      ],
+      "big": "CƏMİ BEŞDƏ BİR",
+      "query": "desert dunes aerial",
+      "model3d": {
+        "type": "text",
+        "text": "20%",
+        "material": "gold"
+      }
+    },
+    {
+      "text": "Qalanı daş, çınqıl və duz düzənlikləridir. Hətta Saharanın çoxu da daşlıdır!",
+      "emoji": [
+        "🪨",
+        "🧂"
+      ],
+      "big": "DAŞ VƏ DUZ",
+      "query": "desert rocky gravel",
+      "pixabay_id": 70577
+    },
+    {
+      "text": "Sən necə düşünürdün: səhra qumdur, yoxsa daş?",
+      "emoji": [
+        "🪨",
+        "💬"
+      ],
+      "big": "QUM, YOXSA DAŞ?",
+      "query": "salt flat desert aerial",
+      "pixabay_id": 128689
+    }
+  ]
+}
