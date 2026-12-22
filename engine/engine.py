@@ -746,6 +746,39 @@ def shade_overlay():
         _shade = Image.fromarray(np.dstack([z, z, z, a]), "RGBA")
     return _shade
 
+_shade_native = None
+def shade_native():
+    """Native style: footage stays bright; only a soft bottom gradient behind captions."""
+    global _shade_native
+    if _shade_native is None:
+        y = np.linspace(0, 1, H)[:, None]
+        bot = np.clip((y - 0.50) / 0.35, 0, 1) * np.clip((0.85 - y) / 0.10, 0.4, 1) * 70
+        a = np.repeat(bot.astype(np.uint8), W, axis=1)
+        z = np.zeros((H, W), np.uint8)
+        _shade_native = Image.fromarray(np.dstack([z, z, z, a]), "RGBA")
+    return _shade_native
+
+def draw_hook_box(bg, text, emoji=None, y_top=290):
+    """Instagram 'Classic + background' look: white rounded box per line, black bold text. Visible from frame 0."""
+    d = ImageDraw.Draw(bg)
+    fsz = 64
+    f = font(F_SEMI, fsz)
+    lines = wrap(text, f, W - 220, d)
+    LH = fsz + 30
+    for li, ln in enumerate(lines):
+        tw = d.textlength(ln, font=f)
+        extra = 0
+        if emoji and li == len(lines) - 1:
+            extra = fsz + 14
+        x0 = W / 2 - (tw + extra) / 2
+        y = y_top + li * LH
+        d.rounded_rectangle([x0 - 26, y - LH / 2 + 4, x0 + tw + extra + 26, y + LH / 2 - 4], radius=18, fill=(255, 255, 255, 255))
+        d.text((x0, y), ln, font=f, fill=(0, 0, 0, 255), anchor="lm")
+        if extra:
+            em = emoji_img(emoji, fsz)
+            bg.alpha_composite(em, (int(x0 + tw + 14), int(y - em.height / 2)))
+    return ImageDraw.Draw(bg)
+
 def render_scene(sc, idx, total_scenes, t0_global, dur_total, out_path, pal, part):
     dur = sc["dur"]
     c1, c2 = sc.get("palette", pal)
@@ -766,7 +799,8 @@ def render_scene(sc, idx, total_scenes, t0_global, dur_total, out_path, pal, par
     if emojis and sc.get("emoji3d"):  # opt-in stylised 3D emojis (toy look, not used by default)
         emoji3d = [three_d.Model3D({"type": "emoji", "size": 600}, emoji_img(emojis[0], 1024))]
         emoji3d += [three_d.Model3D({"type": "emoji", "size": 210, "sway": 45}, emoji_img(c, 1024)) for c in emojis[1:]]
-    big = sc.get("big", "")
+    native = sc.get("_style") == "native"
+    big = "" if native and not sc.get("big_native") else sc.get("big", "")
     for i in range(n):
         t = i / FPS
         tg = t0_global + t
@@ -777,7 +811,7 @@ def render_scene(sc, idx, total_scenes, t0_global, dur_total, out_path, pal, par
                 cw, chh = W / z, H / z
                 frame = frame.resize((W, H), Image.BICUBIC, box=((W - cw) / 2, (H - chh) / 2, (W + cw) / 2, (H + chh) / 2))
             bg = frame.convert("RGBA")
-            bg.alpha_composite(shade_overlay())
+            bg.alpha_composite(shade_native() if native else shade_overlay())
         elif m3d and use_3d(sc):  # cinematic backdrop for 3D scenes without footage: slow drift
             big_bg = three_d.background(sc.get("bg3d", m3d.background), W, H)
             k_ = clamp(t / max(dur, 0.1))
@@ -876,25 +910,36 @@ def render_scene(sc, idx, total_scenes, t0_global, dur_total, out_path, pal, par
         if cur is None and sc["chunks"] and t >= sc["chunks"][-1]["s"]: cur = sc["chunks"][-1]
         if cur:
             # compact captions: smaller type, narrower column, slim pill (keeps the footage visible)
-            CAP, LH = 62, 74
+            CAP, LH = (86, 100) if native else (62, 74)
             fc = font(F_BOLD, CAP)
             ctext = cur["text"]
             for k_, v_ in dmap.items():
                 ctext = ctext.replace(k_, v_)
-            lines = wrap(az_upper(ctext), fc, W - 260, d)
+            lines = wrap(az_upper(ctext), fc, W - (160 if native else 260), d)
             pop = ease_out_back(clamp((t - cur["s"]) / 0.18))
-            y0 = sc.get("cap_y", 1350) - (len(lines) - 1) * LH // 2
+            y0 = sc.get("cap_y", 1180 if native else 1350) - (len(lines) - 1) * LH // 2
             # backing pill
             maxw = max(d.textlength(l, font=fc) for l in lines)
             pad, vpad = 26, 50
-            d.rounded_rectangle([W / 2 - maxw / 2 - pad, y0 - vpad, W / 2 + maxw / 2 + pad, y0 + (len(lines) - 1) * LH + vpad], radius=26,
-                                fill=(10, 8, 30, 140))
+            if not native:
+                d.rounded_rectangle([W / 2 - maxw / 2 - pad, y0 - vpad, W / 2 + maxw / 2 + pad, y0 + (len(lines) - 1) * LH + vpad], radius=26,
+                                    fill=(10, 8, 30, 140))
             for li, ln in enumerate(lines):
-                draw_text_outlined(d, (W // 2, y0 + li * LH + (1 - pop) * 20), ln, fc, (255, 255, 255, 255), stroke=6)
+                if native:  # creator-style captions: big white, thick black outline, no pill
+                    draw_text_outlined(d, (W // 2, y0 + li * LH + (1 - pop) * 14), ln, fc, (255, 255, 255, 255), stroke=11)
+                else:
+                    draw_text_outlined(d, (W // 2, y0 + li * LH + (1 - pop) * 20), ln, fc, (255, 255, 255, 255), stroke=6)
+        if native:  # no template branding: persistent hook box + small watermark, like big fact pages
+            if sc.get("_hook"):
+                d = draw_hook_box(bg, sc["_hook"], sc.get("_hook_emoji"))
+            fw = font(F_SEMI, 34)
+            d.text((W // 2, 1400), "@maraqloid", font=fw, fill=(255, 255, 255, 150), anchor="mm")
+            series = None
         # brand (no progress bar: showing remaining length invites swipes)
         fbr = font(F_SEMI, 44)
-        d.text((W // 2, 130), "MARAQLOID", font=fbr, fill=(255, 255, 255, 220), anchor="mm")
-        series = sc.get("_series")
+        if not native:
+            d.text((W // 2, 130), "MARAQLOID", font=fbr, fill=(255, 255, 255, 220), anchor="mm")
+        series = None if native else sc.get("_series")
         if series:  # recurring series badge, e.g. "ƏSLİNDƏ?" -> builds a recognisable format
             fs = font(F_BOLD, 38)
             stxt = az_upper(series)
@@ -937,6 +982,9 @@ def build(spec_path, out, preview=False):
         sc["_first"] = si == 0
         sc["_display_map"] = spec.get("display_map", {})
         sc["_series"] = spec.get("series")
+        sc["_style"] = spec.get("style")
+        sc["_hook"] = spec.get("hook")
+        sc["_hook_emoji"] = spec.get("hook_emoji")
         lead = 0.0 if si == 0 else 0.1
         if preview:
             ws = chunks_of(sc["text"]); step = 3.6 / max(1, len(ws))
@@ -1021,7 +1069,7 @@ def build(spec_path, out, preview=False):
     fx = sfx(starts, total)[: len(mix)]
     if len(fx) < len(mix):
         fx = np.pad(fx, (0, len(mix) - len(fx)))
-    mix = np.clip(mix + mus * 0.35 + fx * float(os.environ.get("MQ_SFX", "0.5")), -1, 1)
+    mix = np.clip(mix + mus * (0.2 if spec.get("style") == "native" else 0.35) + fx * float(os.environ.get("MQ_SFX", "0.5")), -1, 1)
     wavp = os.path.join(work, "mix.wav")
     with wave.open(wavp, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((mix * 32767).astype(np.int16).tobytes())

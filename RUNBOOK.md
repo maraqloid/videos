@@ -17,6 +17,17 @@ Bu depo @maraqloid (YouTube Shorts + Instagram Reels) için günlük videoları 
              "palette": [[r,g,b],[r,g,b]]}]}
 ```
 
+## Görünüm: "native" tarz (VARSAYILAN, 22 Ara 2026'dan itibaren)
+Kullanıcı kararı: videolar izlenmiyor → büyük fakt sayfalarının (Factsdailyy ~14M takipçi, Reels ort. ~2,2M; Zack D. Films 26M'ye varan Reels; Explain, Upworthy) tarzına geçildi. Bu sayfaların ortak noktaları: şablon/logo görünümü yok, tam parlak ve çarpıcı tek görüntü, ilk karede okunan TEK cümlelik beyaz kutulu iddia metni, büyük "creator" altyazı, konuşma 0. saniyede, "göster, anlatma" (izleyici iddiayı görüntüde görür).
+- Spec'in en üstüne `"style": "native"`, `"hook"` ve `"hook_emoji"` yaz. Bu artık HER videoda zorunlu (eski şablon görünümü yalnızca `style` yazılmazsa çıkar).
+- `"hook"`: Instagram'ın beyaz kutulu yazısı gibi videonun başından sonuna üstte sabit duran tek cümle (≤ ~50 karakter, cümle düzeni, BÜYÜK HARF DEĞİL). Sessiz izleyen bile bu cümleyle durmalı: somut iddia/sayı + merak ("Filmdə Hedviqi əslində erkək bayquşlar oynayıb", "Səhraların yalnız 20%-i qumdur"). `hook_emoji` tek bir yüz/konu emojisi (😳 🦉 🤯).
+- Native tarzda MARAQLOID başlığı, seri rozeti, sarı `big` başlık ve 3D metin ÇIKMAZ; `big`/`model3d` yazma (gerekirse `big_native: true`). Seri yine spec'e ve açıklamadaki hashtag'e yazılır.
+- 5–6 kısa sahne (sahne başına 1 cümle, ~5–9 kelime, ~2–3 sn) → her 2–3 sn'de görüntü değişir; toplam 14–18 sn.
+- Görüntüleri Pixabay API ile önizleyip `pixabay_id` ile elle seç (thumbnail ızgarası çıkar, bak). İlk sahne: en komik/çarpıcı yakın çekim (göz, hareket, yüz). Yapay zekâ görünümlü (fazla kusursuz, dikey poster gibi) klipleri alma.
+- Anlatım "sen" diliyle ve hikâye gibi: iddia → "Problem budur:/Səbəb:" → kanıt → sonuç → evet/hayır sorusu ("Hə, yoxsa yox?"). Cevabı tek kelime olan soru = yorum eşiği düşük.
+- Sessiz önizleme ile düzeni kontrol et (`engine.py preview`), sonra sesli render.
+- Instagram'da trend müzik eklemek için Buffer `search_instagram_audio` + `metadata.instagram.audio` (audioVolume ~15, videoVolume 100) kullanılabilir; ŞU AN kanal Facebook Login ile bağlı olmadığı için hata veriyor. Hata verirse müziksiz gönder.
+
 ## Gerçek görüntüler (Pixabay / NASA / Wikimedia Commons)
 Her sahneye `"query"` alanı ekle: o sahnede anlatılanı birebir gösteren, İngilizce, somut ve görsel bir arama ifadesi (2–4 kelime).
 - Sorgunun **ilk kelimesi ana konu** olmalı (motor, etiketlerinde bu kelime geçmeyen görüntüleri eler). Yeşil perde, animasyon ve yapay zekâ ile üretilmiş klipler otomatik elenir.
@@ -43,7 +54,7 @@ Bir sahneye 3D nesne koymak için `"model3d"` ekle. Görüntü (video) varsa nes
 - İsteğe bağlı: `"size"` (px, varsayılan 700), `"x"`, `"y"` (merkez, varsayılan 540 / 830), `"spin"`, `"sway"`, `"tilt"`, `"scrim"` (görüntü üstünde karartma 0–255, varsayılan 150). Sahneye `"bg3d": "space"|"studio"` ile zemin seçilebilir.
 - `emoji` tipi (şişkin 3D emoji) oyuncak gibi görünür, KULLANMA.
 
-Kurallar: Her videoda 1–2 sahneye `model3d` koy, tercihen ana sayının ya da ana nesnenin geçtiği sahne. 3D sahnede `big` kısa tut (sayı zaten 3D'de görünüyorsa `big` farklı bir şey söylesin). Yüzlerin ya da önemli bir görüntünün üstüne gelmesin. Gezegen kullanınca render çıktısındaki `credits` satırını (Solar System Scope, CC BY 4.0) açıklamaya ekle; Dünya dokusu NASA'dır, kredi gerekmez.
+Kurallar (yalnızca eski tarz; native tarzda 3D kullanma): Her videoda 1–2 sahneye `model3d` koy, tercihen ana sayının ya da ana nesnenin geçtiği sahne. 3D sahnede `big` kısa tut (sayı zaten 3D'de görünüyorsa `big` farklı bir şey söylesin). Yüzlerin ya da önemli bir görüntünün üstüne gelmesin. Gezegen kullanınca render çıktısındaki `credits` satırını (Solar System Scope, CC BY 4.0) açıklamaya ekle; Dünya dokusu NASA'dır, kredi gerekmez.
 Sessiz önizleme (TTS kotası harcamaz): `python3 engine/engine.py preview specs/<dosya>.json /tmp/render/<dosya>-onizleme.mp4`
 3D'yi kapatmak için `MQ_3D=0`.
 
@@ -60,8 +71,8 @@ Bir sahneye kullanıcının yüklediği bir görseli koymak için `"image": "/ye
 ## Erişim ve etkileşim kuralları (her videoda uygula)
 Shorts/Reels algoritması önce "izlendi mi, geçildi mi"ye, sonra izlenme oranına bakar. Her şey buna göre:
 
-1. **İlk saniye kanca:** İlk sahnenin `query`'si videonun EN HAREKETLİ, en çarpıcı çekimi olsun (motor ilk 0,5 sn'de hızlı yakınlaşma ve vuruş sesi ekler, ses 0. saniyede başlar). 1. sahnenin cümlesi doğrudan en şaşırtıcı bilgiyle başlar (en fazla ~8 kelime). "Bilirdinizmi?", "Salam", "Bu gün" gibi dolgu girişler YASAK. 1. sahnenin `big` metni kancayı 2–3 kelimeyle özetler (ilk karede ekranda olur, sessiz izleyen de anlar).
-2. **Kısa ve tek fikir:** 4 sahne (en fazla 5), toplam 15–20 sn (ses 1.25x). İzleyicilerimiz ortalama 5–8 sn'de çıkıyor; kısa video daha yüksek izlenme oranı = daha çok dağıtım. Sahne metinleri kısa (sahne başına ~8–14 kelime). Tek bir konu; her sahne bir öncekinden daha şaşırtıcı ya da somut olsun. Gereksiz tekrar cümlesi yok.
+1. **İlk saniye kanca:** İlk sahnenin `query`'si videonun EN HAREKETLİ, en çarpıcı çekimi olsun (motor ilk 0,5 sn'de hızlı yakınlaşma ve vuruş sesi ekler, ses 0. saniyede başlar). 1. sahnenin cümlesi doğrudan en şaşırtıcı bilgiyle başlar (en fazla ~8 kelime). "Bilirdinizmi?", "Salam", "Bu gün" gibi dolgu girişler YASAK. Native tarzda ilk karedeki `hook` kutusu kancayı yazıyla verir (sessiz izleyen de anlar).
+2. **Kısa ve tek fikir:** native tarzda 5–6 kısa sahne (bkz. yukarı), toplam 14–18 sn (ses 1.25x). İzleyicilerimiz ortalama 5–8 sn'de çıkıyor; kısa video daha yüksek izlenme oranı = daha çok dağıtım. Sahne metinleri kısa (sahne başına ~8–14 kelime). Tek bir konu; her sahne bir öncekinden daha şaşırtıcı ya da somut olsun. Gereksiz tekrar cümlesi yok.
 3. **Merak boşluğu:** Mümkünse 1. ya da 2. sahnede açık bir soru bırak, cevabı sonda ver ("Ama asıl ilginci başka..." gibi). Vaat ettiğini mutlaka ver, yanıltıcı kanca yok.
 4. **Seri:** Her videonun spec'ine bir `"series"` yaz; üstte sarı rozet olarak görünür ve kanalı tanınır kılar. Sabit seriler: `"Əslində?"` (inkâr + gerçek kancası: "X əslində Y deyil!"), `"Gündəm"` (trends.md'den gelen güncel konu), `"Azərbaycan"` (yerel konu), `"Bunu bilirdin?"` (diğer şaşırtıcı faktlar). Seri adını YouTube başlığının sonuna değil, açıklamaya hashtag olarak ekle: #ƏslindəSeriyası, #Gündəm, #AzərbaycanFaktları, #BunuBilirdin.
 5. **Ayrı "abunə ol" sahnesi YOK:** İnsanlar orada geçiyor. Son sahne = son şaşırtıcı bilgi + yorumu tetikleyen kısa soru, ör. "Sən bunu bilirdin? Şərhdə yaz!" / "Sənin fikrin nədir: ... yoxsa ...?". `big`: kısa soru (ör. "SƏN BİLİRDİN?"), emoji: 💬/🤔 benzeri.

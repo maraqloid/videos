@@ -1,0 +1,46 @@
+{
+  "title": "Hedviqi əslində erkək bayquşlar oynayıb",
+  "series": "Əslində?",
+  "style": "native",
+  "hook": "Filmdə Hedviqi əslində erkək bayquşlar oynayıb",
+  "hook_emoji": "🦉",
+  "palette": [[40, 60, 90], [20, 25, 40]],
+  "scenes": [
+    {
+      "text": "Harri Potterdəki Hedviqi əslində erkək bayquşlar oynayıb!",
+      "emoji": ["🦉"],
+      "query": "snowy owl",
+      "pixabay_id": 107839
+    },
+    {
+      "text": "Kitabda isə Hedviq dişidir.",
+      "emoji": ["🦉"],
+      "query": "snowy owl",
+      "pixabay_id": 146699
+    },
+    {
+      "text": "Problem budur: dişi qar bayquşları qara xallı olur.",
+      "emoji": ["🦉"],
+      "query": "snowy owl",
+      "pixabay_id": 102626
+    },
+    {
+      "text": "Erkəklər isə qocaldıqca qar kimi ağappaq olur.",
+      "emoji": ["🦉"],
+      "query": "snowy owl",
+      "pixabay_id": 310711
+    },
+    {
+      "text": "Ona görə filmə ağ erkəkləri seçiblər.",
+      "emoji": ["🦉"],
+      "query": "snowy owl",
+      "pixabay_id": 311047
+    },
+    {
+      "text": "Sən Hedviqi dişi bilirdin? Hə, yoxsa yox?",
+      "emoji": ["🦉", "💬"],
+      "query": "snowy owl",
+      "pixabay_id": 107841
+    }
+  ]
+}

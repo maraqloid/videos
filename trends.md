@@ -17,7 +17,7 @@
 - **Doğrulama:** https://pubs.usgs.gov/gip/deserts/features
 - **Not:** Antarktida (26 Kas) tekrarı yapma; film adı/görseli/logo yok. **Görsel:** Çok iyi. `rocky desert`, `salt flat`, `sand dunes wind`, `desert drone`.
 
-### 2. Harri Potterin bayquşu əslində erkəkdir — 8/10 (ideal 22–25 Ara)
+### 2. Harri Potterin bayquşu əslində erkəkdir — 8/10 (ideal 22–25 Ara) — KULLANILDI 2026-12-22
 - **Trend:** HBO dizisi 25 Ara'da 2 bölümle başlıyor. https://www.wdbo.com/news/trending/harry-potter-hbo-show-launch-with-two-episodes-christmas/I67JTCZDX5DTRDVR6GQQQNGPGA/
 - **Seri:** Əslində? · **Kanca:** "Harri Potterin bayquşu əslində erkəkdir!"
 - **Fakt:** Kitapta dişi olan Hedwig'i filmlerde erkek kar baykuşları oynadı (erkekler daha beyaz, dişiler benekli).
