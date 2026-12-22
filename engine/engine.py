@@ -5,7 +5,7 @@ spec = {"title": "...", "palette": [[r,g,b],[r,g,b]],
         "scenes": [{"text": "Sentence spoken + captioned", "emoji": ["🐙","❤️"], "big": "3 ÜRƏK",
                     "palette": optional override}], "outro": "Abunə ol!"}
 """
-import json, sys, os, math, random, subprocess, wave, re, hashlib
+import time, json, sys, os, math, random, subprocess, wave, re, hashlib
 import numpy as np
 import cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -958,6 +958,27 @@ def render_scene(sc, idx, total_scenes, t0_global, dur_total, out_path, pal, par
         raise RuntimeError("ffmpeg failed")
     os.replace(tmp, out_path)
 
+def blender_clip(cfg, dur, work):
+    """Render a Blender shot to frames (540x960, 24 fps, Cycles CPU), upscale to 1080x1920 @30 fps. Cached per shot+length."""
+    tpl, shot = cfg.get("template", "chip"), cfg.get("shot", "flyin")
+    frames = int(math.ceil(dur * 24)) + 2
+    d = os.path.join(work, f"b3d_{tpl}_{shot}_{frames}")
+    mp4 = d + ".mp4"
+    if os.path.exists(mp4):
+        return ("video", mp4, 0.0)
+    os.makedirs(d, exist_ok=True)
+    script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "b3d", f"{tpl}.py")
+    t0 = time.time()
+    r = subprocess.run([sys.executable, script, shot, str(frames), d], capture_output=True, text=True)
+    if r.returncode != 0 or not os.path.exists(os.path.join(d, f"f_{frames:04d}.png")):
+        print("blender error:", (r.stderr or r.stdout)[-800:], file=sys.stderr)
+        return None
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-framerate", "24", "-i", os.path.join(d, "f_%04d.png"),
+                    "-vf", f"scale={W}:{H}:flags=lanczos,fps={FPS}", "-c:v", "libx264", "-crf", "16", "-preset", "veryfast",
+                    "-pix_fmt", "yuv420p", mp4], check=True)
+    print(f"b3d {tpl}/{shot}: {frames} frames in {time.time() - t0:.0f}s", file=sys.stderr)
+    return ("video", mp4, 0.0)
+
 def build(spec_path, out, preview=False):
     """preview=True: no voice (no TTS quota), ~3.6 s per scene, music + sfx only - for checking visuals."""
     spec = json.load(open(spec_path))
@@ -1039,6 +1060,12 @@ def build(spec_path, out, preview=False):
     used, real = {}, 0
     for sc in scenes:
         q = sc.get("query")
+        if sc.get("b3d"):  # full 3D shot rendered in Blender (engine/b3d/<template>.py)
+            sc["_media"] = blender_clip(sc["b3d"], sc["dur"], work)
+            if sc["_media"]:
+                real += 1
+                continue
+            print(f"WARNING: blender shot {sc['b3d']} failed; falling back to query", file=sys.stderr)
         if sc.get("image"):  # a still supplied by the user (local path)
             sc["_media"] = ("photo", sc["image"], 0.0)
             real += 1

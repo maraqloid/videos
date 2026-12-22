@@ -1,0 +1,41 @@
+{
+  "title": "Bu çipdə 19 milyard tranzistor var",
+  "series": "Bunu bilirdin?",
+  "style": "native",
+  "hook": "Bu kiçik çipdə 19 milyard tranzistor var",
+  "hook_emoji": "🤯",
+  "display_map": {"Ayfon": "iPhone"},
+  "palette": [[10, 30, 40], [5, 10, 20]],
+  "scenes": [
+    {
+      "text": "Bu kiçik çipdə on doqquz milyard tranzistor var!",
+      "emoji": ["💻"],
+      "query": "computer chip circuit board",
+      "b3d": {"template": "chip", "shot": "flyin"}
+    },
+    {
+      "text": "Bu, Ayfon on beş Pro telefonunun beynidir.",
+      "emoji": ["📱"],
+      "query": "computer chip circuit board",
+      "b3d": {"template": "chip", "shot": "reveal"}
+    },
+    {
+      "text": "Bu say Yer üzündəki insanlardan iki dəfədən çoxdur.",
+      "emoji": ["🌍"],
+      "query": "computer chip macro",
+      "b3d": {"template": "chip", "shot": "die"}
+    },
+    {
+      "text": "Onlar saniyədə milyardlarla dəfə açılıb-bağlanır.",
+      "emoji": ["⚡"],
+      "query": "circuit board electricity",
+      "b3d": {"template": "chip", "shot": "pulses"}
+    },
+    {
+      "text": "Hamısı isə dırnaq boyda bir lövhəyə sığır.",
+      "emoji": ["💅"],
+      "query": "computer chip circuit board",
+      "b3d": {"template": "chip", "shot": "pullback"}
+    }
+  ]
+}

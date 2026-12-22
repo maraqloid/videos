@@ -28,6 +28,17 @@ Kullanıcı kararı: videolar izlenmiyor → büyük fakt sayfalarının (Factsd
 - Sessiz önizleme ile düzeni kontrol et (`engine.py preview`), sonra sesli render.
 - Instagram'da trend müzik eklemek için Buffer `search_instagram_audio` + `metadata.instagram.audio` (audioVolume ~15, videoVolume 100) kullanılabilir; ŞU AN kanal Facebook Login ile bağlı olmadığı için hata veriyor. Hata verirse müziksiz gönder.
 
+## Tam 3D sahneler (Blender, teknoloji / mühendislik / uzay konuları)
+Kullanıcı kararı (22 Ara 2026): teknoloji ve benzeri konularda gerçekçi, tam 3D animasyon. Ücretsiz yol: Blender (bpy) + Cycles, CPU'da.
+- Kurulum (her oturumda bir kez, ~430 MB): `pip install --break-system-packages -q bpy` (Python 3.13 → bpy 5.3). Kontrol: `python3 -c "import bpy"`.
+- Sahneye `"b3d": {"template": "<şablon>", "shot": "<çekim>"}` yaz. Motor o sahneyi Blender'da 540x960/24 fps render edip 1080x1920'ye büyütür ve görüntü olarak kullanır (önbellek: `<çıktı>_work/b3d_*`). `query` yedek olarak kalsın.
+- Mevcut şablonlar (`engine/b3d/`):
+  - `chip` — devre kartı + işlemci. Çekimler: `flyin` (karta yaklaşma), `reveal` (ısı kapağı kalkar, çekirdek görünür), `die` (çekirdeğin logic bloklarına yakın çekim, parlayan aralıklar), `pulses` (yollarda akan elektrik sinyalleri), `pullback` (yukarı uzaklaşma).
+- Süre: kare başına ~5–6 sn (2 çekirdek). 14 sn'lik tam 3D video ≈ 30–35 dk. Render'ı arka planda (nohup) başlat, 10 dk'lık aralarla kontrol et. Önce sessiz `preview` yerine tek kare test: `python3 engine/b3d/chip.py <çekim> 1 /tmp/x`.
+- Işık haritaları `engine/b3d/hdr/` (Poly Haven, CC0; kredi gerekmez).
+- Model indirme siteleri bu ortamdan kapalı: şablonlar tamamen koddan (prosedürel) kurulur. Geometrik konular (çip, dişli, motor, gezegen, molekül, bina) iyi çıkar; insan/hayvan/karakter çıkmaz → o konularda gerçek video kullan.
+- Uygun teknoloji konusu varsa şablonu olan bir konu seç; yeni şablon gerekiyorsa `engine/b3d/chip.py` yapısını örnek alarak yeni bir şablon yaz (aynı argümanlar: `<çekim> <kare> <klasör>`), tek kare testlerle bak, sonra kullan.
+
 ## Gerçek görüntüler (Pixabay / NASA / Wikimedia Commons)
 Her sahneye `"query"` alanı ekle: o sahnede anlatılanı birebir gösteren, İngilizce, somut ve görsel bir arama ifadesi (2–4 kelime).
 - Sorgunun **ilk kelimesi ana konu** olmalı (motor, etiketlerinde bu kelime geçmeyen görüntüleri eler). Yeşil perde, animasyon ve yapay zekâ ile üretilmiş klipler otomatik elenir.
