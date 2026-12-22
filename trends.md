@@ -1,63 +1,58 @@
-# Trend adayları — 21 Aralık 2026 (Bazar ertəsi, Bakü)
+# Trend adayları — 22 Aralık 2026 (Çərşənbə axşamı, Bakü)
 
 ## Kaynaklar
-- ✅ Gişe (20 Ara): "Dunesday" tarihin en büyük hafta sonu — Avengers: Doomsday ~$365M ABD / ~$975M dünya, Dune: Part Three ~$75–78M (thewrap, hollywoodreporter, cnbc başlıkları)
-- ✅ virlo.ai/trends (21 Ara): 1 Doomsday röportaj memi (608 içerik üretici), Glow-up montaj, Unicorn diş macunu efekti, My Moon My Man, Lalala Pipipi → bilgi açısı yok
-- ✅ tag24 "Günün viral videosu" 18–20 Ara: karda yürüyen kedi/köpek, ağaç tepesinde kedi (evcil hayvan + kar)
-- ✅ Gökyüzü (popsci): 21 Ara gündönümü, 21–22 Ara Ursidler, 23 Ara yılın en yakın süper ayı (Soğuk Ay)
-- ✅ HBO Harry Potter dizisi 25 Ara'da 2 bölümle başlıyor (wdbo)
-- ❌ trends24 AZ/TR, getdaytrends, Google Trends RSS AZ/TR/US: WebFetch izin isteği yanıtsız (atlandı) · AZ/TR sosyal medya aramaları: güncel gündem çıkmadı · virlo günlük sayfası 19 Ara'da kalmış
+- ✅ Google Trends RSS AZ: Lamine Yamal (Dubai ödülü/sakatlık), Athletic–Betis, "Eşref Tek 2. bölüm" (Prime Video dizisi, TR), Chelsea–Aston Villa, Trabzonspor–Kocaelispor, "kinoteatr" (Avengers: Doomsday dünya gişesinde 2. sıra), İlham Əliyev → bilgi açısı çıkan yok
+- ✅ ScienceDaily top science (19–21 Ara): Grönland buzu altında 416 bin yıllık uyarı, DNA'sının %61'ini silen solucan, 2026 ozon deliği, arılar için eksik besin
+- ✅ virlo.ai aylık TikTok listesi (21 Ara güncel): My moon my man, Piggyback flip, Boom Clap confetti pop → bilgi açısı yok
+- ✅ Gündem/yıldönümü: 22 Ara 1882 ilk elektrikli Noel ağacı, 23 Ara süper ay, 24 Ara Earthrise, 25 Ara Newton doğumu + HBO Harry Potter
+- ❌ trends24 AZ/TR, getdaytrends, Google Trends TR/US: WebFetch izin isteği yanıtsız (atlandı) · X/Twitter gündem TR ve AZ sosyal medya aramaları: güncel liste çıkmadı (yalnız haber arşiv sayfaları)
 
 ## Adaylar (puana göre)
 
-### 1. Səhraların çoxunda əslində qum yoxdur — 9/10 (ideal 21–23 Ara) — KULLANILDI 2026-12-21
-- **Trend:** "Dunesday" rekor hafta sonu; Dune: Part Three gişede, Doomsday memi TikTok #1. https://www.thewrap.com/culture-lifestyle/culture/avengers-doomsday-975-million-global-opening/
-- **Seri:** Əslində? · **Kanca:** "Səhraların çoxunda əslində qum yoxdur!"
-- **Fakt:** USGS: "Sand covers only about 20 percent of the Earth's deserts." Gerisi kaya, çakıl, tuz düzlüğü.
-- **Doğrulama:** https://pubs.usgs.gov/gip/deserts/features
-- **Not:** Antarktida (26 Kas) tekrarı yapma; film adı/görseli/logo yok. **Görsel:** Çok iyi. `rocky desert`, `salt flat`, `sand dunes wind`, `desert drone`.
+### 1. Qrenlandiyanın adı əslində reklam hiyləsidir — 8/10 (ideal 22–24 Ara)
+- **Trend:** ScienceDaily 20 Ara: Soğuk Savaş'tan kalma Camp Century buz karotu, Grönland'ın ~416 bin yıl önce buzsuz olduğunu gösteriyor (Climate of the Past, Eyl 2026). https://www.buffalo.edu/ubnow/stories/2026/10/Greenland-Camp-Century.html
+- **Seri:** Əslində? · **Kanca:** "Qrenlandiya əslində yaşıl deyil!"
+- **Fakt:** Adını Kızıl Erik koydu; sagaya göre "adı güzel olursa insanlar oraya gitmeyi daha çok ister" diye — yerleşimci çekmek için. Ama bilim: ~416 bin yıl önce bir bölgesi gerçekten buzsuzdu (yaz ~4,7 °C daha sıcak).
+- **Doğrulama:** https://www.snopes.com/fact-check/greenland-called-green-land/ · https://eos.org/articles/greenland-was-much-greener-416000-years-ago
+- **Not:** Siyasi Grönland haberlerine HİÇ değinme. İzlanda "buz ülkesi" ama yeşil karşılaştırması kullanılabilir (kaynak bulunmadı, ekleme). **Görsel:** Çok iyi. `greenland iceberg`, `greenland drone`, `ice sheet aerial`, `glacier melting`.
 
-### 2. Harri Potterin bayquşu əslində erkəkdir — 8/10 (ideal 22–25 Ara) — KULLANILDI 2026-12-22
-- **Trend:** HBO dizisi 25 Ara'da 2 bölümle başlıyor. https://www.wdbo.com/news/trending/harry-potter-hbo-show-launch-with-two-episodes-christmas/I67JTCZDX5DTRDVR6GQQQNGPGA/
-- **Seri:** Əslində? · **Kanca:** "Harri Potterin bayquşu əslində erkəkdir!"
-- **Fakt:** Kitapta dişi olan Hedwig'i filmlerde erkek kar baykuşları oynadı (erkekler daha beyaz, dişiler benekli).
-- **Doğrulama:** https://www.birdsandblooms.com/birding/birding-basics/bird-movies/ · https://allaboutbirds.org/guide/snoowl1
-- **Not:** Hayvan + "əslində" IG'de güçlü taban. Film görüntüsü/logo yok. **Görsel:** Çok iyi. `snowy owl`, `snowy owl flying`, `owl in snow`.
+### 2. İlk elektrikli yolka işıqlarını Edison yox, ortağı yandırıb — 7/10 (YALNIZ 22–25 Ara)
+- **Trend:** 22 Ara 1882 yıldönümü + Noel/Yeni il süsleri (AZ'da yolka). https://www.history.com/articles/electric-christmas-tree-lights
+- **Seri:** Bunu bilirdin? · **Kanca:** "İlk yolka işıqları əslində Edisonun deyil!"
+- **Fakt:** Edison şirketinin yöneticisi Edward H. Johnson, New York'taki evinde ağaca elle bağlanmış 80 kırmızı-beyaz-mavi ampul taktı; ağaç dakikada 6 kez dönüyordu. Öncesinde mum kullanılıyor, yangınlar sık çıkıyordu.
+- **Doğrulama:** https://guinnessworldrecords.com/world-records/720033-first-electric-christmas-tree-lights · https://www.smithsonianmag.com/history/untangling-history-Christmas-lights-180961140/
+- **Görsel:** Çok iyi. `christmas tree lights`, `christmas lights bokeh`, `candles christmas tree`, `light bulb`.
 
-### 3. Basketbol əslində şaftalı səbəti ilə oynanırdı — 7/10 (YALNIZ bugün, 21 Ara)
-- **Trend:** 21 Ara Dünya Basketbol Günü; ilk maç 21 Ara 1891. https://www.history.com/this-day-in-history/december-21/basketball-invention-james-naismith
-- **Seri:** Əslində? · **Kanca:** "Basketbol əslində şaftalı səbəti ilə oynanırdı!"
-- **Fakt:** Naismith ~3 m'ye iki şeftali sepeti çaktı; sepetin dibi kapalıydı, top her sayıdan sonra elle alındı.
-- **Doğrulama:** https://www.smithsonianmag.com/smart-news/how-a-college-gym-teacher-in-massachusetts-invented-a-new-sport-to-keep-his-students-entertained-and-fit-during-the-frigid-winter-180985651/
-- **Not:** İlk maç skoru doğrulanmadı, kullanma. Yarın değeri düşer. **Görsel:** İyi. `basketball hoop`, `basketball slow motion`, `basket`.
+### 3. Üfüqdəki Ay əslində böyük deyil — 7/10 (ideal 22–24 Ara)
+- **Trend:** 23 Ara yılın en yakın süper ayı. https://www.popsci.com/science/skygazing-guide-december-2026/
+- **Seri:** Əslində? · **Kanca:** "Üfüqdəki Ay əslində böyük deyil!" · Göz yanılsaması; fotoğrafta aynı boyut.
+- **Doğrulama:** https://science.nasa.gov/earth/moon/the-moon-illusion-why-does-the-moon-look-so-big-sometimes/
+- **Not:** Astronomi IG'de ortalamanın altında. **Görsel:** İyi. `moonrise`, `full moon horizon`, `moon rising city`.
 
-### 4. Üfüqdəki Ay əslində böyük deyil — 7/10 (ideal 22–24 Ara)
-- **Trend:** 23 Ara yılın en yakın süper ayı (Soğuk Ay, ortalamadan ~%7 büyük). https://www.popsci.com/science/skygazing-guide-december-2026/
-- **Seri:** Əslində? · **Kanca:** "Üfüqdəki Ay əslində böyük deyil!"
-- **Fakt:** Ufuktaki Ay'ın büyük görünmesi göz yanılsamasıdır; fotoğrafta doğarken ve gece yarısı aynı boyuttadır; nedeni bilim insanları arasında hâlâ tartışmalı.
-- **Doğrulama:** https://science.nasa.gov/earth/moon/the-moon-illusion-why-does-the-moon-look-so-big-sometimes/ · https://www.astronomy.com/observing/moon-illusion-no-our-satellite-is-not-really-bigger-when-on-the-horizon/
-- **Not:** Ay (4 Ara asfalt) farklı açı; astronomi IG'de ortalamanın altında. **Görsel:** İyi (NASA). `moonrise`, `full moon horizon`, `moon rising city`.
+### 4. Yerin ən məşhur fotosu planlaşdırılmadan çəkilib — 7/10 (ideal 23–24 Ara)
+- **Trend:** 24 Ara 1968 Apollo 8 "Earthrise". https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/
+- **Seri:** Bunu bilirdin? · Ekip beklemiyordu; önce siyah-beyaz, renkli film aranırken kayboldu, sonra renkli kare.
+- **Doğrulama:** https://www.nationalgeographic.com/science/article/earthrise-apollo-8-photo-at-50-how-it-changed-the-world · **Görsel:** İyi (NASA). `earth from moon`, `earthrise`, `earth from space`.
 
-### 5. Yerin ən məşhur fotosu planlaşdırılmadan çəkilib — 7/10 (ideal 23–24 Ara)
-- **Trend:** 24 Ara 1968 Apollo 8 "Earthrise" (58. yıl). https://science.nasa.gov/resource/apollo-8s-iconic-earthrise/
-- **Seri:** Bunu bilirdin? · Ekip Dünya'nın doğuşunu beklemiyordu; Anders önce siyah-beyaz çekti, renkli film aranırken görüntü kayboldu, sonra renkli kare çekildi.
-- **Doğrulama:** https://www.nationalgeographic.com/science/article/earthrise-apollo-8-photo-at-50-how-it-changed-the-world · **Görsel:** İyi (NASA kamu malı). `earth from moon`, `earthrise`, `earth from space`.
-
-### 6. Pişik şirin dadı hiss edə bilmir — 6/10 (ideal 21–24 Ara)
-- **Trend:** Karda kedi videoları viral (tag24 20 Ara günün videosu). https://www.tag24.com/en/topic/viral-video-of-the-day/viral-video-of-the-day-for-december-20-2026-cats-reaction-to-snowy-walk-is-priceless-3544112
-- **Seri:** Bunu bilirdin? · **Kanca:** "Pişiyin dili şirini heç hiss etmir!" · Kedilerde tatlı tat reseptör geni çalışmıyor.
+### 5. Pişik şirin dadı hiss edə bilmir — 6/10 (ideal 22–25 Ara)
+- **Trend:** Karda kedi videoları viral (tag24). · **Seri:** Bunu bilirdin? · **Kanca:** "Pişiyin dili şirini heç hiss etmir!"
 - **Doğrulama:** https://www.scientificamerican.com/article/strange-but-true-cats-cannot-taste-sweets/ · **Görsel:** Çok iyi. `cat snow`, `cat licking`, `kitten`.
 
-### 7. Kosmosda çalınan ilk mahnı "Jingle Bells" olub — 6/10 (ideal 21–25 Ara)
-- **Trend:** Noel haftası. · **Seri:** Bunu bilirdin? · Gemini 6 (16 Ara 1965), gizlice götürülen mızıka ve çıngıraklar Smithsonian'da.
+### 6. Nyuton əslində Milad günü doğulmayıb — 6/10 (ideal 24–25 Ara)
+- **Trend:** 25 Ara Noel + Newton doğum günü. · **Seri:** Əslində? · **Kanca:** "Nyuton əslində Milad günü doğulmayıb!"
+- **Fakt:** İngiltere hâlâ Jülyen takvimindeydi: 25 Ara 1642; Avrupa'nın Gregoryen takvimine göre 4 Ocak 1643.
+- **Doğrulama:** https://earthsky.org/human-world/this-date-in-science-isaac-newtons-birthday · **Görsel:** Orta. `apple falling`, `apple tree`, `prism light`, `calendar`.
+
+### 7. Kosmosda çalınan ilk mahnı "Jingle Bells" olub — 6/10 (ideal 22–25 Ara)
+- **Trend:** Noel haftası. · Gemini 6 (16 Ara 1965), gizlice götürülen mızıka ve çıngıraklar.
 - **Doğrulama:** https://guinnessworldrecords.com/world-records/105444-first-song-played-in-space · **Görsel:** İyi. `harmonica`, `sleigh bells`, `earth from orbit`.
 
 ## Elenenler (kısa)
-- Avengers: Doomsday (doğrudan bilim/doğa açısı yok; Dune üzerinden #1'de kullanıldı), Doomsday memi, glow-up/couple formatları: bilgi açısı yok. Ursidler: saatte 5–10 meteor + dolunay, görsel zayıf; Geminid (12 Ara) tekrarı olur. NASA NICER emekliliği, Rocket Lab–Iridium: niş. Coca-Cola–Santa: Noel yoğunluğu, Maral (20 Ara) sonrası tekrar hissi.
+- Yamal, Chelsea, Trabzonspor, Betis: maç/ödül haberi, kalıcı bilgi açısı yok. Eşref Tek: kurgu dizi. Avengers Doomsday: Dune üzerinden 21 Ara'da kullanıldı. DNA silen solucan (Auanema rhodense, %61): ilginç ama mikroskobik, hareketli görsel yok (4/10). Ozon deliği: çevre/uyarı tonu, görsel zayıf. Arı besini: niş.
 
 ## Önceki günlerden kullanılmamış iyi adaylar
 - Nərvalın "buynuzu" əslində dişdir — 7/10 · https://www.smithsonianmag.com/smithsonian-institution/does-narwhals-majestic-tusk-have-point-180964245/
 - Keçilərin də ləhcəsi var — 6/10 · https://www.qmul.ac.uk/news/latest-news/2012/se/goat-kids-develop-accents.html
 - 40 il sanılan balıq əslində 130 yaşındadır — 6/10 · https://www.eurekalert.org/news-releases/1152855
 - "Hobbitlər" əslində yaşayıb (Homo floresiensis) — 5/10 · https://nhm.ac.uk/discover/homo-floresiensis-hobbit.html
-- AZ fikri (insights): 31 Ara / Yeni il AZ adeti için doğrulanmış açı bulunmadı — yarın tekrar ara.
+- AZ fikri (insights): 31 Ara / Yeni il AZ adeti için doğrulanmış açı hâlâ yok — yarın tekrar ara.
