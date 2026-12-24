@@ -693,9 +693,10 @@ def pexels_media(query, dur, work, used, kind="video"):
     return None
 
 class BgVideo:
-    def __init__(self, path, dur, offset=0.0):
+    def __init__(self, path, dur, offset=0.0, focus_x=0.5):
+        fx = min(max(float(focus_x), 0.0), 1.0)
         self.p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", f"{offset:.2f}", "-stream_loop", "-1", "-i", path, "-t", f"{dur + 0.5:.3f}",
-                                   "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},"
+                                   "-vf", f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}:(in_w-{W})*{fx:.3f}:(in_h-{H})/2,fps={FPS},"
                                           "eq=saturation=1.08:contrast=1.04",
                                    "-an", "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         self.last = None
@@ -790,7 +791,7 @@ def render_scene(sc, idx, total_scenes, t0_global, dur_total, out_path, pal, par
     media = sc.get("_media")
     src = None
     if media:
-        src = BgVideo(media[1], dur, media[2]) if media[0] == "video" else BgPhoto(media[1], dur, seed=idx,
+        src = BgVideo(media[1], dur, media[2], sc.get("focus_x", 0.5)) if media[0] == "video" else BgPhoto(media[1], dur, seed=idx,
                                                                                     focus_x=sc.get("focus_x", 0.5), focus_y=sc.get("focus_y", 0.5))
     m3d_cfg = sc.get("model3d")
     m3d = make_model3d(m3d_cfg, sc) if m3d_cfg else None

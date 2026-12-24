@@ -11,7 +11,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Üfüqdəki nəhəng Ay əslində böyük deyil — 8/10 (ideal 24–25 Ara)
+### 1. Üfüqdəki nəhəng Ay əslində böyük deyil — 8/10 (ideal 24–25 Ara) — KULLANILDI 2026-12-24
 - **Trend:** Yılın son ve en büyük süper ayı; dolunay 24 Ara 05:28 Bakü, 2018'den beri en yakın (~356 700 km). AZ Google Trends'te Reuters "son süper ay" haberi; TikTok "My Moon My Man". https://www.nationalgeographic.com/science/article/december-2026-supermoon · https://www.accuweather.com/en/space-news/last-supermoon-of-2026-will-be-the-closest-full-moon-since-2018/1974434
 - **Seri:** Əslində? (ya da Gündəm) · **Kanca:** "Üfüqdəki bu nəhəng Ay əslində böyük deyil!"
 - **Fakt:** NASA: fotoğraflar Ay'ın ufukta da tepede de aynı genişlikte olduğunu kanıtlıyor — büyüklük beyin illüzyonu; nedeni hâlâ tam açıklanamadı. Test: kolu uzat, işaret parmağının tırnağı Ay'la aynı boyda. Süper ay en küçük dolunaydan en fazla %14 büyük, %30 parlak — göz bunu hafızadan ayırt edemiyor.

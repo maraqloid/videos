@@ -1,0 +1,73 @@
+{
+  "title": "Üfüqdəki nəhəng Ay əslində böyük deyil",
+  "series": "Əslində?",
+  "style": "native",
+  "hook": "Üfüqdəki nəhəng Ay əslində böyük deyil",
+  "hook_emoji": "🌕",
+  "palette": [
+    [
+      30,
+      45,
+      80
+    ],
+    [
+      10,
+      15,
+      30
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "Üfüqdəki bu nəhəng Ay əslində böyük deyil!",
+      "emoji": [
+        "🌕"
+      ],
+      "query": "moon rising forest",
+      "pixabay_id": 75968,
+      "focus_x": 0.36
+    },
+    {
+      "text": "Göyün ortasında da o, tam eyni boydadır.",
+      "emoji": [
+        "🌕"
+      ],
+      "query": "moon night sky",
+      "pixabay_id": 7093
+    },
+    {
+      "text": "Problem budur: onu böyüdən sənin beynindir.",
+      "emoji": [
+        "🧠"
+      ],
+      "query": "brain glowing",
+      "pixabay_id": 206173
+    },
+    {
+      "text": "Kamera aldanmır, fotoda Ayın ölçüsü dəyişmir.",
+      "emoji": [
+        "📷",
+        "🌕"
+      ],
+      "query": "moon telephoto airplane",
+      "pixabay_id": 361683,
+      "offset": 2.5,
+      "focus_x": 0.3
+    },
+    {
+      "text": "Super Ay belə ən kiçik dolunaydan cəmi on dörd faiz böyükdür.",
+      "emoji": [
+        "🌕"
+      ],
+      "query": "moon full close",
+      "pixabay_id": 115327
+    },
+    {
+      "text": "Alimlər bu illüziyanı hələ də tam izah edə bilmir.",
+      "emoji": [
+        "🔭"
+      ],
+      "query": "observatory telescope mountain",
+      "pixabay_id": 29342
+    }
+  ]
+}
