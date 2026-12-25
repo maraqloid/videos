@@ -1,0 +1,16 @@
+{
+  "title": "Yolka əslində Yeni il ağacı deyildi",
+  "series": "Əslində?",
+  "style": "native",
+  "hook": "Yolka əslində Yeni il ağacı deyildi",
+  "hook_emoji": "🎄",
+  "palette": [[120, 20, 30], [15, 40, 25]],
+  "scenes": [
+    {"text": "Bu yolka əslində Yeni il ağacı deyildi!", "emoji": ["🎄"], "query": "christmas tree decorating", "pixabay_id": 186534},
+    {"text": "Əvvəllər onu yalnız Milad bayramında bəzəyirdilər.", "emoji": ["⛪", "🎄"], "query": "christmas chapel tree night", "pixabay_id": 143626},
+    {"text": "Problem budur: Sovet İttifaqında yolka qadağan olundu.", "emoji": ["🚫", "🌲"], "query": "spruce forest snow", "pixabay_id": 143497},
+    {"text": "Min doqquz yüz otuz beşdə isə Yeni il ağacı kimi qayıtdı.", "emoji": ["🎆"], "query": "moscow new year fireworks", "pixabay_id": 397173},
+    {"text": "Təpəsindəki Milad ulduzu da qırmızı ulduzla əvəzləndi.", "emoji": ["⭐"], "query": "red star christmas ornament", "pixabay_id": 189875, "focus_x": 0.3},
+    {"text": "Yəni bizim Yeni il yolkası əslində Milad ağacıdır.", "emoji": ["🎄"], "query": "christmas tree lights living room", "pixabay_id": 3565, "focus_x": 0.27}
+  ]
+}

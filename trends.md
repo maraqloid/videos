@@ -11,7 +11,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Yolka əslində Yeni il ağacı deyildi — 8/10 (ideal 25–31 Ara)
+### 1. Yolka əslində Yeni il ağacı deyildi — 8/10 (ideal 25–31 Ara) — KULLANILDI 2026-12-25
 - **Trend:** Yeni ile 6 gün; AZ'da yolka kurulumu; IG'de "Holly Jolly Christmas" (939K Reels) ağaç süsleme klipleri. insights: AZ/adet konuları en iyi etkileşim (Çillə %3.8).
 - **Seri:** Bunu bilirdin? · **Kanca:** "Yolka əslində Yeni il ağacı deyildi!"
 - **Fakt:** Devrim sonrası Noel ağacı fiilen yasaklandı; 28 Ara 1935'te bir gazete mektubuyla geri döndü — Noel'den koparılıp Yılbaşı ağacı oldu, tepeye kırmızı yıldız kondu.
