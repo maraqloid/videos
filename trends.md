@@ -17,7 +17,7 @@
 - **Doğrulama:** https://www.nationalgeographic.com/animals/article/news-jesus-lizards-basilisks-walk-water · https://en.wikipedia.org/wiki/Common_basilisk
 - **Not:** Hız rakamları kaynaklarda çelişiyor (NatGeo ~1,5 m/sn) → hız verme, mesafe + mekanizma yeter. Hedwig (22 Ara) aynı dizi açısıydı ama hayvan + "əslində" kalıbı IG'de güçlü. **Görsel:** İyi. `basilisk lizard running on water`, `basilisk lizard`, `green lizard river`, `rainforest stream`.
 
-### 2. Arktikada 16 min balina "ziyafət" tapdı — 8/10 (ideal 26–29 Ara)
+### 2. Arktikada 16 min balina "ziyafət" tapdı — 8/10 (ideal 26–29 Ara) — KULLANILDI 2026-12-26
 - **Trend:** ScienceDaily manşeti (25 Ara); Frontiers in Marine Science çalışması. https://www.sciencedaily.com/releases/2026/12/261215225731.htm
 - **Seri:** Gündəm · **Kanca:** "Arktikada on altı min balina toplandı!"
 - **Fakt:** 2024 yazında Doğu Grönland'a en az 4 000 kambur, 6 000 uzun yüzgeçli, 6 000 minke balinası geldi (~16 000). 2006'dan önce orada kambur balina görülmüyordu; 2024'te 150+ gözlem. Sebep: ısınan su ve azalan buz yüzünden capelin balığı kuzeye kaydı, balinalar onu takip etti.

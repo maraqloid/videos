@@ -1,0 +1,75 @@
+{
+  "title": "Qrenlandiyaya on altı min balina toplanıb",
+  "series": "Gündəm",
+  "style": "native",
+  "hook": "Buzlu dənizə 16 000 balina toplandı",
+  "hook_emoji": "🐋",
+  "palette": [
+    [
+      20,
+      60,
+      110
+    ],
+    [
+      5,
+      20,
+      45
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "Qrenlandiya sahilinə on altı min balina toplanıb!",
+      "emoji": [
+        "🐋"
+      ],
+      "query": "humpback whale breaching",
+      "pixabay_id": 387962,
+      "offset": 0.3
+    },
+    {
+      "text": "İyirmi il əvvəl burada donqar balina görünmürdü.",
+      "emoji": [
+        "🧊"
+      ],
+      "query": "greenland iceberg fjord",
+      "pixabay_id": 238350
+    },
+    {
+      "text": "Səbəb: dəniz buzu əriyib, su isinib.",
+      "emoji": [
+        "🧊",
+        "🌡️"
+      ],
+      "query": "greenland sea ice",
+      "pixabay_id": 236897
+    },
+    {
+      "text": "Kiçik moyva balıqları şimala köçüb.",
+      "emoji": [
+        "🐟"
+      ],
+      "query": "fish school ocean",
+      "pixabay_id": 13704
+    },
+    {
+      "text": "Balinalar da yeməyin arxasınca gəlib.",
+      "emoji": [
+        "🐋"
+      ],
+      "query": "whale aerial ocean",
+      "pixabay_id": 151490,
+      "offset": 4.0
+    },
+    {
+      "text": "İndi buzlu dənizdə nəhəng balina ziyafəti gedir.",
+      "emoji": [
+        "🐋",
+        "🌊"
+      ],
+      "query": "whale pod surfacing",
+      "pixabay_id": 147535,
+      "focus_x": 0.7,
+      "offset": 3.0
+    }
+  ]
+}
