@@ -1,64 +1,72 @@
-# Trend adayları — 26 Aralık 2026 (Şənbə, Bakü)
+# Trend adayları — 27 Aralık 2026 (Bazar, Bakü)
 
 ## Kaynaklar
-- ✅ Google Trends AZ (web sayfası, son 24 saat): işsizlik/пособие/прожиточный минимум (ekonomi), Lukaşenko/Putin/Gürcüstan (siyaset) → elendi; **"гарри поттер сериал" + "harry potter"** (200+, 13 saattir) → kullanıldı
-- ✅ Google Trends TR (web sayfası): para cezası, doğal gaz, kandilli (deprem), afet, sömestir tatili, transferler → elendi; **"harry potter dizi izle" 20B+ + "harry potter" 20B+** → AZ+TR çift trend
-- ✅ ScienceDaily (25 Ara): Doğu Grönland'da 16 000 balina, Hubble NGC 4698 "yan dönen" galaksi
-- ✅ Boxoffice Pro (25–27 Ara): Avengers: Doomsday 2. hafta (rekor $365M açılış), Jumanji: Open World açılış, Dune: Part Three
-- ✅ virlo.ai Aralık (25 Ara güncel): My moon my man (sönüyor), Piggyback flip, Boom Clap confetti → bilgi açısı yok
-- ❌ Google Trends RSS AZ/TR/US, trends24 AZ/TR, getdaytrends AZ: WebFetch izni yok (onay beklemesi zaman aşımı); X/Twitter ve azca sosyal medya aramaları güncel liste vermedi
+- ✅ Google Trends AZ (web sayfası, son 24 saat): деньги/borc (ekonomi), rusiya/Путин/Верховный суд/снос (siyaset-gündem) → elendi; **hull city – liverpool** (500+) ve **newcastle – manchester city** (500+) maçları
+- ✅ Google Trends TR (web sayfası): **hull city – liverpool 100B+** (1. sıra), newcastle – man city 20B+, emekli maaşı/akaryakıt (ekonomi), deprem, kayyım/tutuklu (siyaset), ünlü haberleri → elendi. Maç trendi AZ+TR çift
+- ✅ virlo.ai Instagram trends (27 Ara 00:03 UTC): Define Aura, **2026 Travel Wrapped** (yıl sonu gezi özeti), Gojo Hollow Purple, Word ladder → bilgi açısı sadece yıl sonu/Yeni il
+- ✅ virlo.ai TikTok/IG 23 Ara: Zelda live-action fragmanı, Avengers/Secret Wars, Starship, Dune: Part Three
+- ✅ ScienceDaily (24–26 Ara): Arktik buz altı zooplankton, müze taşında 100 milyon yıllık çiçek, zor görevi seçen babunlar, Webb en uzak kuasar (Kasım haberi)
+- ❌ Google Trends RSS, trends24, getdaytrends: WebFetch izni yok (onay zaman aşımı). X/Twitter ve azca sosyal medya aramaları güncel liste vermedi
 
 ## Adaylar (puana göre)
 
-### 1. Bazilisk əslində ilan deyil, suda qaçan kərtənkələdir — 8/10 (ideal 26–28 Ara)
-- **Trend:** HBO "Harry Potter" dizisi 25 Ara'da başladı; AZ ve TR Google aramalarında aynı anda trend (yukarıda). Bazilisk 2. kitabın canavarı.
-- **Seri:** Əslində? · **Kanca:** "Bazilisk əslində suyun üstündə qaçan kərtənkələdir!"
-- **Fakt:** Gerçek bazilisk Orta Amerika'da yaşayan bir kertenkele; tehlikede arka ayakları üzerinde suyun üstünde ~4,5 m koşuyor (ayağı suya vurup hava cebi oluşturuyor), sonra yüzüyor. Adını mitolojideki bakışıyla taşa çeviren canavardan (yunanca "küçük kral") alıyor; yerelde "İsa kertenkelesi" deniyor.
-- **Doğrulama:** https://www.nationalgeographic.com/animals/article/news-jesus-lizards-basilisks-walk-water · https://en.wikipedia.org/wiki/Common_basilisk
-- **Not:** Hız rakamları kaynaklarda çelişiyor (NatGeo ~1,5 m/sn) → hız verme, mesafe + mekanizma yeter. Hedwig (22 Ara) aynı dizi açısıydı ama hayvan + "əslində" kalıbı IG'de güçlü. **Görsel:** İyi. `basilisk lizard running on water`, `basilisk lizard`, `green lizard river`, `rainforest stream`.
+### 1. Anfield əslində Evertonun stadionu idi — 8/10 (ideal 27–28 Ara)
+- **Trend:** Hull City – Liverpool (26 Ara, Premier Lig) TR'de 1. sıra (100B+), AZ'de de trend. https://www.liverpoolfc.com/news/hull-v-liverpool-stats-florian-wirtz-boxing-day-record-premier-league
+- **Seri:** Əslində? · **Kanca:** "Anfield əslində Liverpulun stadionu deyildi!"
+- **Fakt:** Anfield'da ilk oynayan Everton'du (1891'de şampiyonluğu orada kazandı). Arsa sahibi John Houlding ile kira kavgası sonrası Everton 1892'de Goodison Park'a taşındı; boş kalan stada takım lazım olunca Houlding Liverpool FC'yi kurdu (resmî kuruluş 3 Haziran 1892).
+- **Doğrulama:** https://www.liverpoolfc.com/info/how-liverpool-fc-was-founded-1892 · https://www.nbcsports.com/soccer/news/ever-wonder-why-liverpool-owes-their-existence-to-everton
+- **Not:** Kulüp logosu/forması gösterme; genel stadyum görüntüsü. Spor konusu kanalda ilk kez — maç sonucuna girme. **Görsel:** İyi. `football stadium crowd`, `empty football stadium`, `soccer ball grass`, `old football match` (Wikimedia arşiv).
 
-### 2. Arktikada 16 min balina "ziyafət" tapdı — 8/10 (ideal 26–29 Ara) — KULLANILDI 2026-12-26
-- **Trend:** ScienceDaily manşeti (25 Ara); Frontiers in Marine Science çalışması. https://www.sciencedaily.com/releases/2026/12/261215225731.htm
-- **Seri:** Gündəm · **Kanca:** "Arktikada on altı min balina toplandı!"
-- **Fakt:** 2024 yazında Doğu Grönland'a en az 4 000 kambur, 6 000 uzun yüzgeçli, 6 000 minke balinası geldi (~16 000). 2006'dan önce orada kambur balina görülmüyordu; 2024'te 150+ gözlem. Sebep: ısınan su ve azalan buz yüzünden capelin balığı kuzeye kaydı, balinalar onu takip etti.
-- **Doğrulama:** Aynı ScienceDaily haberi (Greenland Institute of Natural Resources, M.P. Heide-Jørgensen).
-- **Not:** "Gündem haberi + büyük rakam" insights'ta en iyi kalıp (Şarlar). Nərval bağı (buz türleri sıkışabilir) ve Qrenlandiya adı adayıyla seri yapılabilir. **Görsel:** Çok iyi. `humpback whale breaching`, `whales arctic ice`, `fin whale`, `greenland icebergs`.
-
-### 3. Pastörizasiyanı Paster süd üçün icad etməyib — 7/10 (ideal 26–27 Ara)
-- **Trend:** 27 Ara Louis Pasteur'ün doğum günü (1822).
+### 2. Pastörizasiyanı Paster süd üçün icad etməyib — 7/10 (yalnız BUGÜN 27 Ara)
+- **Trend:** Bugün Louis Pasteur'ün doğum günü (27 Ara 1822).
 - **Seri:** Əslində? · **Kanca:** "Paster bu üsulu əslində süd üçün tapmayıb!"
 - **Fakt:** Isıyla mikrop öldürme yöntemi bozulan şarap için geliştirildi; sütün pastörize edilmesini ilk 1886'da Franz von Soxhlet önerdi.
 - **Doğrulama:** https://www.mcgill.ca/oss/article/health-and-nutrition-history/there-are-no-cows-louis-pasteurs-crypt · https://www.smithsonianmag.com/arts-culture/when-food-changed-history-louis-pasteur-58855064/
 - **Görsel:** İyi. `milk pouring glass`, `wine barrels cellar`, `laboratory microscope`.
 
-### 4. Darvinin "iki illik" səyahəti beş il çəkdi — 7/10 (ideal 26–27 Ara)
-- **Trend:** 27 Ara 1831 HMS Beagle'ın İngiltere'den ayrılış yıl dönümü (195. yıl).
-- **Seri:** Bunu bilirdin? · **Kanca:** "Darvin dünyanı dəyişən səfərdə dəniz xəstəsi idi!"
-- **Fakt:** 22 yaşındaki Darwin'in 2 yıl planlanan yolculuğu ~5 yıl sürdü (Ara 1831–Eki 1836); vaktinin üçte ikisini karada geçirdi, çünkü ağır deniz tutmasından yakınıyordu ("çektiğim deniz tutması tahminimin çok ötesinde"). Galápagos'a ancak Eylül 1835'te vardı.
-- **Doğrulama:** https://www.amnh.org/exhibitions/darwin/trip/five.php · https://www.smithsonianmag.com/smart-news/on-this-day-in-1831-charles-darwin-embarked-on-a-journey-that-led-to-his-groundbreaking-theory-of-evolution-by-natural-selection-180985740/
-- **Not:** Evrim tartışmasına girme, yolculuk anekdotu olarak tut. **Görsel:** İyi. `tall ship sailing stormy sea`, `galapagos tortoise`, `marine iguana`, `old sailing ship`.
+### 3. Yeni ili ilk qarşılayan ada ilə son qarşılayan arasında 26 saat var — 7/10 (ideal 30–31 Ara)
+- **Trend:** Yıl sonu: IG "2026 Travel Wrapped" trendi + Yeni il aramaları yaklaşıyor.
+- **Seri:** Bunu bilirdin? · **Kanca:** "Yeni il bəzi yerlərə bir gün gec gəlir!"
+- **Fakt:** Yeni yılı ilk Kiribati'nin Kiritimati adası (UTC+14) karşılar; en son ABD'ye ait ıssız Baker ve Howland adaları (UTC−12). Aradaki fark 26 saat.
+- **Doğrulama:** https://gulfnews.com/world/where-will-you-be-when-time-rings-in-the-new-year-1.500009068 · https://www.worldatlas.com/articles/where-is-the-first-place-to-experience-new-year-s-eve.html
+- **Not:** Bakü saati (UTC+4) ile karşılaştırma eklenebilir: Kiritimati'de Yeni il Bakü'de 31 Ara 14:00. **Görsel:** İyi. `new year fireworks`, `tropical island aerial`, `pacific ocean sunset`, `clock midnight`.
 
-### 5. Bu qatar filmindən heç kim qorxub qaçmayıb — 7/10 (ideal 27–28 Ara)
-- **Trend:** 28 Ara 1895 Lumière kardeşlerin ilk ücretli gösterimi; sinema gündemi (Doomsday, Jumanji, Dune).
-- **Seri:** Əslində? · **Fakt:** "Seyirciler trenden kaçıştı" efsane; dönemin gazetelerinde panik haberi yok, film 28 Ara programında bile yoktu.
+### 4. Bu qatar filmindən heç kim qorxub qaçmayıb — 7/10 (ideal 28 Ara)
+- **Trend:** 28 Ara 1895 Lumière kardeşlerin ilk ücretli sinema gösterimi; sinema gündemi (Dune: Part Three, Avengers, Zelda fragmanı).
+- **Seri:** Əslində? · **Kanca:** "Bu filmdən heç kim qorxub qaçmayıb!"
+- **Fakt:** "Seyirciler trenden kaçıştı" efsane; dönemin gazetelerinde panik haberi yok, film 28 Ara programında bile yoktu.
 - **Doğrulama:** https://en.wikipedia.org/wiki/L%27Arriv%C3%A9e_d%27un_train_en_gare_de_La_Ciotat · https://muse.jhu.edu/article/171125/summary
-- **Görsel:** İyi (film kamu malı). `old steam train station`, `vintage film projector`.
+- **Görsel:** İyi (film kamu malı). `old steam train station`, `vintage film projector`, `cinema audience`.
 
-### 6. Harri Potterdəki qışqıran bitki əslində realdır (mandragora) — 6/10
-- **Trend:** Aynı HP trendi. **Fakt:** Gerçek Akdeniz bitkisi; insana benzeyen kökü, ortaçağ "çığlık" efsanesi; zehirli. https://wellcomecollection.org/stories/mandrake-medicine-and-myths
-- **Not:** #1 ile aynı trend; ikisinden biri. **Görsel:** Zayıf-orta. `pulling plant roots soil`, `herb garden`.
+### 5. Manchester City kilsə komandası kimi yaranıb — 6/10 (ideal 27–28 Ara)
+- **Trend:** Newcastle – Man City maçı AZ (500+) ve TR (20B+) aramalarında.
+- **Seri:** Bunu bilirdin? · **Kanca:** "Bu nəhəng klub kilsədə yaranıb!"
+- **Fakt:** 1880'de West Gorton'daki St. Mark's kilisesinin iki görevlisi, işsizlik döneminde gençleri çete kavgası ve içkiden uzak tutmak için bir futbol takımı kurdu: St Mark's (West Gorton).
+- **Doğrulama:** https://en.wikipedia.org/wiki/History_of_Manchester_City_F.C. · https://en.wikipedia.org/wiki/History_of_Manchester_City_F.C._(1880%E2%80%931928)
+- **Not:** #1 ile aynı gün ikisinden biri. **Görsel:** Orta. `football stadium night`, `old church england`, `soccer ball`.
 
-### 7. Bu qalaktikanın mərkəzi yan fırlanır — 5/10
-- **Trend:** Hubble, NGC 4698 (ScienceDaily 25 Ara). https://www.sciencedaily.com/releases/2026/12/261213035439.htm
-- **Fakt:** 55 milyon ışık yılı uzakta; merkez şişkinliği diske dik açıyla uzanıyor, iç bölge diske dik dönüyor — bilinen birkaç örnekten biri; muhtemel sebep eski bir galaksi birleşmesi.
-- **Seri:** Gündəm · **Görsel:** Zayıf (durağan Hubble fotoğrafı; astronomi IG'de ortalama altı). `galaxy space`, `spiral galaxy zoom`.
+### 6. Darvinin "iki illik" səyahəti beş il çəkdi — 6/10 (yalnız BUGÜN 27 Ara)
+- **Trend:** 27 Ara 1831 HMS Beagle'ın ayrılışı (195. yıl).
+- **Seri:** Bunu bilirdin? · **Fakt:** 2 yıl planlanan yolculuk ~5 yıl sürdü (Ara 1831–Eki 1836); ağır deniz tutması yüzünden vaktinin üçte ikisini karada geçirdi.
+- **Doğrulama:** https://www.amnh.org/exhibitions/darwin/trip/five.php
+- **Görsel:** İyi. `tall ship sailing stormy sea`, `galapagos tortoise`, `marine iguana`.
+
+### 7. Bu çiçək 100 milyon il muzey daşının içində gizlənib — 5/10
+- **Trend:** ScienceDaily 25 Ara. https://www.sciencedaily.com/releases/2026/12/261216074035.htm
+- **Fakt:** Smithsonian'da 1870–90'lardan beri duran Kansas taşında, başka fosil için yapılan mikro-BT taramasında pirinç tanesinden küçük (~1,5 mm) bir çiçek kalıbı bulundu (*Tomlinsoniella pedicellata*).
+- **Seri:** Gündəm · **Görsel:** Zayıf (BT görüntüsü durağan). `museum fossil`, `tiny flower macro`.
+
+### 8. Qütb gecəsində buzun altında heyvanlar aylarla yaşayır — 5/10
+- **Trend:** ScienceDaily 26 Ara (MOSAiC, Nature Ecology & Evolution). https://www.sciencedaily.com/releases/2026/12/261216074043.htm
+- **Fakt:** Arktik buzun altındaki ilk ~50 m'de zooplankton kışın aylarca karanlıkta sonbahar seviyesinde kalıyor: sonbaharda yağ depoluyor, metabolizmasını yavaşlatıyor.
+- **Seri:** Gündəm · **Görsel:** Orta. `krill underwater`, `under sea ice`, `polar night`.
 
 ## Elenenler (kısa)
-- AZ işsizlik/sosyal yardım/geçim asgarisi (ekonomi), Lukaşenko/Putin/Gürcüstan (siyaset), TR para cezası/doğal gaz/kandilli/afet (deprem-felaket), Bayraktar Akıncı (askerî), transfer ve NBA maçları, MasterChef/dizi fragmanları, TikTok dans trendleri, Ozempic/kalp/diyet haberleri (sağlık), Akdeniz tsunami uyarısı (felaket).
+- AZ: деньги/borc, Rusiya/Путин/Верховный суд, снос. TR: emekli maaşı, akaryakıt, deprem, kayyım/tutuklu, Deniz Baysal/ünlü haberleri, covid salgını. virlo: Clint Eastwood ölümü, Maradona davası, Netanyahu–Trump, Avustralya sıcak dalgası.
 
 ## Önceki günlerden kullanılmamış iyi adaylar
-- Qrenlandiyanın adı əslində reklam hiyləsidir — 7/10 (balina adayıyla eşleşir) · https://www.snopes.com/fact-check/greenland-called-green-land/
+- Bazilisk əslində suda qaçan kərtənkələdir — 7/10 (HP dizisi sürüyor) · https://www.nationalgeographic.com/animals/article/news-jesus-lizards-basilisks-walk-water
 - Nərvalın "buynuzu" əslində dişdir — 7/10 · https://www.smithsonianmag.com/smithsonian-institution/does-narwhals-majestic-tusk-have-point-180964245/
-- Yetim fil balasını xalası əmizdirdi — 6/10 (28 Ara'ya kadar) · https://www.sciencedaily.com/releases/2026/12/261212075410.htm
-- NASA Ay torpağını 50 il açmadan saxladı (Apollo 17, 73001) — 6/10 (28 Ara'ya kadar) · https://www.nasa.gov/general/fifty-years-later-curators-unveil-one-of-last-sealed-apollo-samples
-- Bu şəffaf plyonka əslində ağacdır — 5/10 · https://www.sciencedaily.com/releases/2026/12/261219011211.htm
+- Qrenlandiyanın adı əslində reklam hiyləsidir — 6/10 (balina videosundan 1–2 gün sonra) · https://www.snopes.com/fact-check/greenland-called-green-land/
+- Yetim fil balasını xalası əmizdirdi — 5/10 (28 Ara'ya kadar) · https://www.sciencedaily.com/releases/2026/12/261212075410.htm
+- NASA Ay torpağını 50 il açmadan saxladı (Apollo 17, 73001) — 5/10 (28 Ara'ya kadar) · https://www.nasa.gov/general/fifty-years-later-curators-unveil-one-of-last-sealed-apollo-samples
