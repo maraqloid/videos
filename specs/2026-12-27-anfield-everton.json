@@ -1,0 +1,17 @@
+{
+  "title": "Anfield əslində Evertonun stadionu idi",
+  "series": "Əslində?",
+  "style": "native",
+  "hook": "Anfield əslində Evertonun stadionu idi",
+  "hook_emoji": "⚽",
+  "display_map": {"Anfild": "ANFIELD"},
+  "palette": [[160, 20, 30], [30, 10, 15]],
+  "scenes": [
+    {"text": "Liverpulun məşhur Anfild stadionu əslində Evertonun idi!", "emoji": ["🏟️"], "query": "football stadium crowd", "pixabay_id": 103462},
+    {"text": "Everton orada səkkiz il oynayıb, çempion da olub.", "emoji": ["⚽", "🏆"], "query": "football stadium night", "pixabay_id": 205193},
+    {"text": "Problem budur: torpağın sahibi kirayəni kəskin artırdı.", "emoji": ["💰"], "query": "money coins falling", "pixabay_id": 91679},
+    {"text": "Everton inciyib parkın o tayındakı yeni stadiona köçdü.", "emoji": ["🏟️", "🚚"], "query": "stadium aerial drone", "pixabay_id": 239964},
+    {"text": "Boş qalan stadion üçün sahibi yeni klub qurdu.", "emoji": ["🏟️"], "query": "stadium seats empty", "pixabay_id": 190005},
+    {"text": "O klubun adı Liverpul oldu.", "emoji": ["⚽", "❤️"], "query": "liverpool waterfront", "pixabay_id": 43795}
+  ]
+}

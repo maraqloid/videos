@@ -10,7 +10,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Anfield əslində Evertonun stadionu idi — 8/10 (ideal 27–28 Ara)
+### 1. Anfield əslində Evertonun stadionu idi — 8/10 (ideal 27–28 Ara) — KULLANILDI 2026-12-27
 - **Trend:** Hull City – Liverpool (26 Ara, Premier Lig) TR'de 1. sıra (100B+), AZ'de de trend. https://www.liverpoolfc.com/news/hull-v-liverpool-stats-florian-wirtz-boxing-day-record-premier-league
 - **Seri:** Əslində? · **Kanca:** "Anfield əslində Liverpulun stadionu deyildi!"
 - **Fakt:** Anfield'da ilk oynayan Everton'du (1891'de şampiyonluğu orada kazandı). Arsa sahibi John Houlding ile kira kavgası sonrası Everton 1892'de Goodison Park'a taşındı; boş kalan stada takım lazım olunca Houlding Liverpool FC'yi kurdu (resmî kuruluş 3 Haziran 1892).
