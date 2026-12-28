@@ -1,72 +1,71 @@
-# Trend adayları — 27 Aralık 2026 (Bazar, Bakü)
+# Trend adayları — 28 Aralık 2026 (Bazar ertəsi, Bakü)
 
 ## Kaynaklar
-- ✅ Google Trends AZ (web sayfası, son 24 saat): деньги/borc (ekonomi), rusiya/Путин/Верховный суд/снос (siyaset-gündem) → elendi; **hull city – liverpool** (500+) ve **newcastle – manchester city** (500+) maçları
-- ✅ Google Trends TR (web sayfası): **hull city – liverpool 100B+** (1. sıra), newcastle – man city 20B+, emekli maaşı/akaryakıt (ekonomi), deprem, kayyım/tutuklu (siyaset), ünlü haberleri → elendi. Maç trendi AZ+TR çift
-- ✅ virlo.ai Instagram trends (27 Ara 00:03 UTC): Define Aura, **2026 Travel Wrapped** (yıl sonu gezi özeti), Gojo Hollow Purple, Word ladder → bilgi açısı sadece yıl sonu/Yeni il
-- ✅ virlo.ai TikTok/IG 23 Ara: Zelda live-action fragmanı, Avengers/Secret Wars, Starship, Dune: Part Three
-- ✅ ScienceDaily (24–26 Ara): Arktik buz altı zooplankton, müze taşında 100 milyon yıllık çiçek, zor görevi seçen babunlar, Webb en uzak kuasar (Kasım haberi)
-- ❌ Google Trends RSS, trends24, getdaytrends: WebFetch izni yok (onay zaman aşımı). X/Twitter ve azca sosyal medya aramaları güncel liste vermedi
+- ✅ Google Trends AZ (web sayfası, son 24 saat): **crystal palace – arsenal (+turnir cədvəli) 1K+**, **man united – nottingham forest 1K+**, coventry – chelsea 500+, al nassr – al wasl 500+, qarabağ fk, Aeroflot, Tarasova, землетрясение → futbol dışı elendi
+- ✅ Google Trends TR (web sayfası, 24 saat): **rüzgâr 200B+** (Kuzey Ege/Akdeniz fırtına uyarısı 26–28 Ara), okan buruk, **man united – forest 50B+**, **crystal palace – arsenal 20B+**, memur zammı/kira artışı/31 Aralık yarım gün (ekonomi) → elendi. Maç trendi AZ+TR çift
+- ✅ virlo.ai TikTok/IG (27 Ara 23:07 UTC): Gojo Hollow Purple, **"What's your wish for 2027?"**, Orochimaru gülüşü, Feliz Navi Dollars
+- ✅ startups.co.uk Aralık trendleri: "I feel like I haven't done much this year" (yıl özeti), Deck the Halls dansı
+- ✅ superx.so X ABD (27 Ara): NFL (Vikings/Commanders), Frank Ocean, Doja Cat → uygun açı yok
+- ✅ ScienceDaily (26–27 Ara): mumya "laneti" mantarı, Ay'da süpernova izi, Webb kuasarı (eski haber), AI matematik ispatı
+- ❌ Google Trends RSS, trends24, getdaytrends: WebFetch izni yok (onay zaman aşımı). X TR/AZ ve azca sosyal medya aramaları güncel liste vermedi
 
 ## Adaylar (puana göre)
 
-### 1. Anfield əslində Evertonun stadionu idi — 8/10 (ideal 27–28 Ara) — KULLANILDI 2026-12-27
-- **Trend:** Hull City – Liverpool (26 Ara, Premier Lig) TR'de 1. sıra (100B+), AZ'de de trend. https://www.liverpoolfc.com/news/hull-v-liverpool-stats-florian-wirtz-boxing-day-record-premier-league
-- **Seri:** Əslində? · **Kanca:** "Anfield əslində Liverpulun stadionu deyildi!"
-- **Fakt:** Anfield'da ilk oynayan Everton'du (1891'de şampiyonluğu orada kazandı). Arsa sahibi John Houlding ile kira kavgası sonrası Everton 1892'de Goodison Park'a taşındı; boş kalan stada takım lazım olunca Houlding Liverpool FC'yi kurdu (resmî kuruluş 3 Haziran 1892).
-- **Doğrulama:** https://www.liverpoolfc.com/info/how-liverpool-fc-was-founded-1892 · https://www.nbcsports.com/soccer/news/ever-wonder-why-liverpool-owes-their-existence-to-everton
-- **Not:** Kulüp logosu/forması gösterme; genel stadyum görüntüsü. Spor konusu kanalda ilk kez — maç sonucuna girme. **Görsel:** İyi. `football stadium crowd`, `empty football stadium`, `soccer ball grass`, `old football match` (Wikimedia arşiv).
+### 1. Crystal Palace əslində saray deyildi — 8/10 (ideal 28–29 Ara)
+- **Trend:** Crystal Palace – Arsenal (Premier Lig) AZ 1K+ (tablo araması dahil), TR 20B+. https://trends.google.com/trending?geo=TR&hours=24
+- **Seri:** Əslində? · **Kanca:** "Crystal Palace əslində saray deyildi!"
+- **Fakt:** Ad, 1851 Londra Büyük Sergisi için yapılan dev cam-demir binadan geliyor: ~563 m uzunluk, 293 000 cam panel. Bahçıvan Joseph Paxton tasarladı; ilham kaynağı dev nilüfer *Victoria amazonica*'nın kaburgalı yaprakları. Bina Sydenham'a taşındı, kulüp onun şirketinden doğdu; bina 30 Kasım 1936'da yandı.
+- **Doğrulama:** https://en.wikipedia.org/wiki/The_Crystal_Palace · https://www.nbcsports.com/soccer/news/ever-wonder-if-crystal-palace-are-named-after-a-palace
+- **Not:** Dünkü video da futboldu (Anfield) — bu, futboldan çok bina/bitki hikâyesi; logo/forma gösterme. Tek rakam kullan (293 000 şüşə). **Görsel:** İyi. `giant water lily`, `victoria amazonica`, `glass greenhouse`, `football stadium crowd`.
 
-### 2. Pastörizasiyanı Paster süd üçün icad etməyib — 7/10 (yalnız BUGÜN 27 Ara)
-- **Trend:** Bugün Louis Pasteur'ün doğum günü (27 Ara 1822).
-- **Seri:** Əslində? · **Kanca:** "Paster bu üsulu əslində süd üçün tapmayıb!"
-- **Fakt:** Isıyla mikrop öldürme yöntemi bozulan şarap için geliştirildi; sütün pastörize edilmesini ilk 1886'da Franz von Soxhlet önerdi.
-- **Doğrulama:** https://www.mcgill.ca/oss/article/health-and-nutrition-history/there-are-no-cows-louis-pasteurs-crypt · https://www.smithsonianmag.com/arts-culture/when-food-changed-history-louis-pasteur-58855064/
-- **Görsel:** İyi. `milk pouring glass`, `wine barrels cellar`, `laboratory microscope`.
+### 2. Neptunu ilk Qaliley görüb, amma ulduz sanıb — 7/10 (yalnız BUGÜN 28 Ara)
+- **Trend:** 27/28 Aralık 1612 gecesi Galileo Neptün'ü çizdi (414. yıl). Uzay YT'de en iyi kategori (insights).
+- **Seri:** Bunu bilirdin? · **Kanca:** "Qaliley Neptunu görüb, amma tanımayıb!"
+- **Fakt:** Galileo Jüpiter'i izlerken yanındaki "yıldızı" 28 Ara 1612 ve 28 Oca 1613'te çizdi; resmî keşif 1846'da Galle (Le Verrier/Adams hesaplarıyla) — yani gezegen 234 yıl "gözden kaçtı".
+- **Doğrulama:** https://www.space.com/26972-neptune-planet-discovery-skywatching.html · https://discovermagazine.com/the-sciences/did-galileo-spot-neptune-two-centuries-before-its-discovery
+- **Görsel:** İyi. NASA `neptune voyager`, `jupiter moons telescope`, `old telescope night sky`.
 
-### 3. Yeni ili ilk qarşılayan ada ilə son qarşılayan arasında 26 saat var — 7/10 (ideal 30–31 Ara)
-- **Trend:** Yıl sonu: IG "2026 Travel Wrapped" trendi + Yeni il aramaları yaklaşıyor.
-- **Seri:** Bunu bilirdin? · **Kanca:** "Yeni il bəzi yerlərə bir gün gec gəlir!"
-- **Fakt:** Yeni yılı ilk Kiribati'nin Kiritimati adası (UTC+14) karşılar; en son ABD'ye ait ıssız Baker ve Howland adaları (UTC−12). Aradaki fark 26 saat.
-- **Doğrulama:** https://gulfnews.com/world/where-will-you-be-when-time-rings-in-the-new-year-1.500009068 · https://www.worldatlas.com/articles/where-is-the-first-place-to-experience-new-year-s-eve.html
-- **Not:** Bakü saati (UTC+4) ile karşılaştırma eklenebilir: Kiritimati'de Yeni il Bakü'de 31 Ara 14:00. **Görsel:** İyi. `new year fireworks`, `tropical island aerial`, `pacific ocean sunset`, `clock midnight`.
-
-### 4. Bu qatar filmindən heç kim qorxub qaçmayıb — 7/10 (ideal 28 Ara)
-- **Trend:** 28 Ara 1895 Lumière kardeşlerin ilk ücretli sinema gösterimi; sinema gündemi (Dune: Part Three, Avengers, Zelda fragmanı).
+### 3. Bu qatar filmindən heç kim qorxub qaçmayıb — 7/10 (yalnız BUGÜN 28 Ara)
+- **Trend:** 28 Ara 1895 Lumière kardeşlerin ilk ücretli sinema gösterimi (131. yıl); film/dizi kalıbı IG'de iyi (Hedviq).
 - **Seri:** Əslində? · **Kanca:** "Bu filmdən heç kim qorxub qaçmayıb!"
-- **Fakt:** "Seyirciler trenden kaçıştı" efsane; dönemin gazetelerinde panik haberi yok, film 28 Ara programında bile yoktu.
+- **Fakt:** "Seyirciler trenden kaçıştı" efsane; dönemin basınında panik haberi yok, film 28 Ara programında bile yoktu.
 - **Doğrulama:** https://en.wikipedia.org/wiki/L%27Arriv%C3%A9e_d%27un_train_en_gare_de_La_Ciotat · https://muse.jhu.edu/article/171125/summary
 - **Görsel:** İyi (film kamu malı). `old steam train station`, `vintage film projector`, `cinema audience`.
 
-### 5. Manchester City kilsə komandası kimi yaranıb — 6/10 (ideal 27–28 Ara)
-- **Trend:** Newcastle – Man City maçı AZ (500+) ve TR (20B+) aramalarında.
-- **Seri:** Bunu bilirdin? · **Kanca:** "Bu nəhəng klub kilsədə yaranıb!"
-- **Fakt:** 1880'de West Gorton'daki St. Mark's kilisesinin iki görevlisi, işsizlik döneminde gençleri çete kavgası ve içkiden uzak tutmak için bir futbol takımı kurdu: St Mark's (West Gorton).
-- **Doğrulama:** https://en.wikipedia.org/wiki/History_of_Manchester_City_F.C. · https://en.wikipedia.org/wiki/History_of_Manchester_City_F.C._(1880%E2%80%931928)
-- **Not:** #1 ile aynı gün ikisinden biri. **Görsel:** Orta. `football stadium night`, `old church england`, `soccer ball`.
+### 4. Arsenal əslində silah zavodunun komandası idi — 7/10 (ideal 28–29 Ara)
+- **Trend:** #1 ile aynı maç (AZ+TR). #1 ile aynı gün ikisinden biri.
+- **Seri:** Əslində? · **Kanca:** "Arsenal əslində silah zavodunun komandasıdır!"
+- **Fakt:** 1886'da Woolwich'teki Kraliyet Silah Fabrikası (Royal Arsenal) işçileri kurdu; ilk adı Dial Square, fabrika girişindeki güneş saatinden. Armadaki top bu yüzden. 1913'te kuzey Londra'ya (Highbury) taşındı.
+- **Doğrulama:** https://www.arsenal.com/history · https://en.wikipedia.org/wiki/History_of_Arsenal_F.C._(1886%E2%80%931966)
+- **Not:** "İlk kırmızı formayı Nottingham Forest verdi" hikâyesini KULLANMA — Wikipedia yanlış diyor. **Görsel:** Orta. `old cannon`, `sundial`, `old factory`, `football stadium`.
 
-### 6. Darvinin "iki illik" səyahəti beş il çəkdi — 6/10 (yalnız BUGÜN 27 Ara)
-- **Trend:** 27 Ara 1831 HMS Beagle'ın ayrılışı (195. yıl).
-- **Seri:** Bunu bilirdin? · **Fakt:** 2 yıl planlanan yolculuk ~5 yıl sürdü (Ara 1831–Eki 1836); ağır deniz tutması yüzünden vaktinin üçte ikisini karada geçirdi.
-- **Doğrulama:** https://www.amnh.org/exhibitions/darwin/trip/five.php
-- **Görsel:** İyi. `tall ship sailing stormy sea`, `galapagos tortoise`, `marine iguana`.
+### 5. Yeni ili ilk qarşılayan ada ilə son qarşılayan arasında 26 saat var — 7/10 (ideal 30–31 Ara)
+- **Trend:** IG/TikTok "What's your wish for 2027?" + yıl özeti trendleri; TR "31 Aralık yarım gün mü" aramaları.
+- **Seri:** Bunu bilirdin? · **Kanca:** "Yeni il bəzi yerlərə bir gün gec gəlir!"
+- **Fakt:** İlk Kiribati'nin Kiritimati adası (UTC+14), en son ABD'nin ıssız Baker ve Howland adaları (UTC−12): fark 26 saat. Kiritimati'de Yeni il = Bakü 31 Ara 14:00.
+- **Doğrulama:** https://www.worldatlas.com/articles/where-is-the-first-place-to-experience-new-year-s-eve.html · https://gulfnews.com/world/where-will-you-be-when-time-rings-in-the-new-year-1.500009068
+- **Görsel:** İyi. `new year fireworks`, `tropical island aerial`, `clock midnight`.
 
-### 7. Bu çiçək 100 milyon il muzey daşının içində gizlənib — 5/10
-- **Trend:** ScienceDaily 25 Ara. https://www.sciencedaily.com/releases/2026/12/261216074035.htm
-- **Fakt:** Smithsonian'da 1870–90'lardan beri duran Kansas taşında, başka fosil için yapılan mikro-BT taramasında pirinç tanesinden küçük (~1,5 mm) bir çiçek kalıbı bulundu (*Tomlinsoniella pedicellata*).
-- **Seri:** Gündəm · **Görsel:** Zayıf (BT görüntüsü durağan). `museum fossil`, `tiny flower macro`.
+### 6. İlk saqqız patenti dişləri təmizləmək üçün idi — 6/10 (yalnız BUGÜN 28 Ara)
+- **Trend:** 28 Ara 1869 ilk sakız patenti (US 98,304, William F. Semple).
+- **Seri:** Əslində? · **Kanca:** "İlk saqqız əslində diş təmizləyicisi idi!"
+- **Fakt:** Patent, kauçuk + tebeşir + meyan kökü tozu karışımını hem çiğnenen hem dişi "ovarak" temizleyen bir ürün olarak tarif ediyor.
+- **Doğrulama:** https://patents.google.com/patent/US98304A · https://todayinsci.com/Events/Patent/ChewingGum98304.htm
+- **Not:** Semple'ın diş hekimi olduğu ve ürünün satılmadığı doğrulanmadı — söyleme. **Görsel:** Orta. `chewing gum`, `bubble gum`, `teeth brushing`.
 
-### 8. Qütb gecəsində buzun altında heyvanlar aylarla yaşayır — 5/10
-- **Trend:** ScienceDaily 26 Ara (MOSAiC, Nature Ecology & Evolution). https://www.sciencedaily.com/releases/2026/12/261216074043.htm
-- **Fakt:** Arktik buzun altındaki ilk ~50 m'de zooplankton kışın aylarca karanlıkta sonbahar seviyesinde kalıyor: sonbaharda yağ depoluyor, metabolizmasını yavaşlatıyor.
-- **Seri:** Gündəm · **Görsel:** Orta. `krill underwater`, `under sea ice`, `polar night`.
+### 7. Bakının iki küləyi var: soyuq Xəzri, isti Gilavar — 5/10
+- **Trend:** TR "rüzgâr" 200B+ (fırtına uyarıları; aramanın bir kısmı başka anlamda olabilir).
+- **Seri:** Azərbaycan · **Kanca:** "Bakıda küləyin də adı var!"
+- **Fakt:** Xəzri Xəzərdən gələn soyuq şimal küləyi, bəzən 29 m/s-dən güclü; Gilavar cənubdan əsən isti külək, Xəzriyə qarşı.
+- **Doğrulama:** https://en.wikipedia.org/wiki/Khazri · https://en.wikipedia.org/wiki/Gilavar
+- **Görsel:** Orta. `baku`, `caspian sea waves wind`, `wind trees storm`.
 
 ## Elenenler (kısa)
-- AZ: деньги/borc, Rusiya/Путин/Верховный суд, снос. TR: emekli maaşı, akaryakıt, deprem, kayyım/tutuklu, Deniz Baysal/ünlü haberleri, covid salgını. virlo: Clint Eastwood ölümü, Maradona davası, Netanyahu–Trump, Avustralya sıcak dalgası.
+- AZ: землетрясение, Aeroflot, Tarasova, işçi. TR: memur zammı, kira artışı, Dendias, siyaset, ünlü nişanı. ScienceDaily: tansiyon/kanser/otizm testleri (sağlık), mumya laneti (sağlık iddiası), Webb kuasarı (Kasım'da elenmişti).
 
 ## Önceki günlerden kullanılmamış iyi adaylar
 - Bazilisk əslində suda qaçan kərtənkələdir — 7/10 (HP dizisi sürüyor) · https://www.nationalgeographic.com/animals/article/news-jesus-lizards-basilisks-walk-water
 - Nərvalın "buynuzu" əslində dişdir — 7/10 · https://www.smithsonianmag.com/smithsonian-institution/does-narwhals-majestic-tusk-have-point-180964245/
-- Qrenlandiyanın adı əslində reklam hiyləsidir — 6/10 (balina videosundan 1–2 gün sonra) · https://www.snopes.com/fact-check/greenland-called-green-land/
-- Yetim fil balasını xalası əmizdirdi — 5/10 (28 Ara'ya kadar) · https://www.sciencedaily.com/releases/2026/12/261212075410.htm
-- NASA Ay torpağını 50 il açmadan saxladı (Apollo 17, 73001) — 5/10 (28 Ara'ya kadar) · https://www.nasa.gov/general/fifty-years-later-curators-unveil-one-of-last-sealed-apollo-samples
+- Qrenlandiyanın adı əslində reklam hiyləsidir — 6/10 · https://www.snopes.com/fact-check/greenland-called-green-land/
+- Manchester City kilsə komandası kimi yaranıb — 5/10 (Premier Lig haftası sürüyor) · https://en.wikipedia.org/wiki/History_of_Manchester_City_F.C.
+- Bu çiçək 100 milyon il muzey daşının içində gizlənib — 5/10 · https://www.sciencedaily.com/releases/2026/12/261216074035.htm
