@@ -1,0 +1,22 @@
+{
+  "title": "Qaliley Neptunu görüb, amma tanımayıb",
+  "series": "Bunu bilirdin?",
+  "style": "native",
+  "hook": "Qaliley Neptunu görüb, amma tanımayıb",
+  "hook_emoji": "🔭",
+  "palette": [[10, 25, 60], [5, 8, 20]],
+  "scenes": [
+    {"text": "Neptunu ilk dəfə Qaliley görüb, amma tanımayıb.", "emoji": ["🪐"], "query": "neptune planet", "source": "nasa",
+     "b3d": {"template": "planets", "shot": "neptune"}},
+    {"text": "Bu, dörd yüz on dörd il əvvəl, məhz bu gün olub.", "emoji": ["🔭"], "query": "old telescope night sky",
+     "b3d": {"template": "planets", "shot": "telescope"}},
+    {"text": "Səbəb: o, teleskopla Yupiterin peyklərini izləyirdi.", "emoji": ["🌕"], "query": "jupiter planet moons", "source": "nasa",
+     "b3d": {"template": "planets", "shot": "jupiter"}},
+    {"text": "Yanındakı solğun nöqtəni isə adi ulduz sanıb.", "emoji": ["⭐"], "query": "stars night sky",
+     "b3d": {"template": "planets", "shot": "dot"}},
+    {"text": "Neptun rəsmi olaraq yalnız min səkkiz yüz qırx altıda tapıldı.", "emoji": ["🔵"], "query": "neptune voyager", "source": "nasa",
+     "b3d": {"template": "planets", "shot": "crescent"}},
+    {"text": "Yəni bu planet düz iki yüz otuz dörd il gözdən qaçıb.", "emoji": ["🌌"], "query": "neptune planet", "source": "nasa",
+     "b3d": {"template": "planets", "shot": "pullback"}}
+  ]
+}

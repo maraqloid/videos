@@ -18,7 +18,7 @@
 - **Doğrulama:** https://en.wikipedia.org/wiki/The_Crystal_Palace · https://www.nbcsports.com/soccer/news/ever-wonder-if-crystal-palace-are-named-after-a-palace
 - **Not:** Dünkü video da futboldu (Anfield) — bu, futboldan çok bina/bitki hikâyesi; logo/forma gösterme. Tek rakam kullan (293 000 şüşə). **Görsel:** İyi. `giant water lily`, `victoria amazonica`, `glass greenhouse`, `football stadium crowd`.
 
-### 2. Neptunu ilk Qaliley görüb, amma ulduz sanıb — 7/10 (yalnız BUGÜN 28 Ara)
+### 2. Neptunu ilk Qaliley görüb, amma ulduz sanıb — 7/10 (yalnız BUGÜN 28 Ara) — KULLANILDI 2026-12-28
 - **Trend:** 27/28 Aralık 1612 gecesi Galileo Neptün'ü çizdi (414. yıl). Uzay YT'de en iyi kategori (insights).
 - **Seri:** Bunu bilirdin? · **Kanca:** "Qaliley Neptunu görüb, amma tanımayıb!"
 - **Fakt:** Galileo Jüpiter'i izlerken yanındaki "yıldızı" 28 Ara 1612 ve 28 Oca 1613'te çizdi; resmî keşif 1846'da Galle (Le Verrier/Adams hesaplarıyla) — yani gezegen 234 yıl "gözden kaçtı".
