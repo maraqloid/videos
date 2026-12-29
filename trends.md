@@ -11,7 +11,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Canavarlar Aya ulumur — 8/10 (29–31 Ara; Werwulf İngiltere'de 1 Ocak)
+### 1. Canavarlar Aya ulumur — 8/10 — KULLANILDI 2026-12-29 (29–31 Ara; Werwulf İngiltere'de 1 Ocak)
 - **Trend:** Robert Eggers'ın kurt adam filmi *Werwulf* 25 Ara'da çıktı, gişede 4. ($20M); konu: "her dolunayda kurda dönüşen adam". Gişe: https://editorial.rottentomatoes.com/article/weekend-box-office-avengers-doomsday-week-2/ · https://en.wikipedia.org/wiki/Werwulf
 - **Seri:** Əslində? · **Kanca:** "Canavarlar əslində Aya ulumur!"
 - **Fakt:** Ulumayla Ay evresi arasında ilişki yok (zoolog Arik Kershenbaum: "efsane"). Kurtlar sürüyü bulmak, bölge sınırını bildirmek ve bağ kurmak için ulur; ses açık arazide ~16 km'ye ulaşır. Başı yukarı kaldırmak sesi uzağa taşır.

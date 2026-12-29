@@ -1,0 +1,76 @@
+{
+  "title": "Canavarlar əslində Aya ulamır",
+  "series": "Əslində?",
+  "style": "native",
+  "hook": "Canavarlar əslində Aya ulamır",
+  "hook_emoji": "🐺",
+  "palette": [
+    [
+      40,
+      55,
+      85
+    ],
+    [
+      10,
+      15,
+      30
+    ]
+  ],
+  "scenes": [
+    {
+      "text": "Canavarlar əslində Aya ulamır!",
+      "emoji": [
+        "🐺"
+      ],
+      "query": "wolf howling snow",
+      "pixabay_id": 387951,
+      "focus_x": 0.56
+    },
+    {
+      "text": "Bu məşhur şəkil sadəcə nağıllardan qalıb.",
+      "emoji": [
+        "🌕",
+        "🐺"
+      ],
+      "query": "wolf howling moon",
+      "pixabay_id": 49709,
+      "focus_x": 0.38
+    },
+    {
+      "text": "Səbəb: bu səslə dağılmış sürünü toplayırlar.",
+      "emoji": [
+        "🐺"
+      ],
+      "query": "wolf pack forest",
+      "pixabay_id": 114722,
+      "focus_x": 0.78
+    },
+    {
+      "text": "Həm də yad sürülərə deyirlər: bura bizimdir.",
+      "emoji": [
+        "🐺"
+      ],
+      "query": "wolf pair forest",
+      "pixabay_id": 62374,
+      "focus_x": 0.62
+    },
+    {
+      "text": "Bu səs on altı kilometrə qədər eşidilir.",
+      "emoji": [
+        "🌲"
+      ],
+      "query": "wolf snow forest",
+      "pixabay_id": 108482,
+      "focus_x": 0.65
+    },
+    {
+      "text": "Başlarını yuxarı qaldırırlar ki, səs uzağa getsin, Aya görə yox.",
+      "emoji": [
+        "🌕"
+      ],
+      "query": "moon full night",
+      "pixabay_id": 218016,
+      "focus_x": 0.3
+    }
+  ]
+}
