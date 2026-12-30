@@ -1,0 +1,16 @@
+{
+  "title": "Samoada 30 dekabr heç olmayıb",
+  "series": "Bunu bilirdin?",
+  "style": "native",
+  "hook": "Bu ölkədə 30 dekabr heç olmayıb",
+  "hook_emoji": "😳",
+  "palette": [[30, 90, 140], [10, 20, 40]],
+  "scenes": [
+    {"text": "İki min on birdə Samoada otuz dekabr heç olmayıb!", "emoji": ["🌴"], "query": "calendar page flip", "pixabay_id": 197973, "focus_x": 0.6},
+    {"text": "İnsanlar cümə axşamı yatıb, şənbə günü oyanıb.", "emoji": ["⏰"], "query": "alarm clock bedroom", "pixabay_id": 224421, "focus_x": 0.45},
+    {"text": "Səbəb: ölkə tarix xəttinin o biri tərəfinə keçib.", "emoji": ["🌏"], "query": "samoa flag", "pixabay_id": 362069, "focus_x": 0.3},
+    {"text": "Ki, Avstraliya ilə eyni gündə işləsin.", "emoji": ["🇦🇺"], "query": "sydney aerial", "pixabay_id": 214822, "focus_x": 0.5},
+    {"text": "İndi Samoa Yeni ili ilk qarşılayanlardandır.", "emoji": ["🎆"], "query": "fireworks night sky", "pixabay_id": 134017, "focus_x": 0.5},
+    {"text": "Min səkkiz yüz doxsan ikidə isə bir günü iki dəfə yaşayıblar.", "emoji": ["🌴"], "query": "palm beach sunrise", "pixabay_id": 23070, "focus_x": 0.4}
+  ]
+}

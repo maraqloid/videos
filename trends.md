@@ -23,7 +23,7 @@
 - **Doğrulama:** https://www.foxweather.com/learn/learn-world-sound-different-after-snowstorm · https://www.accuweather.com/en/weather-news/why-does-it-become-so-quiet-after-a-fresh-snowfall/70000676
 - **Not:** "Qar əslində ağ deyil" 7 Ara'da yapıldı — farklı açı, ama ilk sahnede ağ-renk tekrarından kaçın. **Görsel:** Çok iyi. `snowfall forest quiet`, `snow falling street night`, `snowflakes slow motion`, `snowy village`.
 
-### 3. Yeni il bəzi yerlərə 26 saat gec gəlir — 7/10 (bugün–31 Ara son şans)
+### 3. Yeni il bəzi yerlərə 26 saat gec gəlir — 7/10 (bugün–31 Ara son şans) — KULLANILDI 2026-12-30 (Samoa 30 dekabr açısı)
 - **Trend:** Yılbaşı gündemi (TR "tatil", "köprü"; IG/TikTok "wish for 2027").
 - **Seri:** Bunu bilirdin? · **Kanca:** "Yeni il bəzi yerlərə bir gün gec gəlir!"
 - **Fakt:** İlk Kiribati'nin Kiritimati adası (UTC+14 = Bakü 31 Ara 14:00); en son ABD'nin ıssız Baker ve Howland adaları (UTC−12). Fark 26 saat.
