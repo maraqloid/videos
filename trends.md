@@ -1,66 +1,67 @@
-# Trend adayları — 30 Aralık 2026 (Çərşənbə, Bakü)
+# Trend adayları — 31 Aralık 2026 (Cümə axşamı, Bakü)
 
 ## Kaynaklar
-- ✅ Google Trends TR (web sayfası, 24 saat): **kar yağışı 200B+**, ösym kılavuz 100B+, barış alper yılmaz, hull city–leeds, fenerbahçe–panathinaikos, everton–man city, susuz yaz, survivor, tatil/köprü, akaryakıt zam → yalnız kar yağışı uygun
-- ✅ ScienceDaily (29 Ara): **Velociraptor'da 3 yeni tür**, zombi-mantar (Last of Us), Apollo taşları ve okyanuslar, Ngogo şempanze "savaşı" (şiddet, elendi), sağlık başlıkları (elendi)
-- ✅ WebSearch: Velociraptor/Jurassic Park haberleri (Smithsonian, NatGeo, ThePrint), yıldönümleri (Luna 1, Braille)
-- ❌ Google Trends RSS (AZ/TR/US), Google Trends AZ web, trends24 AZ/TR, getdaytrends: WebFetch izni yok (onay zaman aşımı)
-- ❌ virlo.ai: son günler için tarihli trend yok (önbellek 28 Ara); X/IG/TikTok/AZ sosyal aramaları güncel liste vermedi
+- ✅ Google Trends TR (web, 24 saat): **yılbaşı 100B+**, **31 aralık 20B+**, yeraltı 29. bölüm 100B+, aston villa–liverpool 20B+, man utd–sunderland, fulham–arsenal, **güney atlantik anomalisi 5B+**, siyaset/ekonomi/kaza başlıkları (elendi)
+- ✅ Google Trends US (web, 24 saat): kolej futbolu + NBA maçları, aston villa vs liverpool 200B+, **rose parade 50B+**, pro bowl 2027
+- ⚠️ Google Trends AZ (web): yalnız 26 Eki önbelleği geldi — güncel değil, kullanılmadı
+- ✅ ScienceDaily (30 Ara): Mars'ta yüzeyin mm altında yaşam olasılığı, **Yeni yıl kararları çalışması**, çilek yaprağı–Parkinson (sağlık, elendi)
+- ✅ virlo.ai (29 Ara): "Mommy say me fat… fluffy" (evcil hayvan), "2026 Travel Wrapped", "What's your wish for 2027?", Gojo/Jujutsu Kaisen
+- ❌ Google Trends RSS (AZ/TR/US), trends24 AZ/TR, getdaytrends: WebFetch izni yok (onay zaman aşımı). X/AZ sosyal aramaları güncel liste vermedi.
 
 ## Adaylar (puana göre)
 
-### 1. Velociraptor əslində hinduşka boyda idi — 8/10 (30 Ara–2 Oca)
-- **Trend:** ScienceDaily 29 Ara: "Velociraptor üç yeni türü saklıyormuş" (PNAS, 7 Ara; 4 tür, biri yeni cins *Pterolestes*). Jurassic Park/World ünü üzerinden haberler sürüyor. https://www.sciencedaily.com/news/top/science · https://smithsonianmag.com/smart-news/these-iconic-fearsome-velociraptors-may-have-belonged-to-four-different-species-according-to-new-research-180990010
-- **Seri:** Əslində? · **Kanca:** "Velociraptor əslində hinduşka boyda idi!"
-- **Fakt:** Gerçek Velociraptor hindi büyüklüğündeydi ve tüylüydü (2007'de kol kemiğinde tüy düğümleri bulundu); filmdeki dev "raptor"lar aslında başka bir türe, *Deinonychus*'a dayanıyor. Ayak pençesi 6,5 cm'den uzun.
-- **Doğrulama:** https://www.nhm.ac.uk/discover/velociraptor-facts.html · https://www.discovermagazine.com/the-sciences/the-real-life-inspiration-behind-the-jurassic-park-velociraptors
-- **Not:** insights'taki en iyi kalıp (film + hayvan + "əslində", Hedviq). Film görüntüsü KULLANMA. Tek rakam (6,5 sm) yeter. **Görsel:** Orta — gerçek dinozor videosu yok; `wild turkey walking`, `bird feathers close up`, `dinosaur fossil skeleton museum`, `gobi desert`, `eagle claw`. 3D şablon da düşünülebilir.
+### 1. Sentyabr əslində "yeddinci ay" deməkdir — 8/10 (31 Ara–2 Oca)
+- **Trend:** TR "yılbaşı" 100B+ ve "31 aralık" 20B+ (1. sıra), US "new year's eve"; IG/TikTok "wish for 2027".
+- **Seri:** Əslində? · **Kanca:** "Yeni il əslində martda başlayırdı!"
+- **Fakt:** İlk Roma takvimi 10 ay/304 gündü ve Mart'la başlıyordu; bu yüzden September (*septem* = 7) 7., December (*decem* = 10) 10. aydı. 1 Ocak başlangıcı Sezar'ın reformuyla (MÖ 45) geldi, birçok yerde ancak 1582 Gregoryen reformuyla oturdu.
+- **Doğrulama:** https://www.nationalgeographic.com/history/article/the-new-year-once-started-in-march-heres-why · https://www.history.com/articles/new-year-march-ancient-rome
+- **Görsel:** Çok iyi. `new year fireworks`, `calendar pages flipping`, `roman colosseum`, `ancient rome ruins`, `spring flowers blooming`.
 
-### 2. Qar yağanda dünya niyə susur? — 7/10 (30 Ara–3 Oca)
-- **Trend:** Google Trends TR "kar yağışı" 200B+ (1. sıra); AZ dağlık bölgelerde kış.
-- **Seri:** Bunu bilirdin? · **Kanca:** "Təzə qar səsləri udur!"
-- **Fakt:** Taze, kabarık kar kristalleri arasındaki boşluklarla sesi emer (emilim katsayısı ~0,6; 1 = tam emer), bu yüzden kar yağınca ortalık sessizleşir. Kar eriyip yeniden donunca tersine sesi yansıtır.
-- **Doğrulama:** https://www.foxweather.com/learn/learn-world-sound-different-after-snowstorm · https://www.accuweather.com/en/weather-news/why-does-it-become-so-quiet-after-a-fresh-snowfall/70000676
-- **Not:** "Qar əslində ağ deyil" 7 Ara'da yapıldı — farklı açı, ama ilk sahnede ağ-renk tekrarından kaçın. **Görsel:** Çok iyi. `snowfall forest quiet`, `snow falling street night`, `snowflakes slow motion`, `snowy village`.
+### 2. Hubble Yer üzərindəki bir "dəlik"dən keçəndə kor olur — 7/10 (31 Ara–2 Oca)
+- **Trend:** TR Google "güney atlantik anomalisi" 5B+; TR medyasında 30 Ara'da "NASA izliyor, büyüyor" haberleri. https://www.sporx.com/guney-atlantik-anomalisi-nedir-tehlikeli-mi-dunya-nin-manyetik-alani-neden-zayifliyor-turkiye-yi-etkiler-mi-SXHBQ1189435SXQ
+- **Seri:** Gündəm · **Kanca:** "Hubble bu bölgənin üstündə kor olur!"
+- **Fakt:** Güney Amerika ile Afrika arasında manyetik kalkan zayıf; yüklü parçacıklar alçak yörüngeye iniyor. Hubble bu bölgede veri toplayamıyor, ISS'de uzay yürüyüşü planlanmıyor, uydular cihazlarını kapatıyor. ESA Swarm: 2014'ten beri yaklaşık yarım Avrupa kadar büyüdü. Yerdekilere zararı yok.
+- **Doğrulama:** https://www.sciencefocus.com/space/bermuda-triangle-of-space · https://en.wikipedia.org/wiki/South_Atlantic_Anomaly
+- **Not:** "Uzayın Bermuda üçgeni" lakabı kanca için güçlü. Uzay: 28 Ara Neptün yapıldı, ama bu Yer/manyetik alan. Tek rakam yeter. **Görsel:** İyi. NASA `earth from space`, `hubble telescope orbit`, `international space station`, `aurora borealis`, `satellite orbit earth`.
 
-### 3. Yeni il bəzi yerlərə 26 saat gec gəlir — 7/10 (bugün–31 Ara son şans) — KULLANILDI 2026-12-30 (Samoa 30 dekabr açısı)
-- **Trend:** Yılbaşı gündemi (TR "tatil", "köprü"; IG/TikTok "wish for 2027").
-- **Seri:** Bunu bilirdin? · **Kanca:** "Yeni il bəzi yerlərə bir gün gec gəlir!"
-- **Fakt:** İlk Kiribati'nin Kiritimati adası (UTC+14 = Bakü 31 Ara 14:00); en son ABD'nin ıssız Baker ve Howland adaları (UTC−12). Fark 26 saat.
-- **Doğrulama:** https://www.worldatlas.com/articles/where-is-the-first-place-to-experience-new-year-s-eve.html · https://gulfnews.com/world/where-will-you-be-when-time-rings-in-the-new-year-1.500009068
-- **Görsel:** İyi. `new year fireworks`, `tropical island aerial`, `clock midnight`.
+### 3. Yeni il qərarlarının çoxu əslində tutulur — 7/10 (31 Ara–3 Oca)
+- **Trend:** Yılbaşı + ScienceDaily 30 Ara "Do New Year's Resolutions Really Work?" (PLOS ONE, 4 Ara 2026; İsveç, 12 ay takip).
+- **Seri:** Əslində? · **Kanca:** "Yeni il qərarları əslində alınır!"
+- **Fakt:** Yıl sonunda yanıt verenlerin %59'u kararlarına büyük ölçüde hâlâ uyuyordu; hedefi ölçülebilir (SMART) koyanlarda ~%70. ("Kararların %90'ı çöker" kalıbının tersi.)
+- **Doğrulama:** https://neurosciencenews.com/new-years-resolutions-persistence-psychology-32517/ · https://www.sciencedaily.com/breaking/
+- **Not:** Sağlık iddiası değil, davranış çalışması. Tek rakam (%59). **Görsel:** İyi. `writing notebook goals`, `running morning`, `new year fireworks`, `checklist pen`.
 
-### 4. Yüz il əvvəl tək qalaktika bizimki sanılırdı — 7/10 (ideal 31 Ara–1 Oca)
-- **Trend:** 1 Ocak 1925: Hubble'ın Andromeda bulgusu AAS'ta okundu (102. yıl); Yeni il günü.
+### 4. Yüz il əvvəl tək qalaktika bizimki sanılırdı — 7/10 (ideal 1 Oca)
+- **Trend:** 1 Ocak 1925 Hubble'ın Andromeda bulgusu AAS'ta okundu; Yeni il günü.
 - **Seri:** Bunu bilirdin? · **Kanca:** "Yüz il əvvəl tək qalaktika bizimki sanılırdı!"
-- **Fakt:** Hubble, Andromeda'daki Sefeid yıldızı V1 ile onun Samanyolu dışında olduğunu gösterdi. Bugün 2 trilyona kadar galaksi tahmin ediliyor. (Sunumu Henry Norris Russell okudu.)
-- **Doğrulama:** https://www.space.com/the-universe/100-years-ago-edwin-hubble-proved-our-milky-way-galaxy-isnt-alone · https://discovermagazine.com/the-sciences/january-1-1925-the-day-we-discovered-the-universe
-- **Görsel:** Çok iyi. NASA `andromeda galaxy`, `hubble deep field zoom`, `milky way timelapse`. (Uzay: 28 Ara Neptün yapıldı — haftada 1 kuralına dikkat.)
+- **Fakt:** Andromeda'daki Sefeid V1 ile Samanyolu dışında olduğu gösterildi; bugün 2 trilyona kadar galaksi tahmini.
+- **Doğrulama:** https://www.space.com/the-universe/100-years-ago-edwin-hubble-proved-our-milky-way-galaxy-isnt-alone
+- **Görsel:** Çok iyi. NASA `andromeda galaxy`, `hubble deep field zoom`. (#2 ile aynı hafta uzay — ikisinden biri.)
 
-### 5. Aya gedən ilk zond Aya çatmadı, "süni planet" oldu — 6/10 (ideal 1–2 Oca)
-- **Trend:** 2 Ocak 1959 Luna 1 fırlatıldı (68. yıl).
-- **Seri:** Əslində? · **Kanca:** "Aya göndərilən zond Günəşin peyki oldu!"
-- **Fakt:** Luna 1 Ay'a çarpmak için gönderildi; anten yönlendirmesindeki 2 derecelik hata yüzünden Ay'ı 5 000–7 500 km farkla ıskaladı ve Güneş yörüngesine girdi → "ilk yapay gezegen". Dünya'nın çekiminden kurtulan ilk araç.
-- **Doğrulama:** https://www.astronomy.com/today-in-the-history-of-astronomy/today-in-the-history-of-astronomy-the-first-craft-leaves-the-bounds-of-earths-gravity/ · https://Www.Wikipedia.org/wiki/Luna_1
-- **Görsel:** Orta-iyi. NASA `rocket launch`, `moon orbit`, `sun space`; planets 3D şablonu uygun.
+### 5. Futbol liqasını bir parça satıcısı icad edib — 6/10 (31 Ara–1 Oca)
+- **Trend:** "aston villa – liverpool" TR 20B+, US 200B+.
+- **Seri:** Bunu bilirdin? · **Kanca:** "Futbol liqasını bir parça satıcısı yaradıb!"
+- **Fakt:** Aston Villa yöneticisi, kumaşçı William McGregor 2 Mart 1888'de kulüplere mektup yazıp düzenli fikstürlü lig önerdi; Eylül 1888'de 12 kulüple dünyanın ilk futbol ligi başladı.
+- **Doğrulama:** https://en.wikipedia.org/wiki/William_McGregor_(football) · https://www.avfc.co.uk/club/history/mcgregor
+- **Not:** 27 Ara Anfield/Everton (İngiliz futbol tarihi) yapıldı — spor haftada 1. **Görsel:** Orta-iyi. `football stadium crowd`, `soccer ball kick`, `old letter writing`, `fabric shop`.
 
-### 6. Brayl əlifbası əslində ordu üçün "gecə yazısı"ndan doğub — 6/10 (ideal 3–4 Oca)
-- **Trend:** 4 Ocak Dünya Braille Günü (BM).
-- **Seri:** Əslində? · **Kanca:** "Korlar əlifbası əslində əsgər şifrəsindən doğub!"
-- **Fakt:** Yüzbaşı Charles Barbier, karanlıkta sessizce okunabilen 12 noktalı askerî "gece yazısı"nı tasarladı, ordu reddetti. 3 yaşında kör olan Louis Braille, 15 yaşında bunu 6 noktaya indirdi (1824).
-- **Doğrulama:** https://www.history.com/news/louis-braille-reading-writing-system-blind · https://www.nationalgeographic.com/history/article/louis-braille-writing-system-creator
-- **Görsel:** İyi. `braille reading hands`, `fingers braille book`, `night candle writing`.
+### 6. ABŞ-da 80 ildən sonra ilk yeni quru məməlisi tapıldı — 6/10 (bu hafta)
+- **Trend:** 17 Ara: Colorado'da *Sorex miipuvuchi* (Ute dilinde "minik"); NPR 30 Ara "2026'nın hayvan keşifleri" listesinde.
+- **Seri:** Gündəm · **Kanca:** "ABŞ-da 80 ildə ilk yeni məməli!"
+- **Fakt:** Kuzey Amerika'nın en küçük sivri faresi; 2012'de böcek tuzağında yakalandı, kafatası + genetikle yeni tür olduğu 2026'da doğrulandı (Journal of Mammalogy).
+- **Doğrulama:** https://www.cp24.com/news/world/2026/12/17/scientists-discover-the-first-new-land-mammal-in-the-us-in-more-than-80-years/
+- **Görsel:** Zayıf-orta. `shrew`, `mouse forest floor`, `rocky mountains forest`. Sivri fare videosu az.
 
-### 7. Bu ulduz axınının bürcü artıq yoxdur (Kuadrantidlər) — 6/10 (ideal 2–3 Oca; zirve 4 Oca 07:25 Bakü)
-- **Fakt:** Ad, 1922'de IAU listesine alınmayan Quadrans Muralis takımyıldızından; kaynak asteroit 2003 EH1. · https://science.nasa.gov/solar-system/meteors-meteorites/Quadrantids/
-- **Görsel:** İyi. `meteor shower`, `shooting star night sky`. (Geminid 12 Ara'da yapıldı — benzer.)
+### 7. Aya gedən ilk zond Aya çatmadı, "süni planet" oldu — 6/10 (ideal 2 Oca)
+- **Fakt:** Luna 1 (2 Oca 1959) Ay'ı 5 000–7 500 km farkla ıskaladı, Güneş yörüngesine girdi. · https://www.astronomy.com/today-in-the-history-of-astronomy/today-in-the-history-of-astronomy-the-first-craft-leaves-the-bounds-of-earths-gravity/
+- **Görsel:** Orta-iyi. NASA `rocket launch`, `moon orbit`; planets 3D şablonu.
 
 ## Elenenler (kısa)
-- ÖSYM kılavuz, emekli maaşı, akaryakıt zammı (ekonomi/idari), Barış Alper/Gedson/Diego Carlos (transfer), maç sonuçları (Everton–City, Hull–Leeds, Benfica–Sporting, FB–Panathinaikos), Susuz Yaz/Survivor (dizi, açı yok), Ngogo şempanze savaşı (şiddet), sağlık başlıkları, Apollo taşları (açı çok teknik), zombi-mantar (dünkü aday, 30 Ara sonrası eskir).
+- Erdoğan/YÖK/mevduat sigortası/savaş uçağı (siyaset-idari), Erzurum kaza, Önder Aksakal/Bardakcı/Enciso/Balogun (transfer), maç sonuçları, Yeraltı/Anne Yarısı (dizi, açı yok), çilek yaprağı–Parkinson ve eritritol (sağlık), Mars yeraltı yaşamı (spekülatif), Rose Parade (her santim çiçek/tohum/kabukla kaplı olmalı — ABD'ye özgü, 5/10).
 
 ## Önceki günlerden kullanılmamış iyi adaylar
-- Bazilisk əslində suda qaçan kərtənkələdir — 7/10 (HP dizisi sürüyor) · https://www.nationalgeographic.com/animals/article/news-jesus-lizards-basilisks-walk-water
+- Velociraptor əslində hinduşka boyda idi — 8/10 · https://www.nhm.ac.uk/discover/velociraptor-facts.html
+- Qar yağanda dünya niyə susur? — 7/10 · https://www.foxweather.com/learn/learn-world-sound-different-after-snowstorm
+- Bazilisk əslində suda qaçan kərtənkələdir — 7/10 · https://www.nationalgeographic.com/animals/article/news-jesus-lizards-basilisks-walk-water
 - Nərvalın "buynuzu" əslində dişdir — 7/10 · https://www.smithsonianmag.com/smithsonian-institution/does-narwhals-majestic-tusk-have-point-180964245/
-- Qrenlandiyanın adı əslində reklam hiyləsidir — 6/10 · https://www.snopes.com/fact-check/greenland-called-green-land/
-- Bakının iki küləyi: soyuq Xəzri, isti Gilavar — 5/10 · https://en.wikipedia.org/wiki/Khazri
-- "The Last of Us" zombi göbələyi real — 5/10 (ScienceDaily 29 Ara) · https://www.nationalgeographic.com/animals/article/cordyceps-zombie-fungus-takes-over-ants
+- Brayl əlifbası əsgər "gecə yazısı"ndan doğub — 6/10 (4 Oca) · https://www.history.com/news/louis-braille-reading-writing-system-blind
