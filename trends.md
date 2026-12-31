@@ -10,7 +10,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Sentyabr əslində "yeddinci ay" deməkdir — 8/10 (31 Ara–2 Oca)
+### 1. Sentyabr əslində "yeddinci ay" deməkdir — 8/10 (31 Ara–2 Oca) — KULLANILDI 2026-12-31
 - **Trend:** TR "yılbaşı" 100B+ ve "31 aralık" 20B+ (1. sıra), US "new year's eve"; IG/TikTok "wish for 2027".
 - **Seri:** Əslində? · **Kanca:** "Yeni il əslində martda başlayırdı!"
 - **Fakt:** İlk Roma takvimi 10 ay/304 gündü ve Mart'la başlıyordu; bu yüzden September (*septem* = 7) 7., December (*decem* = 10) 10. aydı. 1 Ocak başlangıcı Sezar'ın reformuyla (MÖ 45) geldi, birçok yerde ancak 1582 Gregoryen reformuyla oturdu.

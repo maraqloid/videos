@@ -1,0 +1,16 @@
+{
+  "title": "Dekabr əslində onuncu ay deməkdir",
+  "series": "Əslində?",
+  "style": "native",
+  "hook": "Dekabr əslində onuncu ay deməkdir",
+  "hook_emoji": "🤯",
+  "palette": [[120, 40, 90], [15, 10, 30]],
+  "scenes": [
+    {"text": "Dekabr adı latınca on rəqəmindən gəlir!", "emoji": ["🎆"], "query": "fireworks celebration night", "pixabay_id": 187509, "focus_x": 0.5},
+    {"text": "Səbəb: qədim Romada il martda başlayırdı.", "emoji": ["🏛️"], "query": "colosseum rome aerial", "pixabay_id": 358674, "focus_x": 0.3},
+    {"text": "İlk Roma təqvimində cəmi on ay vardı.", "emoji": ["🗓️"], "query": "calendar page flipping", "pixabay_id": 197974, "focus_x": 0.3},
+    {"text": "Sentyabr yeddinci, oktyabr səkkizinci ay idi.", "emoji": ["🍂"], "query": "autumn falling leaves", "pixabay_id": 51961, "focus_x": 0.5},
+    {"text": "Yanvar və fevral sonradan əlavə olundu.", "emoji": ["❄️"], "query": "snow winter forest", "pixabay_id": 142579, "focus_x": 0.5},
+    {"text": "Yəni bu gecə əslində onuncu ay başa çatır.", "emoji": ["🎆"], "query": "fireworks night sky", "pixabay_id": 134017, "focus_x": 0.5}
+  ]
+}
