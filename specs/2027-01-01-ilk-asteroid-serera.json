@@ -1,0 +1,23 @@
+{
+  "title": "İlk asteroid yeni ilin ilk gecəsində tapılıb",
+  "series": "Bunu bilirdin?",
+  "style": "native",
+  "hook": "İlk asteroid yeni ilin ilk gecəsində tapılıb",
+  "hook_emoji": "🤯",
+  "display_map": {"Piatsi": "PIAZZI"},
+  "palette": [[20, 20, 30], [5, 5, 12]],
+  "scenes": [
+    {"text": "İlk asteroid məhz yeni ilin ilk gecəsində tapılıb.", "emoji": ["☄️"], "query": "ceres dwarf planet", "source": "nasa",
+     "b3d": {"template": "planets", "shot": "ceres"}},
+    {"text": "Bu, iki yüz iyirmi altı il əvvəl, məhz bu gün olub.", "emoji": ["🔭"], "query": "old telescope night sky",
+     "b3d": {"template": "planets", "shot": "telescope"}},
+    {"text": "Astronom Piatsi ulduzların arasında yer dəyişən nöqtə gördü.", "emoji": ["⭐"], "query": "stars night sky",
+     "b3d": {"template": "planets", "shot": "spot"}},
+    {"text": "Əvvəl onu Marsla Yupiter arasında yeni planet sandılar.", "emoji": ["🪐"], "query": "asteroid belt jupiter", "source": "nasa",
+     "b3d": {"template": "planets", "shot": "belt"}},
+    {"text": "Sonra orada minlərlə belə daş tapıldı.", "emoji": ["🌑"], "query": "asteroid belt", "source": "nasa",
+     "b3d": {"template": "planets", "shot": "rocks"}},
+    {"text": "Bu gün Serera həm ilk asteroid, həm də cırtdan planetdir.", "emoji": ["🌌"], "query": "ceres dwarf planet", "source": "nasa",
+     "b3d": {"template": "planets", "shot": "cerespull"}}
+  ]
+}

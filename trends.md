@@ -31,7 +31,7 @@
 - **Doğrulama:** https://www.goodreads.com/author_blog_posts/1834408-inklings-q-a-how-did-tolkien-first-begin-writing-the-hobbit-a-tolk · https://www.kirkusreviews.com/news-and-features/articles/there-and-back-again-hobbits-tale
 - **Görsel:** Orta. Film görüntüsü yok → `green hills countryside`, `new zealand landscape`, `writing pen paper`, `old book pages`, `round wooden door`.
 
-### 4. İlk asteroid yeni ilin ilk gecəsində tapıldı — 7/10 (yalnız 1 Oca)
+### 4. İlk asteroid yeni ilin ilk gecəsində tapıldı — 7/10 (yalnız 1 Oca) — KULLANILDI 2027-01-01
 - **Trend:** "yeni yılın ilk günü" TR 100B+; 1 Oca 1801 Ceres keşfi.
 - **Seri:** Bunu bilirdin? · **Kanca:** "İlk asteroid yeni il gecəsi tapıldı!"
 - **Fakt:** Piazzi 1 Ocak 1801'de Ceres'i buldu; önce "kayıp gezegen" ilan edildi, sonra asteroit sayıldı, 2006'da IAU cüce gezegen yaptı.

@@ -227,6 +227,117 @@ elif SHOT == "pullback":
     planet("Neptune", "neptune.jpg", 1.0, (0, 0, 0), spin_deg=10, tilt=28, rim=NEP_RIM)
     sun((-0.8, -0.9, 0.3), 4.5)
     cam_path((0.5, -5.0, 0.5), (6, -140, 20), (0, 0, 0), lens=50)
+elif SHOT in ("ceres", "spot", "belt", "rocks", "cerespull"):
+    # Ceres: dark grey cratered dwarf planet (albedo ~0.09) with Occator's bright salt spots; asteroid belt rocks
+    def ceres_body(radius, loc):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=160, ring_count=80, radius=radius, location=loc)
+        o = bpy.context.object; o.name = "Ceres"; bpy.ops.object.shade_smooth()
+        m = bpy.data.materials.new("ceres"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+        tco = nt.nodes.new("ShaderNodeTexCoord")
+        h_sum = None
+        for sc_, k in ((4.0, 1.0), (9.0, 0.55), (22.0, 0.3), (55.0, 0.15)):
+            v = nt.nodes.new("ShaderNodeTexVoronoi"); v.inputs["Scale"].default_value = sc_
+            v.inputs["Randomness"].default_value = 1.0
+            nt.links.new(tco.outputs["Object"], v.inputs["Vector"])
+            r = nt.nodes.new("ShaderNodeFloatCurve")
+            c = r.mapping.curves[0]
+            c.points[0].location = (0.0, 0.0); c.points[1].location = (1.0, 0.5)
+            c.points.new(0.32, 0.18); c.points.new(0.40, 0.62); c.points.new(0.5, 0.5)
+            r.mapping.update()
+            nt.links.new(v.outputs["Distance"], r.inputs["Value"])
+            mk = nt.nodes.new("ShaderNodeMath"); mk.operation = 'MULTIPLY'; mk.inputs[1].default_value = k
+            nt.links.new(r.outputs["Value"], mk.inputs[0])
+            if h_sum is None:
+                h_sum = mk
+            else:
+                ad = nt.nodes.new("ShaderNodeMath"); ad.operation = 'ADD'
+                nt.links.new(h_sum.outputs[0], ad.inputs[0]); nt.links.new(mk.outputs[0], ad.inputs[1]); h_sum = ad
+        nzb = nt.nodes.new("ShaderNodeTexNoise"); nzb.inputs["Scale"].default_value = 30; nzb.inputs["Detail"].default_value = 10
+        nt.links.new(tco.outputs["Object"], nzb.inputs["Vector"])
+        ad2 = nt.nodes.new("ShaderNodeMath"); ad2.operation = 'MULTIPLY_ADD'; ad2.inputs[1].default_value = 0.25
+        nt.links.new(nzb.outputs["Fac"], ad2.inputs[0]); nt.links.new(h_sum.outputs[0], ad2.inputs[2])
+        bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = 0.9; bump.inputs["Distance"].default_value = 0.04
+        nt.links.new(ad2.outputs[0], bump.inputs["Height"]); nt.links.new(bump.outputs["Normal"], b.inputs["Normal"])
+        # albedo: grey with subtle mottling + two bright spots (Occator crater, ~20 N)
+        nzc = nt.nodes.new("ShaderNodeTexNoise"); nzc.inputs["Scale"].default_value = 3; nzc.inputs["Detail"].default_value = 6
+        nt.links.new(tco.outputs["Object"], nzc.inputs["Vector"])
+        rp = nt.nodes.new("ShaderNodeValToRGB")
+        rp.color_ramp.elements[0].color = (0.10, 0.10, 0.105, 1); rp.color_ramp.elements[1].color = (0.22, 0.215, 0.21, 1)
+        nt.links.new(nzc.outputs["Fac"], rp.inputs["Fac"])
+        col = rp
+        for sp, rad in ((Vector((0.55, -0.78, 0.30)), 0.045), (Vector((0.62, -0.74, 0.27)), 0.025)):
+            sp = sp.normalized()
+            dist = nt.nodes.new("ShaderNodeVectorMath"); dist.operation = 'DISTANCE'
+            dist.inputs[1].default_value = sp * radius
+            nt.links.new(tco.outputs["Object"], dist.inputs[0])
+            ramp = nt.nodes.new("ShaderNodeMapRange"); ramp.inputs["From Min"].default_value = rad * radius
+            ramp.inputs["From Max"].default_value = rad * radius * 0.35
+            nt.links.new(dist.outputs["Value"], ramp.inputs["Value"])
+            mx = nt.nodes.new("ShaderNodeMixRGB"); mx.inputs["Color2"].default_value = (0.9, 0.9, 0.92, 1)
+            nt.links.new(ramp.outputs["Result"], mx.inputs["Fac"]); nt.links.new(col.outputs["Color"], mx.inputs["Color1"])
+            col = mx
+        nt.links.new(col.outputs["Color"], b.inputs["Base Color"])
+        b.inputs["Roughness"].default_value = 0.95; b.inputs["Specular IOR Level"].default_value = 0.05
+        o.data.materials.append(m)
+        o.rotation_euler = (math.radians(4), 0, math.radians(-15))
+        o.keyframe_insert("rotation_euler", frame=1)
+        o.rotation_euler = (math.radians(4), 0, math.radians(-15 + 16 * FRAMES / 72.0))
+        o.keyframe_insert("rotation_euler", frame=LAST); lin(o)
+        return o
+
+    def rock_meshes(n=4):
+        meshes = []
+        for i in range(n):
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=4, radius=1.0)
+            o = bpy.context.object
+            o.scale = (1.0, 0.6 + 0.3 * random.random(), 0.45 + 0.35 * random.random())
+            t = bpy.data.textures.new(f"rt{i}", 'VORONOI'); t.noise_scale = 0.5 + 0.3 * random.random()
+            d = o.modifiers.new("d", 'DISPLACE'); d.texture = t; d.strength = 0.35
+            t2 = bpy.data.textures.new(f"rn{i}", 'CLOUDS'); t2.noise_scale = 0.25
+            d2 = o.modifiers.new("d2", 'DISPLACE'); d2.texture = t2; d2.strength = 0.12
+            bpy.ops.object.convert(target='MESH'); bpy.ops.object.transform_apply(scale=True)
+            bpy.ops.object.shade_smooth()
+            rm = mat(f"rock{i}", (0.16 + 0.05 * random.random(), 0.14, 0.12), 0, 0.92)
+            o.data.materials.append(rm)
+            meshes.append(o.data)
+            bpy.data.objects.remove(o)
+        return meshes
+
+    def belt(count, box, rmin, rmax):
+        ms = rock_meshes()
+        for i in range(count):
+            ob = bpy.data.objects.new(f"rock{i}", random.choice(ms)); sc.collection.objects.link(ob)
+            ob.location = (random.uniform(*box[0]), random.uniform(*box[1]), random.gauss(0, box[2]))
+            s_ = rmin * (rmax / rmin) ** (random.random() ** 2.2)
+            ob.scale = (s_, s_, s_)
+            ob.rotation_euler = (random.uniform(0, 6.3), random.uniform(0, 6.3), random.uniform(0, 6.3))
+            ob.keyframe_insert("rotation_euler", frame=1)
+            ob.rotation_euler.z += random.uniform(-0.6, 0.6); ob.keyframe_insert("rotation_euler", frame=LAST); lin(ob)
+
+    if SHOT == "ceres":
+        ceres_body(1.0, (0, 0, 0))
+        sun((-0.9, -0.75, 0.3), 5.0)
+        cam_path((0.9, -5.6, 0.5), (0.6, -3.9, 0.35), (0.1, 0, 0.05), (0.05, 0, 0.05), lens=50)
+    elif SHOT == "spot":
+        # a tiny moving point among the stars that slowly grows into Ceres
+        ceres_body(1.0, (0, 0, 0))
+        sun((-0.9, -0.6, 0.3), 5.5)
+        cam_path((6, -120, 10), (1.6, -14, 1.2), (0, 0, 0), (0, 0, 0), lens=70)
+    elif SHOT == "belt":
+        # inside the asteroid belt, Jupiter glowing far behind
+        planet("Jupiter", "jupiter.jpg", 9.0, (-30, 140, 6), spin_deg=20, tilt=3)
+        belt(420, ((-40, 40), (-10, 90), 2.0), 0.08, 1.4)
+        sun((-0.7, -0.6, 0.25), 4.5)
+        cam_path((3, -16, 1.5), (0.5, -4, 0.8), (-6, 60, 2), (-12, 80, 3), lens=32)
+    elif SHOT == "rocks":
+        belt(380, ((-25, 25), (-5, 70), 1.6), 0.08, 1.6)
+        sun((-0.8, -0.3, 0.35), 5.0)
+        cam_path((-2, -12, 1.0), (1.5, 10, 0.4), (0, 30, 0), (2, 50, 0), lens=28)
+    else:  # cerespull: start on Ceres, pull back to reveal the belt around it
+        ceres_body(1.0, (0, 0, 0))
+        belt(360, ((-45, 45), (-20, 80), 2.5), 0.04, 0.35)
+        sun((-0.9, -0.75, 0.3), 5.0)
+        cam_path((0.6, -4.2, 0.4), (10, -60, 12), (0, 0, 0), (0, 5, 0), lens=45)
 sc.frame_start, sc.frame_end = 1, FRAMES
 
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'
