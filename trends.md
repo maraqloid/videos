@@ -11,7 +11,7 @@
 
 ## Adaylar (puana göre)
 
-### 1. Yağış damcısı əslində damcı formasında deyil — 8/10 (bugün)
+### 1. Yağış damcısı əslində damcı formasında deyil — 8/10 (bugün) KULLANILDI 2027-01-02
 - **Trend:** "yağış" hem AZ (1K+) hem TR (10K+) Google Trends'te → çift platform. · https://trends.google.com/trending?geo=AZ&hl=en
 - **Seri:** Əslində? · **Kanca:** "Yağış damcısı əslində damcıya oxşamır!"
 - **Fakt:** Küçük damlalar (yarıçap <1 mm) küre; büyükleri düşerken hava basıncıyla altı yassılaşıp hamburger ekmeği şeklini alır; ~4–4,5 mm'yi geçince parçalanır. Gözyaşı şekli yalnızca çizimlerde.

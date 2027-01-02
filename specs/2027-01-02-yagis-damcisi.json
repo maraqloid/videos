@@ -1,0 +1,16 @@
+{
+  "title": "Yağış damcısı əslində damcıya oxşamır",
+  "series": "Əslində?",
+  "style": "native",
+  "hook": "Yağış damcısı əslində damcıya oxşamır",
+  "hook_emoji": "😳",
+  "palette": [[40, 80, 130], [10, 15, 30]],
+  "scenes": [
+    {"text": "Yağış damcısı əslində damcıya oxşamır!", "emoji": ["💧"], "query": "rain heavy splash", "pixabay_id": 152801, "focus_x": 0.5},
+    {"text": "Bu sivri forma yalnız rəsmlərdə var.", "emoji": ["✏️"], "query": "raindrop drawing", "pixabay_id": 5178, "focus_x": 0.75},
+    {"text": "Kiçik damcılar tam kürə formasındadır.", "emoji": ["🔵"], "query": "water drop macro", "pixabay_id": 341494, "focus_x": 0.5},
+    {"text": "Böyüklərini isə hava altdan basıb yastılaşdırır.", "emoji": ["🌧️"], "query": "rain drop puddle slow motion", "pixabay_id": 86746, "focus_x": 0.45},
+    {"text": "Onlar hamburger çörəyinə bənzəyir.", "emoji": ["🍔"], "query": "burger bun", "pixabay_id": 219126, "focus_x": 0.5},
+    {"text": "Dörd yarım millimetri keçəndə isə havada parçalanıb xırda damcılara çevrilir.", "emoji": ["💦"], "query": "water splash droplets", "pixabay_id": 45705, "focus_x": 0.5}
+  ]
+}
